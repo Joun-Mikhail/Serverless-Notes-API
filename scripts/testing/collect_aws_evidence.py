@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import time
 from datetime import UTC, date, datetime, timedelta
@@ -71,9 +72,13 @@ def main() -> None:
     report["errorLines"] = insights(logs, names, start, end,
                                     'filter level = "ERROR" | stats count() as n')
 
+    # CloudWatch returns at most 1440 datapoints and Period must be a multiple of 60.
+    # Scale the period to the window so long ranges stay within the cap (60 s for short runs).
+    span = (end - start).total_seconds()
+    period = max(60, math.ceil(span / 1440 / 60) * 60)
     metric = cloudwatch.get_metric_statistics(
         Namespace="AWS/Lambda", MetricName="ConcurrentExecutions", StartTime=start,
-        EndTime=end, Period=60, Statistics=["Maximum"])
+        EndTime=end, Period=period, Statistics=["Maximum"])
     report["accountConcurrentExecutionsMax1min"] = sorted(
         (p["Timestamp"].isoformat(), p["Maximum"]) for p in metric["Datapoints"])
     report["lambdaAccountLimit"] = boto3.client("lambda", region_name=args.region) \

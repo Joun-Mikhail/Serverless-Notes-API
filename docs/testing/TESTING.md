@@ -228,11 +228,23 @@ Not repeated: the second-user isolation check in the browser (covered by the liv
 
 Details and the cold-start analysis: `docs/performance/PERFORMANCE.md`.
 
+## Alarm notification path (AWS, 2026-12-01)
+
+The `AlarmEmail` parameter was added to `serverless-notes-dev` with a parameter-only
+CloudFormation change set (previous template reused), which added an SNS topic
+`serverless-notes-dev-alarms` with an e-mail subscription and pointed the four alarms'
+`AlarmActions` at it; nothing was removed or replaced and the stack returned to
+`UPDATE_COMPLETE`. After the subscription was confirmed, `serverless-notes-dev-lambda-errors`
+was driven `OK -> ALARM -> OK` with `set-alarm-state`. The alarm history records the SNS
+action `Successfully executed` 0.044 s after the `OK -> ALARM` transition (13:12:39.526),
+so the alarm → SNS → e-mail path works end to end. Only the `ALARM` transition fires an
+action (the template sets `AlarmActions`, no `OKActions`). Evidence:
+`evidence/aws/alarm-notification-test.txt`.
+
 ## Not verified
 
 - Automated: receiving and entering the e-mailed verification code (the run used the SES mailbox simulator; the account was confirmed by the operator), password reset and the "send a new code" path. These were checked manually by the project owner on 2026-11-17 with a real mailbox (registration, e-mailed code, sign-in, password reset, CRUD, public site); no automated evidence file.
 - A token from a second *real* Cognito user pool (a self-signed token with a foreign issuer was rejected instead, N04). Expired tokens: verified on AWS (E01).
-- Alarm notifications (no `AlarmEmail` configured); no alarm has been in `ALARM` state.
 - `scripts/cleanup/destroy.sh`, `scripts/cleanup/destroy_hosting.sh` and `.github/workflows/deploy.yml` (both jobs) have not been executed (the GitHub OIDC roles are not set up).
 - Concurrent load beyond the throttle bursts; long-running stability; the real monthly bill.
 - Browsers other than Chromium; manual screen-reader testing. The axe audit covers the Local Demo screens only.
