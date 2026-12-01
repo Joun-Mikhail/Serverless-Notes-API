@@ -1,0 +1,107 @@
+# vitest run (2026-11-17T13:51Z)
+
+ RUN  v5.1.0 <repo>/frontend
+
+ ✓ src/services/apiClient.test.ts > api client > sends the Authorization header and JSON body, and unwraps data 6ms
+ ✓ src/services/apiClient.test.ts > api client > builds list queries and returns pagination metadata 1ms
+ ✓ src/services/apiClient.test.ts > api client > parses the error envelope into a typed ApiError 2ms
+ ✓ src/services/apiClient.test.ts > api client > maps non-envelope error bodies (e.g. API Gateway defaults) to a fallback code 1ms
+ ✓ src/services/apiClient.test.ts > api client > reports network failures without inventing a response 2ms
+ ✓ src/services/apiClient.test.ts > api client > after a 401 refreshes once and retries with the new credential 2ms
+ ✓ src/services/apiClient.test.ts > api client > expires the session when a 401 cannot be recovered 1ms
+ ✓ src/services/apiClient.test.ts > api client > explorer mode: can omit credentials, never exposes them, and measures duration 1ms
+ ✓ src/services/apiClient.test.ts > api client > sends a raw body verbatim 1ms
+ ✓ src/services/auth/auth.test.ts > CognitoAuthService (Authorization Code + PKCE) > builds a correct authorize redirect 5ms
+ ✓ src/services/auth/auth.test.ts > CognitoAuthService (Authorization Code + PKCE) > exchanges the code with the PKCE verifier and signs the user in 5ms
+ ✓ src/services/auth/auth.test.ts > CognitoAuthService (Authorization Code + PKCE) > never writes tokens to browser storage and never renders them 2ms
+ ✓ src/services/auth/auth.test.ts > CognitoAuthService (Authorization Code + PKCE) > rejects a callback whose state does not match (CSRF protection) 2ms
+ ✓ src/services/auth/auth.test.ts > CognitoAuthService (Authorization Code + PKCE) > rejects callbacks without a pending request and surfaces provider errors 1ms
+ ✓ src/services/auth/auth.test.ts > CognitoAuthService (Authorization Code + PKCE) > refreshes after a 401 using the in-memory refresh token 1ms
+ ✓ src/services/auth/auth.test.ts > CognitoAuthService (Authorization Code + PKCE) > expires the session when refreshing fails 2ms
+ ✓ src/services/auth/auth.test.ts > CognitoAuthService (Authorization Code + PKCE) > only accepts same-origin return paths 0ms
+ ✓ src/services/auth/auth.test.ts > Cognito sign-up API > calls SignUp with the public client id 1ms
+ ✓ src/services/auth/auth.test.ts > Cognito sign-up API > calls ForgotPassword and ConfirmForgotPassword 1ms
+ ✓ src/services/auth/auth.test.ts > Cognito sign-up API > sends the new password only to Cognito when confirming a reset 0ms
+ ✓ src/services/auth/auth.test.ts > Cognito sign-up API > maps UsernameExistsException to a friendly message 1ms
+ ✓ src/services/auth/auth.test.ts > Cognito sign-up API > maps CodeMismatchException to a friendly message 0ms
+ ✓ src/services/auth/auth.test.ts > Cognito sign-up API > maps ExpiredCodeException to a friendly message 0ms
+ ✓ src/services/auth/auth.test.ts > Cognito sign-up API > maps LimitExceededException to a friendly message 0ms
+ ✓ src/services/auth/auth.test.ts > DemoAuthService > signs in, switches and signs out demo identities 1ms
+ ✓ src/services/auth/auth.test.ts > DemoAuthService > ignores unknown stored identities 0ms
+ ✓ src/utils/utils.test.ts > pkce > matches the RFC 7636 appendix B test vector 4ms
+ ✓ src/utils/utils.test.ts > pkce > creates url-safe, unpredictable verifiers of legal length 2ms
+ ✓ src/utils/utils.test.ts > jwt display helpers > decodes a payload for display and tolerates garbage 1ms
+ ✓ src/utils/utils.test.ts > config > accepts demo mode 1ms
+ ✓ src/utils/utils.test.ts > config > accepts a complete aws configuration and applies defaults 1ms
+ ✓ src/utils/utils.test.ts > config > reports every problem instead of falling back to another mode 1ms
+ ✓ src/utils/utils.test.ts > note validation mirrors the server > accepts valid input and trims the title for counting 1ms
+ ✓ src/utils/utils.test.ts > note validation mirrors the server > rejects empty, long and control-character titles and long content 3ms
+ ✓ src/utils/utils.test.ts > note validation mirrors the server > counts code points like Python does 0ms
+ ✓ src/utils/utils.test.ts > note validation mirrors the server > maps server issues onto fields 0ms
+ ✓ src/utils/utils.test.ts > password policy and e-mail > mirrors the Cognito policy 0ms
+ ✓ src/utils/utils.test.ts > note list helpers > filters by title or content, case-insensitively 0ms
+ ✓ src/utils/utils.test.ts > note list helpers > sorts without mutating the input 1ms
+ ✓ src/utils/utils.test.ts > note list helpers > never overstates how many notes exist 0ms
+ ✓ src/pages/pages.test.tsx > authentication routing > redirects signed-out visitors to the sign-in page and never calls the API 120ms
+ ✓ src/pages/pages.test.tsx > authentication routing > signs in with a demo identity and returns to the requested page 76ms
+ ✓ src/pages/pages.test.tsx > authentication routing > says so explicitly when the local backend is down, without offering fake data 19ms
+stderr | src/pages/pages.test.tsx > authentication routing > shows the session-expired notice after the session ends
+An update to AccountMenu inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to DashboardPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to RequireAuth inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/pages/pages.test.tsx > authentication routing > shows the session-expired notice after the session ends 25ms
+ ✓ src/pages/pages.test.tsx > Cognito registration (AWS mode) > validates e-mail, password policy and confirmation before calling Cognito 459ms
+ ✓ src/pages/pages.test.tsx > Cognito registration (AWS mode) > toggles password visibility 142ms
+ ✓ src/pages/pages.test.tsx > Cognito registration (AWS mode) > registers, verifies the e-mail code and continues to the hosted sign-in 1299ms
+ ✓ src/pages/pages.test.tsx > password reset (AWS mode) > requests a code, validates the new password and continues to sign-in 1647ms
+ ✓ src/pages/pages.test.tsx > dashboard > shows a loading state, then the notes summary 34ms
+ ✓ src/pages/pages.test.tsx > dashboard > is honest about partially loaded data 14ms
+ ✓ src/pages/pages.test.tsx > dashboard > shows the empty state 16ms
+ ✓ src/pages/pages.test.tsx > dashboard > shows an error with retry, and recovers 79ms
+ ✓ src/pages/pages.test.tsx > notes list > deletes a note only after confirmation in an accessible dialog 256ms
+ ✓ src/pages/pages.test.tsx > notes list > keeps the note and reports the failure when the server refuses the delete 114ms
+ ✓ src/pages/pages.test.tsx > notes list > labels search as applying to loaded notes only and loads more pages 166ms
+ ✓ src/pages/pages.test.tsx > note editor > validates on the client and does not call the API with invalid input 65ms
+ ✓ src/pages/pages.test.tsx > note editor > creates a note with a trimmed title and navigates to it 475ms
+ ✓ src/pages/pages.test.tsx > note editor > sends the version when saving and handles Ctrl+S 322ms
+ ✓ src/pages/pages.test.tsx > note editor > explains a version conflict and blocks further overwrites 281ms
+ ✓ src/pages/pages.test.tsx > note editor > shows server-side validation errors next to the field 113ms
+ ✓ src/pages/pages.test.tsx > note editor > shows a clear state for 403 without leaking content 16ms
+ ✓ src/pages/pages.test.tsx > note editor > shows a clear state for 404 without leaking content 16ms
+ ✓ src/pages/pages.test.tsx > note editor > reports unexpected save failures with the request id 128ms
+ ✓ src/pages/pages.test.tsx > other pages > settings shows account and environment without any token 78ms
+ ✓ src/pages/pages.test.tsx > other pages > architecture explorer selects components and steps through the walkthrough 131ms
+ ✓ src/pages/pages.test.tsx > other pages > unknown routes show a not-found page 13ms
+
+ Test Files  4 passed (4)
+      Tests  66 passed (66)
+   Start at  14:52:22
+   Duration  22.94s (environment 67%, setup 17%, tests 9%, import 4%, transform 2%)

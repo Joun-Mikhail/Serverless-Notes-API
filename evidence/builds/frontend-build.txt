@@ -1,0 +1,15 @@
+# npm run build (2026-11-17T13:51Z)
+
+> serverless-notes-frontend@1.0.0 build
+> tsc -b && vite build --mode demo
+
+vite v8.3.8 building client environment for demo...
+transforming...
+✓ 2221 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.07 kB │ gzip:   0.52 kB
+dist/assets/index-CPw8FUCH.css   30.33 kB │ gzip:   6.80 kB
+dist/assets/index-DTyoWI3Z.js   427.41 kB │ gzip: 132.40 kB
+
+✓ built in 5.09s
