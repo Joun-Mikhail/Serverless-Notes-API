@@ -16,7 +16,7 @@ Effect:      Add AWS::SNS::Topic "AlarmTopic" (serverless-notes-dev-alarms) with
 --- SNS subscription ---
 $ aws sns list-subscriptions-by-topic \
     --topic-arn arn:aws:sns:eu-north-1:<account-id>:serverless-notes-dev-alarms --region eu-north-1
-email   <email>   arn:aws:sns:...:serverless-notes-dev-alarms:c1bdc32f-3886-4fae-9205-be04096319d2
+email   <owner e-mail>   arn:aws:sns:...:serverless-notes-dev-alarms:c1bdc32f-3886-4fae-9205-be04096319d2
 (Confirmed: the subscription has a real ARN, not "PendingConfirmation".)
 
 --- Drive the alarm to ALARM ---
