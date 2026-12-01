@@ -1,0 +1,46 @@
+Alarm notification path verification (CloudWatch -> SNS -> e-mail)
+Stack:   serverless-notes-dev
+Region:  eu-north-1
+Date:    2026-12-01
+Method:  AlarmEmail parameter added via a parameter-only CloudFormation change set
+         (previous template reused); then the Lambda-errors alarm was driven to
+         ALARM and back to OK with `set-alarm-state` to exercise the action.
+
+--- Change set (add SNS topic + subscription, update the 4 alarms' actions) ---
+Change set:  add-alarm-email-20261201-111331
+Effect:      Add AWS::SNS::Topic "AlarmTopic" (serverless-notes-dev-alarms) with an
+             inline e-mail subscription; Modify (no replacement) the four alarms
+             Api5xxAlarm, ApiLatencyAlarm, LambdaErrorsAlarm, DynamoThrottleAlarm.
+             No resource removed or replaced. Stack returned to UPDATE_COMPLETE.
+
+--- SNS subscription ---
+$ aws sns list-subscriptions-by-topic \
+    --topic-arn arn:aws:sns:eu-north-1:629234874871:serverless-notes-dev-alarms --region eu-north-1
+email   mikhailjoun@gmail.com   arn:aws:sns:...:serverless-notes-dev-alarms:c1bdc32f-3886-4fae-9205-be04096319d2
+(Confirmed: the subscription has a real ARN, not "PendingConfirmation".)
+
+--- Drive the alarm to ALARM ---
+$ aws cloudwatch set-alarm-state --region eu-north-1 \
+    --alarm-name serverless-notes-dev-lambda-errors --state-value ALARM \
+    --state-reason "Manual verification of the alarm->SNS->email notification path for the thesis evaluation (ID 256986)."
+
+State after:  ALARM  (StateUpdatedTimestamp 2026-12-01T13:12:39.482+01:00)
+
+--- Reset to OK ---
+$ aws cloudwatch set-alarm-state --region eu-north-1 \
+    --alarm-name serverless-notes-dev-lambda-errors --state-value OK \
+    --state-reason "Reset after manual notification-path verification (ID 256986)."
+
+--- Alarm history (newest first) ---
+State updates:
+  2026-12-01T13:12:52.954+01:00  Alarm updated from ALARM to OK
+  2026-12-01T13:12:39.482+01:00  Alarm updated from OK to ALARM
+  2026-11-17T14:15:43.696+01:00  Alarm updated from INSUFFICIENT_DATA to OK
+Action:
+  2026-12-01T13:12:39.526+01:00  Successfully executed action
+                                 arn:aws:sns:eu-north-1:629234874871:serverless-notes-dev-alarms
+
+Result: the OK->ALARM transition invoked the SNS action successfully (0.044 s after
+the state change), publishing to the confirmed e-mail subscription. Only the ALARM
+transition fires an action; the template sets AlarmActions and no OKActions, so the
+OK transition correctly fired none.
