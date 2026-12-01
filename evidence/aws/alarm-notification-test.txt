@@ -15,8 +15,8 @@ Effect:      Add AWS::SNS::Topic "AlarmTopic" (serverless-notes-dev-alarms) with
 
 --- SNS subscription ---
 $ aws sns list-subscriptions-by-topic \
-    --topic-arn arn:aws:sns:eu-north-1:629234874871:serverless-notes-dev-alarms --region eu-north-1
-email   mikhailjoun@gmail.com   arn:aws:sns:...:serverless-notes-dev-alarms:c1bdc32f-3886-4fae-9205-be04096319d2
+    --topic-arn arn:aws:sns:eu-north-1:<account-id>:serverless-notes-dev-alarms --region eu-north-1
+email   <owner e-mail>   arn:aws:sns:...:serverless-notes-dev-alarms:c1bdc32f-3886-4fae-9205-be04096319d2
 (Confirmed: the subscription has a real ARN, not "PendingConfirmation".)
 
 --- Drive the alarm to ALARM ---
@@ -38,7 +38,7 @@ State updates:
   2026-11-17T14:15:43.696+01:00  Alarm updated from INSUFFICIENT_DATA to OK
 Action:
   2026-12-01T13:12:39.526+01:00  Successfully executed action
-                                 arn:aws:sns:eu-north-1:629234874871:serverless-notes-dev-alarms
+                                 arn:aws:sns:eu-north-1:<account-id>:serverless-notes-dev-alarms
 
 Result: the OK->ALARM transition invoked the SNS action successfully (0.044 s after
 the state change), publishing to the confirmed e-mail subscription. Only the ALARM
