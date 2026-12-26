@@ -1,14 +1,15 @@
+%%{init: {"flowchart": {"rankSpacing": 70}}}%%
 flowchart TB
   B["Web browser<br/>React + TypeScript client"]
-  subgraph EDGE["Global edge"]
+  subgraph EDGE["Global edge&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
     CF["Amazon CloudFront<br/>HTTPS only, security headers"]
-    S3["Amazon S3 bucket<br/>private, Origin Access Control"]
   end
-  subgraph REG["AWS region eu-north-1 (Stockholm)"]
+  subgraph REG["AWS region&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>eu-north-1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
     CO["Amazon Cognito user pool<br/>sign-up, hosted sign-in (PKCE)<br/>scopes notes/read, notes/write"]
     AG["Amazon API Gateway (REST API)<br/>Cognito authorizer, per-route scopes<br/>throttling 10 req/s, burst 20,<br/>per method"]
       FN["AWS Lambda: 5 functions<br/>CreateNote, ListNotes, GetNote,<br/>UpdateNote, DeleteNote<br/>Python 3.13, arm64, 256 MB"]
     DB["Amazon DynamoDB (on-demand)<br/>table: partition key noteId<br/>GSI byUser: userId + userSortKey"]
+    S3["Amazon S3 bucket<br/>private, Origin Access Control"]
     CW["Amazon CloudWatch<br/>JSON logs (14 days), metrics, 4 alarms"]
   end
   B -->|"(1) static files"| CF

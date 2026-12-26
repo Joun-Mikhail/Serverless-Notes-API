@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-26",
+  "discarded": [
+    {
+      "startedAt": "2026-12-26T20:24:59Z",
+      "reason": "exported temporary credentials expired during the memory test; memory, throttle, load, metrics and prices not used",
+      "kept": "latency split (finished before the expiry)"
+    },
+    {
+      "startedAt": "2026-12-26T20:31:26Z",
+      "reason": "client network connection lost during the memory test; no result of this run used"
+    }
+  ],
+  "used": {
+    "startedAt": "2026-12-26T22:18:16Z",
+    "steps": [
+      "memory",
+      "throttle",
+      "load",
+      "metrics",
+      "prices",
+      "revoke"
+    ],
+    "failed": []
+  },
+  "metricsNote": "metrics.json was queried again at 2026-12-26T23:00:59Z, because the first query ran before all logs of the last load level were ingested. Account concurrency values are per minute and padded, so adjacent levels overlap; only the overall peak is used.",
+  "restore": "After each discarded run the get-note function had been left at 512 MB; it was reset to 256 MB and verified, and the test user and note left behind were deleted."
+}

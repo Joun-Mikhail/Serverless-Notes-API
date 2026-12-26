@@ -1,0 +1,1949 @@
+{
+  "runAt": "2026-12-26T20:28:03+00:00",
+  "request": "GET /notes/{id}",
+  "requestsPerRun": 100,
+  "curlRuns": {
+    "new": {
+      "newConnection": {
+        "dns": {
+          "n": 100,
+          "min": 6.28,
+          "median": 9.67,
+          "p95": 13.03,
+          "p99": 14.36,
+          "max": 63.98,
+          "mean": 10.36
+        },
+        "tcp": {
+          "n": 100,
+          "min": 59.66,
+          "median": 66.43,
+          "p95": 90.52,
+          "p99": 91.93,
+          "max": 263.13,
+          "mean": 72.72
+        },
+        "tls": {
+          "n": 100,
+          "min": 72.54,
+          "median": 78.5,
+          "p95": 88.69,
+          "p99": 93.48,
+          "max": 100.66,
+          "mean": 79.65
+        },
+        "requestToFirstByte": {
+          "n": 100,
+          "min": 87.49,
+          "median": 127.46,
+          "p95": 147.74,
+          "p99": 263.05,
+          "max": 601.41,
+          "mean": 130.87
+        },
+        "total": {
+          "n": 100,
+          "min": 242.38,
+          "median": 284.74,
+          "p95": 345.19,
+          "p99": 489.36,
+          "max": 809.12,
+          "mean": 293.65
+        }
+      },
+      "reusedConnection": {
+        "requestToFirstByte": null,
+        "total": null
+      },
+      "statusCounts": {
+        "200": 100
+      },
+      "rows": [
+        {
+          "status": 200,
+          "dnsMs": 63.985,
+          "tcpMs": 124.209,
+          "tlsMs": 207.672,
+          "firstByteMs": 809.078,
+          "totalMs": 809.121,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 10.417,
+          "tcpMs": 273.543,
+          "tlsMs": 347.54200000000003,
+          "firstByteMs": 489.322,
+          "totalMs": 489.36,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 8.919,
+          "tcpMs": 73.89,
+          "tlsMs": 150.489,
+          "firstByteMs": 283.90500000000003,
+          "totalMs": 283.94599999999997,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 10.484,
+          "tcpMs": 76.526,
+          "tlsMs": 151.95,
+          "firstByteMs": 281.676,
+          "totalMs": 281.72799999999995,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.646999999999998,
+          "tcpMs": 74.89,
+          "tlsMs": 148.397,
+          "firstByteMs": 345.145,
+          "totalMs": 345.185,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 10.104000000000001,
+          "tcpMs": 73.057,
+          "tlsMs": 161.748,
+          "firstByteMs": 290.252,
+          "totalMs": 290.305,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.034,
+          "tcpMs": 71.784,
+          "tlsMs": 145.239,
+          "firstByteMs": 258.188,
+          "totalMs": 258.23,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.559,
+          "tcpMs": 73.199,
+          "tlsMs": 152.57100000000003,
+          "firstByteMs": 296.248,
+          "totalMs": 296.28700000000003,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.433,
+          "tcpMs": 71.33,
+          "tlsMs": 144.69000000000003,
+          "firstByteMs": 272.146,
+          "totalMs": 272.19,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.485999999999999,
+          "tcpMs": 74.673,
+          "tlsMs": 168.152,
+          "firstByteMs": 273.125,
+          "totalMs": 273.16200000000003,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.915000000000001,
+          "tcpMs": 75.7,
+          "tlsMs": 163.608,
+          "firstByteMs": 291.59000000000003,
+          "totalMs": 291.629,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.764999999999999,
+          "tcpMs": 74.66000000000001,
+          "tlsMs": 154.195,
+          "firstByteMs": 251.32700000000003,
+          "totalMs": 251.36399999999998,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 12.363000000000001,
+          "tcpMs": 77.351,
+          "tlsMs": 156.025,
+          "firstByteMs": 285.333,
+          "totalMs": 285.373,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.714,
+          "tcpMs": 76.749,
+          "tlsMs": 155.06,
+          "firstByteMs": 288.69899999999996,
+          "totalMs": 288.742,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.386000000000001,
+          "tcpMs": 90.379,
+          "tlsMs": 165.519,
+          "firstByteMs": 279.59099999999995,
+          "totalMs": 279.649,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 10.427000000000001,
+          "tcpMs": 80.54899999999999,
+          "tlsMs": 169.216,
+          "firstByteMs": 292.488,
+          "totalMs": 292.531,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 8.878,
+          "tcpMs": 79.289,
+          "tlsMs": 156.549,
+          "firstByteMs": 278.277,
+          "totalMs": 278.317,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 10.36,
+          "tcpMs": 93.492,
+          "tlsMs": 174.775,
+          "firstByteMs": 309.26599999999996,
+          "totalMs": 309.303,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 8.581999999999999,
+          "tcpMs": 79.80900000000001,
+          "tlsMs": 162.893,
+          "firstByteMs": 256.938,
+          "totalMs": 256.975,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 12.33,
+          "tcpMs": 99.86200000000001,
+          "tlsMs": 180.76999999999998,
+          "firstByteMs": 302.67199999999997,
+          "totalMs": 302.714,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.813,
+          "tcpMs": 76.527,
+          "tlsMs": 152.368,
+          "firstByteMs": 287.951,
+          "totalMs": 287.993,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 11.965,
+          "tcpMs": 78.717,
+          "tlsMs": 160.615,
+          "firstByteMs": 279.56199999999995,
+          "totalMs": 279.60400000000004,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 8.524000000000001,
+          "tcpMs": 78.96499999999999,
+          "tlsMs": 153.16,
+          "firstByteMs": 284.289,
+          "totalMs": 284.33000000000004,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 10.381,
+          "tcpMs": 100.21900000000001,
+          "tlsMs": 190.966,
+          "firstByteMs": 309.637,
+          "totalMs": 309.681,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.884,
+          "tcpMs": 74.909,
+          "tlsMs": 149.67600000000002,
+          "firstByteMs": 286.92,
+          "totalMs": 286.959,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 10.235,
+          "tcpMs": 92.682,
+          "tlsMs": 169.738,
+          "firstByteMs": 298.219,
+          "totalMs": 298.263,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 8.819,
+          "tcpMs": 83.24900000000001,
+          "tlsMs": 168.823,
+          "firstByteMs": 296.94599999999997,
+          "totalMs": 296.98400000000004,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.446,
+          "tcpMs": 87.627,
+          "tlsMs": 174.655,
+          "firstByteMs": 322.393,
+          "totalMs": 322.432,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 12.308,
+          "tcpMs": 104.242,
+          "tlsMs": 181.85000000000002,
+          "firstByteMs": 314.27500000000003,
+          "totalMs": 314.31100000000004,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 8.943,
+          "tcpMs": 100.498,
+          "tlsMs": 181.554,
+          "firstByteMs": 303.128,
+          "totalMs": 303.166,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 7.952000000000001,
+          "tcpMs": 79.583,
+          "tlsMs": 160.32,
+          "firstByteMs": 292.68699999999995,
+          "totalMs": 292.735,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 8.539,
+          "tcpMs": 68.202,
+          "tlsMs": 144.316,
+          "firstByteMs": 282.685,
+          "totalMs": 282.726,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.777,
+          "tcpMs": 101.021,
+          "tlsMs": 181.251,
+          "firstByteMs": 277.121,
+          "totalMs": 277.163,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 10.914,
+          "tcpMs": 101.438,
+          "tlsMs": 187.444,
+          "firstByteMs": 325.74199999999996,
+          "totalMs": 325.788,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 6.951,
+          "tcpMs": 72.06400000000001,
+          "tlsMs": 154.637,
+          "firstByteMs": 285.66799999999995,
+          "totalMs": 285.706,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 8.911999999999999,
+          "tcpMs": 80.928,
+          "tlsMs": 159.81,
+          "firstByteMs": 280.62,
+          "totalMs": 280.66200000000003,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 6.739,
+          "tcpMs": 72.63600000000001,
+          "tlsMs": 148.638,
+          "firstByteMs": 278.57,
+          "totalMs": 278.625,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 10.784,
+          "tcpMs": 77.30499999999999,
+          "tlsMs": 157.03400000000002,
+          "firstByteMs": 298.372,
+          "totalMs": 298.41,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.166,
+          "tcpMs": 89.982,
+          "tlsMs": 164.142,
+          "firstByteMs": 293.142,
+          "totalMs": 293.182,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.179,
+          "tcpMs": 95.883,
+          "tlsMs": 182.485,
+          "firstByteMs": 322.179,
+          "totalMs": 322.222,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 8.913,
+          "tcpMs": 73.20500000000001,
+          "tlsMs": 148.198,
+          "firstByteMs": 290.17900000000003,
+          "totalMs": 290.215,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.511000000000001,
+          "tcpMs": 72.003,
+          "tlsMs": 153.972,
+          "firstByteMs": 288.572,
+          "totalMs": 288.607,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 10.42,
+          "tcpMs": 78.065,
+          "tlsMs": 158.49099999999999,
+          "firstByteMs": 248.587,
+          "totalMs": 248.643,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 10.427999999999999,
+          "tcpMs": 73.79299999999999,
+          "tlsMs": 156.516,
+          "firstByteMs": 292.948,
+          "totalMs": 292.988,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.453,
+          "tcpMs": 76.401,
+          "tlsMs": 154.272,
+          "firstByteMs": 251.74600000000004,
+          "totalMs": 251.786,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.841000000000001,
+          "tcpMs": 85.852,
+          "tlsMs": 162.58700000000002,
+          "firstByteMs": 294.601,
+          "totalMs": 294.639,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 10.38,
+          "tcpMs": 74.931,
+          "tlsMs": 148.724,
+          "firstByteMs": 274.378,
+          "totalMs": 274.42,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 10.652,
+          "tcpMs": 80.196,
+          "tlsMs": 160.712,
+          "firstByteMs": 264.854,
+          "totalMs": 264.89099999999996,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 8.311,
+          "tcpMs": 91.244,
+          "tlsMs": 174.24200000000002,
+          "firstByteMs": 296.85699999999997,
+          "totalMs": 296.907,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.763000000000002,
+          "tcpMs": 72.446,
+          "tlsMs": 159.575,
+          "firstByteMs": 296.507,
+          "totalMs": 296.554,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.674999999999999,
+          "tcpMs": 94.966,
+          "tlsMs": 173.893,
+          "firstByteMs": 284.69899999999996,
+          "totalMs": 284.737,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 13.399,
+          "tcpMs": 76.261,
+          "tlsMs": 154.764,
+          "firstByteMs": 267.127,
+          "totalMs": 267.172,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 10.192,
+          "tcpMs": 99.96900000000001,
+          "tlsMs": 174.183,
+          "firstByteMs": 295.565,
+          "totalMs": 295.613,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 10.472,
+          "tcpMs": 72.978,
+          "tlsMs": 155.78900000000002,
+          "firstByteMs": 399.326,
+          "totalMs": 399.36199999999997,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 14.357,
+          "tcpMs": 79.917,
+          "tlsMs": 170.33100000000002,
+          "firstByteMs": 295.399,
+          "totalMs": 295.438,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 10.383999999999999,
+          "tcpMs": 92.485,
+          "tlsMs": 167.649,
+          "firstByteMs": 286.644,
+          "totalMs": 286.689,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 8.997,
+          "tcpMs": 77.021,
+          "tlsMs": 153.28,
+          "firstByteMs": 280.863,
+          "totalMs": 280.902,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 8.767000000000001,
+          "tcpMs": 73.088,
+          "tlsMs": 156.44,
+          "firstByteMs": 249.272,
+          "totalMs": 249.31,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.979,
+          "tcpMs": 74.031,
+          "tlsMs": 150.54500000000002,
+          "firstByteMs": 253.135,
+          "totalMs": 253.18099999999998,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 8.647,
+          "tcpMs": 77.04700000000001,
+          "tlsMs": 154.477,
+          "firstByteMs": 288.07500000000005,
+          "totalMs": 288.106,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 11.259,
+          "tcpMs": 76.64999999999999,
+          "tlsMs": 154.442,
+          "firstByteMs": 272.98299999999995,
+          "totalMs": 273.028,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.415,
+          "tcpMs": 75.114,
+          "tlsMs": 147.65300000000002,
+          "firstByteMs": 246.512,
+          "totalMs": 246.568,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 11.011999999999999,
+          "tcpMs": 79.264,
+          "tlsMs": 161.835,
+          "firstByteMs": 264.923,
+          "totalMs": 264.964,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 13.025,
+          "tcpMs": 77.33,
+          "tlsMs": 152.952,
+          "firstByteMs": 415.999,
+          "totalMs": 416.047,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.562,
+          "tcpMs": 98.767,
+          "tlsMs": 175.29,
+          "firstByteMs": 316.41799999999995,
+          "totalMs": 316.468,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.234,
+          "tcpMs": 74.80199999999999,
+          "tlsMs": 155.619,
+          "firstByteMs": 281.94,
+          "totalMs": 281.978,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.979,
+          "tcpMs": 101.076,
+          "tlsMs": 180.655,
+          "firstByteMs": 298.202,
+          "totalMs": 298.245,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.929,
+          "tcpMs": 75.917,
+          "tlsMs": 152.712,
+          "firstByteMs": 272.46,
+          "totalMs": 272.529,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.657,
+          "tcpMs": 98.22200000000001,
+          "tlsMs": 175.633,
+          "firstByteMs": 298.39,
+          "totalMs": 298.46299999999997,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 12.017999999999999,
+          "tcpMs": 97.554,
+          "tlsMs": 175.147,
+          "firstByteMs": 304.778,
+          "totalMs": 304.819,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 10.248999999999999,
+          "tcpMs": 84.26400000000001,
+          "tlsMs": 163.523,
+          "firstByteMs": 251.009,
+          "totalMs": 251.054,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.939,
+          "tcpMs": 76.793,
+          "tlsMs": 157.64600000000002,
+          "firstByteMs": 282.948,
+          "totalMs": 282.986,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.549,
+          "tcpMs": 75.033,
+          "tlsMs": 153.699,
+          "firstByteMs": 358.57,
+          "totalMs": 358.60999999999996,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.078,
+          "tcpMs": 74.255,
+          "tlsMs": 150.88199999999998,
+          "firstByteMs": 262.202,
+          "totalMs": 262.247,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.248,
+          "tcpMs": 70.839,
+          "tlsMs": 147.673,
+          "firstByteMs": 255.22299999999998,
+          "totalMs": 255.26,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.646999999999998,
+          "tcpMs": 76.08099999999999,
+          "tlsMs": 153.52599999999998,
+          "firstByteMs": 285.627,
+          "totalMs": 285.66999999999996,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.279,
+          "tcpMs": 77.281,
+          "tlsMs": 155.585,
+          "firstByteMs": 278.246,
+          "totalMs": 278.302,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 8.991000000000001,
+          "tcpMs": 72.58000000000001,
+          "tlsMs": 150.895,
+          "firstByteMs": 262.767,
+          "totalMs": 262.812,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 7.37,
+          "tcpMs": 71.605,
+          "tlsMs": 145.85999999999999,
+          "firstByteMs": 276.067,
+          "totalMs": 276.119,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 10.985999999999999,
+          "tcpMs": 73.944,
+          "tlsMs": 154.98600000000002,
+          "firstByteMs": 278.13,
+          "totalMs": 278.16999999999996,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 10.166,
+          "tcpMs": 74.865,
+          "tlsMs": 153.275,
+          "firstByteMs": 284.576,
+          "totalMs": 284.618,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 13.728,
+          "tcpMs": 85.154,
+          "tlsMs": 165.68099999999998,
+          "firstByteMs": 302.32399999999996,
+          "totalMs": 302.36600000000004,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 12.882,
+          "tcpMs": 76.738,
+          "tlsMs": 154.285,
+          "firstByteMs": 256.39099999999996,
+          "totalMs": 256.446,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 7.2989999999999995,
+          "tcpMs": 72.859,
+          "tlsMs": 153.92700000000002,
+          "firstByteMs": 283.854,
+          "totalMs": 283.923,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 6.281,
+          "tcpMs": 68.976,
+          "tlsMs": 152.703,
+          "firstByteMs": 285.127,
+          "totalMs": 285.169,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 7.074000000000001,
+          "tcpMs": 68.98400000000001,
+          "tlsMs": 169.643,
+          "firstByteMs": 304.59799999999996,
+          "totalMs": 304.635,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 8.905,
+          "tcpMs": 89.73299999999999,
+          "tlsMs": 179.399,
+          "firstByteMs": 272.423,
+          "totalMs": 272.463,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 8.947999999999999,
+          "tcpMs": 90.92999999999999,
+          "tlsMs": 169.89399999999998,
+          "firstByteMs": 299.896,
+          "totalMs": 299.94100000000003,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.958,
+          "tcpMs": 83.46900000000001,
+          "tlsMs": 159.57399999999998,
+          "firstByteMs": 259.122,
+          "totalMs": 259.159,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 11.866,
+          "tcpMs": 76.913,
+          "tlsMs": 158.20600000000002,
+          "firstByteMs": 255.149,
+          "totalMs": 255.191,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 7.559,
+          "tcpMs": 70.806,
+          "tlsMs": 149.342,
+          "firstByteMs": 282.019,
+          "totalMs": 282.058,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 8.477,
+          "tcpMs": 74.227,
+          "tlsMs": 154.212,
+          "firstByteMs": 288.175,
+          "totalMs": 288.213,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 10.054,
+          "tcpMs": 88.59,
+          "tlsMs": 172.929,
+          "firstByteMs": 274.675,
+          "totalMs": 274.715,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 13.088000000000001,
+          "tcpMs": 98.32000000000001,
+          "tlsMs": 174.97099999999998,
+          "firstByteMs": 301.922,
+          "totalMs": 301.97,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 9.222,
+          "tcpMs": 71.765,
+          "tlsMs": 148.416,
+          "firstByteMs": 270.59,
+          "totalMs": 270.627,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 11.372,
+          "tcpMs": 77.42599999999999,
+          "tlsMs": 151.658,
+          "firstByteMs": 246.422,
+          "totalMs": 246.459,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 7.505999999999999,
+          "tcpMs": 68.32100000000001,
+          "tlsMs": 144.49699999999999,
+          "firstByteMs": 242.34,
+          "totalMs": 242.384,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 10.392999999999999,
+          "tcpMs": 84.63600000000001,
+          "tlsMs": 162.93099999999998,
+          "firstByteMs": 299.889,
+          "totalMs": 299.929,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 8.776000000000002,
+          "tcpMs": 74.497,
+          "tlsMs": 150.26500000000001,
+          "firstByteMs": 251.16699999999997,
+          "totalMs": 251.20700000000002,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 8.801,
+          "tcpMs": 76.631,
+          "tlsMs": 152.835,
+          "firstByteMs": 282.24399999999997,
+          "totalMs": 282.28700000000003,
+          "newConnections": 1
+        }
+      ]
+    },
+    "reused": {
+      "newConnection": {
+        "dns": {
+          "n": 1,
+          "min": 12.81,
+          "median": 12.81,
+          "p95": 12.81,
+          "p99": 12.81,
+          "max": 12.81,
+          "mean": 12.81
+        },
+        "tcp": {
+          "n": 1,
+          "min": 63.78,
+          "median": 63.78,
+          "p95": 63.78,
+          "p99": 63.78,
+          "max": 63.78,
+          "mean": 63.78
+        },
+        "tls": {
+          "n": 1,
+          "min": 78.85,
+          "median": 78.85,
+          "p95": 78.85,
+          "p99": 78.85,
+          "max": 78.85,
+          "mean": 78.85
+        },
+        "requestToFirstByte": {
+          "n": 1,
+          "min": 116.34,
+          "median": 116.34,
+          "p95": 116.34,
+          "p99": 116.34,
+          "max": 116.34,
+          "mean": 116.34
+        },
+        "total": {
+          "n": 1,
+          "min": 271.83,
+          "median": 271.83,
+          "p95": 271.83,
+          "p99": 271.83,
+          "max": 271.83,
+          "mean": 271.83
+        }
+      },
+      "reusedConnection": {
+        "requestToFirstByte": {
+          "n": 99,
+          "min": 87.74,
+          "median": 102.92,
+          "p95": 137.25,
+          "p99": 200.06,
+          "max": 204.5,
+          "mean": 112.47
+        },
+        "total": {
+          "n": 99,
+          "min": 87.79,
+          "median": 102.96,
+          "p95": 137.29,
+          "p99": 200.1,
+          "max": 204.54,
+          "mean": 112.51
+        }
+      },
+      "statusCounts": {
+        "200": 100
+      },
+      "rows": [
+        {
+          "status": 200,
+          "dnsMs": 12.812000000000001,
+          "tcpMs": 76.597,
+          "tlsMs": 155.442,
+          "firstByteMs": 271.78400000000005,
+          "totalMs": 271.82800000000003,
+          "newConnections": 1
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 98.009,
+          "totalMs": 98.054,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 133.13,
+          "totalMs": 133.17200000000003,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 127.49,
+          "totalMs": 127.53200000000001,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 125.89800000000001,
+          "totalMs": 125.939,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 126.76399999999998,
+          "totalMs": 126.805,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 121.811,
+          "totalMs": 121.85300000000001,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 98.53099999999999,
+          "totalMs": 98.575,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 123.349,
+          "totalMs": 123.392,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 124.913,
+          "totalMs": 124.955,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 136.14299999999997,
+          "totalMs": 136.19,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 93.634,
+          "totalMs": 93.676,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 133.978,
+          "totalMs": 134.019,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 137.255,
+          "totalMs": 137.293,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 93.866,
+          "totalMs": 93.918,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 134.547,
+          "totalMs": 134.593,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 200.063,
+          "totalMs": 200.103,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 92.94800000000001,
+          "totalMs": 92.989,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 92.337,
+          "totalMs": 92.379,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 124.67,
+          "totalMs": 124.711,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 91.95,
+          "totalMs": 91.992,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 114.13199999999999,
+          "totalMs": 114.17099999999999,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 95.525,
+          "totalMs": 95.565,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 131.436,
+          "totalMs": 131.482,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 95.758,
+          "totalMs": 95.797,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 133.375,
+          "totalMs": 133.415,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 120.16300000000001,
+          "totalMs": 120.202,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 106.264,
+          "totalMs": 106.312,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 140.87199999999999,
+          "totalMs": 140.91500000000002,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 135.71800000000002,
+          "totalMs": 135.768,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 93.19800000000001,
+          "totalMs": 93.239,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 129.48999999999998,
+          "totalMs": 129.53,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 100.351,
+          "totalMs": 100.39399999999999,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 93.16000000000001,
+          "totalMs": 93.223,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 127.411,
+          "totalMs": 127.45400000000001,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 96.107,
+          "totalMs": 96.15,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 112.651,
+          "totalMs": 112.693,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 94.359,
+          "totalMs": 94.405,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 95.738,
+          "totalMs": 95.779,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 130.674,
+          "totalMs": 130.717,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 133.52,
+          "totalMs": 133.599,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 101.547,
+          "totalMs": 101.589,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 123.186,
+          "totalMs": 123.227,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 111.503,
+          "totalMs": 111.54400000000001,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 98.01899999999999,
+          "totalMs": 98.066,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 117.01899999999999,
+          "totalMs": 117.06,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 102.744,
+          "totalMs": 102.786,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 99.668,
+          "totalMs": 99.71199999999999,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 129.428,
+          "totalMs": 129.476,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 116.596,
+          "totalMs": 116.63900000000001,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 92.391,
+          "totalMs": 92.436,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 93.819,
+          "totalMs": 93.862,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 102.211,
+          "totalMs": 102.25399999999999,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 95.86200000000001,
+          "totalMs": 95.906,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 140.231,
+          "totalMs": 140.287,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 126.413,
+          "totalMs": 126.453,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 106.83800000000001,
+          "totalMs": 106.88499999999999,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 98.713,
+          "totalMs": 98.758,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 204.49800000000002,
+          "totalMs": 204.537,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 95.539,
+          "totalMs": 95.582,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 112.145,
+          "totalMs": 112.18599999999999,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 87.744,
+          "totalMs": 87.79299999999999,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 94.692,
+          "totalMs": 94.733,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 97.555,
+          "totalMs": 97.59700000000001,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 89.169,
+          "totalMs": 89.21,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 101.392,
+          "totalMs": 101.43,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 100.896,
+          "totalMs": 100.94,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 99.821,
+          "totalMs": 99.87400000000001,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 130.079,
+          "totalMs": 130.12,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 95.514,
+          "totalMs": 95.556,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 88.765,
+          "totalMs": 88.811,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 125.411,
+          "totalMs": 125.45200000000001,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 102.92,
+          "totalMs": 102.962,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 128.575,
+          "totalMs": 128.616,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 140.22299999999998,
+          "totalMs": 140.33399999999997,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 94.598,
+          "totalMs": 94.639,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 102.514,
+          "totalMs": 102.56099999999999,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 95.52,
+          "totalMs": 95.562,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 98.54499999999999,
+          "totalMs": 98.589,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 92.409,
+          "totalMs": 92.449,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 97.25399999999999,
+          "totalMs": 97.29400000000001,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 128.20000000000002,
+          "totalMs": 128.244,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 117.048,
+          "totalMs": 117.09700000000001,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 96.10499999999999,
+          "totalMs": 96.14699999999999,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 96.526,
+          "totalMs": 96.566,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 106.92599999999999,
+          "totalMs": 106.965,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 120.63300000000001,
+          "totalMs": 120.697,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 123.891,
+          "totalMs": 123.932,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 130.469,
+          "totalMs": 130.512,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 96.14200000000001,
+          "totalMs": 96.204,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 134.06,
+          "totalMs": 134.1,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 98.25200000000001,
+          "totalMs": 98.29499999999999,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 92.606,
+          "totalMs": 92.648,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 94.111,
+          "totalMs": 94.153,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 100.633,
+          "totalMs": 100.677,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 118.105,
+          "totalMs": 118.146,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 97.47699999999999,
+          "totalMs": 97.51700000000001,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 97.25399999999999,
+          "totalMs": 97.295,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 132.492,
+          "totalMs": 132.535,
+          "newConnections": 0
+        },
+        {
+          "status": 200,
+          "dnsMs": 0.0,
+          "tcpMs": 0.0,
+          "tlsMs": 0.0,
+          "firstByteMs": 130.123,
+          "totalMs": 130.16400000000002,
+          "newConnections": 0
+        }
+      ]
+    }
+  },
+  "windows": {
+    "new": {
+      "start": "2026-12-26 20:26:00+00:00",
+      "end": "2026-12-26 20:26:50.924306+00:00"
+    },
+    "reused": {
+      "start": "2026-12-26 20:27:00+00:00",
+      "end": "2026-12-26 20:27:21.090918+00:00"
+    }
+  }
+}

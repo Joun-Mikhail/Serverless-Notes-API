@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-12-26T20:19:12+00:00",
+  "gitHead": "dcfce9c24cf0b717190a85b43551d860c808ff31",
+  "functions": {
+    "create-note": {
+      "codeSha256": "GBLQ0fsOmM/lCKElRnSbuuTHzPU5F+5cNk0Wuhx4AeM=",
+      "files": 25,
+      "different": [],
+      "missingInDeployment": []
+    },
+    "list-notes": {
+      "codeSha256": "GBLQ0fsOmM/lCKElRnSbuuTHzPU5F+5cNk0Wuhx4AeM=",
+      "files": 25,
+      "different": [],
+      "missingInDeployment": []
+    },
+    "get-note": {
+      "codeSha256": "GBLQ0fsOmM/lCKElRnSbuuTHzPU5F+5cNk0Wuhx4AeM=",
+      "files": 25,
+      "different": [],
+      "missingInDeployment": []
+    },
+    "update-note": {
+      "codeSha256": "GBLQ0fsOmM/lCKElRnSbuuTHzPU5F+5cNk0Wuhx4AeM=",
+      "files": 25,
+      "different": [],
+      "missingInDeployment": []
+    },
+    "delete-note": {
+      "codeSha256": "GBLQ0fsOmM/lCKElRnSbuuTHzPU5F+5cNk0Wuhx4AeM=",
+      "files": 25,
+      "different": [],
+      "missingInDeployment": []
+    }
+  },
+  "templateComparison": "Not compared line by line: CloudFormation returns the SAM-transformed template. backend/ and infrastructure/ were last changed by commit 2b44e3f (2026-12-01 09:38 +01:00), before the last stack update (2026-12-01T12:07Z), and the code of all five functions matches the repository.",
+  "evaluatedCommit": "dcfce9c24cf0b717190a85b43551d860c808ff31"
+}

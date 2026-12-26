@@ -1,0 +1,16 @@
+{
+  "runAt": "2026-12-26T20:19:26+00:00",
+  "beforeSignOut": 200,
+  "globalSignOut": "rejected: Access Token does not have required scopes",
+  "adminUserGlobalSignOut": "succeeded",
+  "accessTokenAfter": {
+    "0s": 200,
+    "30s": 200,
+    "60s": 200,
+    "300s": 200
+  },
+  "refreshTokenAfter": {
+    "status": 400,
+    "error": "invalid_grant"
+  }
+}

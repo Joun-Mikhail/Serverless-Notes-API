@@ -1,0 +1,371 @@
+{
+  "queriedAt": "2026-12-26T22:54:23+00:00",
+  "region": "eu-north-1",
+  "source": "AWS Price List Query API",
+  "apiGateway": [
+    {
+      "usagetype": "EUN1-ApiGatewayCacheUsage:58.2GB",
+      "instanceType": null,
+      "description": "API Gateway Dedicated Cache: 58.2GB",
+      "unit": "Hrs",
+      "usd": "1.0000000000",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-APIGateway-Portal-Months",
+      "instanceType": null,
+      "description": "$125.00 per Month for APIGateway-Portal-Months in EU (Stockholm)",
+      "unit": "Month",
+      "usd": "125.0000000000",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-APIGateway-APIPortal-DocumentedAPI-Months",
+      "instanceType": null,
+      "description": "$0.00 per Month for APIGateway-APIPortal-DocumentedAPI-Months in EU (Stockholm)",
+      "unit": "Months",
+      "usd": "0.0000000000",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-ApiGatewayCacheUsage:237GB",
+      "instanceType": null,
+      "description": "API Gateway Dedicated Cache: 237GB",
+      "unit": "Hrs",
+      "usd": "3.8000000000",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-ApiGatewayHttpRequest",
+      "instanceType": null,
+      "description": "$1.06/million requests - API Gateway HTTP API (first 300 million)",
+      "unit": "Requests",
+      "usd": "0.0000010600",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-ApiGatewayHttpRequest",
+      "instanceType": null,
+      "description": "$0.96/million requests - API Gateway HTTP API (more than 300 million)",
+      "unit": "Requests",
+      "usd": "0.0000009600",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-ApiGatewayCacheUsage:28.4GB",
+      "instanceType": null,
+      "description": "API Gateway Dedicated Cache: 28.4GB",
+      "unit": "Hrs",
+      "usd": "0.5000000000",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-ApiGatewayRequest",
+      "instanceType": null,
+      "description": "$1.64/million requests - over 20 billion requests/month",
+      "unit": "Requests",
+      "usd": "0.0000016400",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-ApiGatewayRequest",
+      "instanceType": null,
+      "description": "$3.50/million requests - first 333 million requests/month",
+      "unit": "Requests",
+      "usd": "0.0000035000",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-ApiGatewayRequest",
+      "instanceType": null,
+      "description": "$2.58/million requests - next 19 billion requests/month",
+      "unit": "Requests",
+      "usd": "0.0000025800",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-ApiGatewayRequest",
+      "instanceType": null,
+      "description": "$3.03/million requests - next 667 million requests/month",
+      "unit": "Requests",
+      "usd": "0.0000030300",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-APIGateway-APIPortal-DocumentationPortal-Months",
+      "instanceType": null,
+      "description": "$125.00 per Month for APIGateway-APIPortal-DocumentationPortal-Months in EU (Stockholm)",
+      "unit": "Months",
+      "usd": "125.0000000000",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-ApiGatewayCacheUsage:0.5GB",
+      "instanceType": null,
+      "description": "API Gateway Dedicated Cache: 0.5GB",
+      "unit": "Hrs",
+      "usd": "0.0200000000",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-ApiGatewayCacheUsage:6.05GB",
+      "instanceType": null,
+      "description": "API Gateway Dedicated Cache: 6.05GB",
+      "unit": "Hrs",
+      "usd": "0.2000000000",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-APIGateway-APIPortal-DiscoveryMinimum-Months",
+      "instanceType": null,
+      "description": "$40.00 per Month for APIGateway-APIPortal-DiscoveryMinimum-Months in EU (Stockholm)",
+      "unit": "Months",
+      "usd": "40.0000000000",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-ApiGatewayMessage",
+      "instanceType": null,
+      "description": "$1.083/million messages - first 1 billion messages/month",
+      "unit": "Messages",
+      "usd": "0.0000010830",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-ApiGatewayMessage",
+      "instanceType": null,
+      "description": "$0.893/million messages - over 1 billion messages/month",
+      "unit": "Messages",
+      "usd": "0.0000008930",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-APIGateway-Portal-Product-Months",
+      "instanceType": null,
+      "description": "$12.50 per Month for APIGateway-Portal-Product-Months in EU (Stockholm)",
+      "unit": "Month",
+      "usd": "12.5000000000",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-APIGateway-APIPortal-DiscoveredAPI-Months",
+      "instanceType": null,
+      "description": "$0.10 per Month for APIGateway-APIPortal-DiscoveredAPI-Months in EU (Stockholm)",
+      "unit": "Months",
+      "usd": "0.1000000000",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-ApiGatewayCacheUsage:118GB",
+      "instanceType": null,
+      "description": "API Gateway Dedicated Cache: 118GB",
+      "unit": "Hrs",
+      "usd": "1.9000000000",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-ApiGatewayCacheUsage:1.55GB",
+      "instanceType": null,
+      "description": "API Gateway Dedicated Cache: 1.55GB",
+      "unit": "Hrs",
+      "usd": "0.0380000000",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-ApiGatewayMinute",
+      "instanceType": null,
+      "description": "$0.271/million connection minutes",
+      "unit": "minutes",
+      "usd": "0.0000002710",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-APIGateway-APIPortal-DocumentationPortalAPI-Months",
+      "instanceType": null,
+      "description": "$0.30 per Month for APIGateway-APIPortal-DocumentationPortalAPI-Months in EU (Stockholm)",
+      "unit": "Months",
+      "usd": "0.3000000000",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    },
+    {
+      "usagetype": "EUN1-ApiGatewayCacheUsage:13.5GB",
+      "instanceType": null,
+      "description": "API Gateway Dedicated Cache: 13.5GB",
+      "unit": "Hrs",
+      "usd": "0.2500000000",
+      "publicationDate": "2026-12-10T17:54:45Z"
+    }
+  ],
+  "ec2": [
+    {
+      "usagetype": "EUN1-BoxUsage:t4g.nano",
+      "instanceType": "t4g.nano",
+      "description": "$0.0043 per On Demand Linux t4g.nano Instance Hour",
+      "unit": "Hrs",
+      "usd": "0.0043000000",
+      "publicationDate": "2026-12-24T17:23:08Z"
+    },
+    {
+      "usagetype": "EUN1-BoxUsage:t4g.micro",
+      "instanceType": "t4g.micro",
+      "description": "$0.0086 per On Demand Linux t4g.micro Instance Hour",
+      "unit": "Hrs",
+      "usd": "0.0086000000",
+      "publicationDate": "2026-12-24T17:23:08Z"
+    },
+    {
+      "usagetype": "EUN1-BoxUsage:t4g.small",
+      "instanceType": "t4g.small",
+      "description": "$0.0172 per On Demand Linux t4g.small Instance Hour",
+      "unit": "Hrs",
+      "usd": "0.0172000000",
+      "publicationDate": "2026-12-24T17:23:08Z"
+    },
+    {
+      "usagetype": "EUN1-BoxUsage:t4g.medium",
+      "instanceType": "t4g.medium",
+      "description": "$0.0344 per On Demand Linux t4g.medium Instance Hour",
+      "unit": "Hrs",
+      "usd": "0.0344000000",
+      "publicationDate": "2026-12-24T17:23:08Z"
+    },
+    {
+      "usagetype": "EUN1-BoxUsage:t3.micro",
+      "instanceType": "t3.micro",
+      "description": "$0.0108 per On Demand Linux t3.micro Instance Hour",
+      "unit": "Hrs",
+      "usd": "0.0108000000",
+      "publicationDate": "2026-12-24T17:23:08Z"
+    },
+    {
+      "usagetype": "EUN1-BoxUsage:m7g.large",
+      "instanceType": "m7g.large",
+      "description": "$0.0867 per On Demand Linux m7g.large Instance Hour",
+      "unit": "Hrs",
+      "usd": "0.0867000000",
+      "publicationDate": "2026-12-24T17:23:08Z"
+    }
+  ],
+  "lambda": [
+    {
+      "usagetype": "EUN1-Lambda-Provisioned-Concurrency-ARM",
+      "instanceType": null,
+      "description": "AWS Lambda - Provisioned Concurrency for ARM - EU (Stockholm)",
+      "unit": "Lambda-GB-Second",
+      "usd": "0.0000035398",
+      "publicationDate": "2026-12-10T23:59:12Z"
+    },
+    {
+      "usagetype": "EUN1-Lambda-Tenant-Isolated-Environment-Memory-GB-ARM",
+      "instanceType": null,
+      "description": "$0.000133333 per GB for Lambda-Tenant-Isolated-Environment-Memory-GB-ARM in EU (Stockholm)",
+      "unit": "GB",
+      "usd": "0.0001333330",
+      "publicationDate": "2026-12-10T23:59:12Z"
+    },
+    {
+      "usagetype": "EUN1-Lambda-Provisioned-GB-Second-ARM",
+      "instanceType": null,
+      "description": "AWS Lambda - Total Compute for ARM (Provisioned) - EU (Stockholm)",
+      "unit": "Lambda-GB-Second",
+      "usd": "0.0000082596",
+      "publicationDate": "2026-12-10T23:59:12Z"
+    },
+    {
+      "usagetype": "EUN1-Lambda-Streaming-Response-Processed-Bytes-ARM",
+      "instanceType": null,
+      "description": "$0.008 per GiB for Lambda-Streaming-Response-Processed-Bytes-ARM in EU (Stockholm)",
+      "unit": "Processed-Gigabytes",
+      "usd": "0.0080000000",
+      "publicationDate": "2026-12-10T23:59:12Z"
+    },
+    {
+      "usagetype": "EUN1-Lambda-MicroVM-vCPU-Second-ARM",
+      "instanceType": null,
+      "description": "$0.000027709 per vCPU-Second for Lambda-MicroVM-vCPU-Second-ARM in EU (Stockholm)",
+      "unit": "vCPU-Seconds",
+      "usd": "0.0000277090",
+      "publicationDate": "2026-12-10T23:59:12Z"
+    },
+    {
+      "usagetype": "EUN1-Lambda-Web-Request-ARM",
+      "instanceType": null,
+      "description": "$0.0000003 per Request for Lambda-Web-Request-ARM in EU (Stockholm)",
+      "unit": "Request",
+      "usd": "0.0000003000",
+      "publicationDate": "2026-12-10T23:59:12Z"
+    },
+    {
+      "usagetype": "EUN1-Lambda-Storage-GB-Second-ARM",
+      "instanceType": null,
+      "description": "AWS Lambda - Ephemeral Storage for ARM - EU (Stockholm)",
+      "unit": "GB-Seconds",
+      "usd": "0.0000000323",
+      "publicationDate": "2026-12-10T23:59:12Z"
+    },
+    {
+      "usagetype": "EUN1-Request-ARM",
+      "instanceType": null,
+      "description": "USD 2.0E-7 per Requests (ARM) for Request in EU (Stockholm)",
+      "unit": "Requests",
+      "usd": "0.0000002000",
+      "publicationDate": "2026-12-10T23:59:12Z"
+    },
+    {
+      "usagetype": "EUN1-Lambda-Web-vCPU-Second-ARM",
+      "instanceType": null,
+      "description": "$0.0000277088 per vCPU-Second for Lambda-Web-vCPU-Second-ARM in EU (Stockholm)",
+      "unit": "vCPU-Seconds",
+      "usd": "0.0000277088",
+      "publicationDate": "2026-12-10T23:59:12Z"
+    },
+    {
+      "usagetype": "EUN1-Lambda-MicroVM-Memory-GB-Second-ARM",
+      "instanceType": null,
+      "description": "$0.000003669 per GB-Second for Lambda-MicroVM-Memory-GB-Second-ARM in EU (Stockholm)",
+      "unit": "GB-Seconds",
+      "usd": "0.0000036690",
+      "publicationDate": "2026-12-10T23:59:12Z"
+    },
+    {
+      "usagetype": "EUN1-Lambda-GB-Second-ARM",
+      "instanceType": null,
+      "description": "USD 0.0000120001 per Second for Lambda-GB-Second-ARM in EU (Stockholm)-Tier-2",
+      "unit": "Lambda-GB-Second",
+      "usd": "0.0000120001",
+      "publicationDate": "2026-12-10T23:59:12Z"
+    },
+    {
+      "usagetype": "EUN1-Lambda-GB-Second-ARM",
+      "instanceType": null,
+      "description": "USD 0.0000133334 per Second for Lambda-GB-Second-ARM in EU (Stockholm)-Tier-1",
+      "unit": "Lambda-GB-Second",
+      "usd": "0.0000133334",
+      "publicationDate": "2026-12-10T23:59:12Z"
+    },
+    {
+      "usagetype": "EUN1-Lambda-GB-Second-ARM",
+      "instanceType": null,
+      "description": "USD 0.0000106667 per Second for Lambda-GB-Second-ARM in EU (Stockholm)-Tier-3",
+      "unit": "Lambda-GB-Second",
+      "usd": "0.0000106667",
+      "publicationDate": "2026-12-10T23:59:12Z"
+    },
+    {
+      "usagetype": "EUN1-Lambda-Web-Memory-GB-Second-ARM",
+      "instanceType": null,
+      "description": "$0.0000036686 per GB-Second for Lambda-Web-Memory-GB-Second-ARM in EU (Stockholm)",
+      "unit": "GB-Seconds",
+      "usd": "0.0000036686",
+      "publicationDate": "2026-12-10T23:59:12Z"
+    },
+    {
+      "usagetype": "EUN1-Lambda-Managed-Instances-Request-ARM",
+      "instanceType": null,
+      "description": "$0.0000002 per Request for Lambda-Managed-Instances-Request-ARM in EU (Stockholm)",
+      "unit": "Requests",
+      "usd": "0.0000002000",
+      "publicationDate": "2026-12-10T23:59:12Z"
+    }
+  ]
+}

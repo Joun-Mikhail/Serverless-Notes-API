@@ -1,3 +1,4 @@
+%%{init: {"themeCSS": ".loopText, .loopText tspan, .sectionTitle, .labelText { paint-order: stroke; stroke: #ffffff; stroke-width: 8px; stroke-linejoin: round; }"}}%%
 sequenceDiagram
   participant G as API Gateway
   participant H as Handler +<br/>HTTP wrapper
@@ -11,11 +12,12 @@ sequenceDiagram
   R->>D: UpdateItem IF exists<br/>AND userId = :sub<br/>[AND version = :v]
   alt condition satisfied
     D-->>R: updated item
-    R-->>H: note
+    R-->>S: note
+    S-->>H: note
     H-->>G: 200 {"data": note}<br/>+ JSON log line
   else condition failed
     D-->>R: stored item<br/>(ALL_OLD) or none
-    R-->>S: old item
+    R-->>S: NoteNotFound,<br/>NoteOwnedByAnotherUser or<br/>NoteVersionMismatch
     S-->>H: AppError<br/>404 / 403 / 409
     H-->>G: error envelope with<br/>requestId + log line
   end

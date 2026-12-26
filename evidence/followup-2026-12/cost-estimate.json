@@ -1,0 +1,18 @@
+{
+  "note": "Estimate from request counts at eu-north-1 list prices, not a bill. \"other\" covers the small tests and the two discarded runs.",
+  "apiRequests": {
+    "load": 135263,
+    "throttle": 5400,
+    "otherUpperBound": 1500
+  },
+  "lambdaInvocationsInLoadTest": 135213,
+  "usd": {
+    "apiGatewayRequests": 0.498,
+    "lambdaRequests": 0.027,
+    "lambdaDuration": 0.007,
+    "dynamoDbReads": 0.012,
+    "dynamoDbWrites": 0.036,
+    "cloudWatchLogs": 0.065
+  },
+  "totalUsd": 0.64
+}

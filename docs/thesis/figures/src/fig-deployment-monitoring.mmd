@@ -14,7 +14,7 @@ flowchart TB
     LI["Logs Insights:<br/>trace by requestId"]
     MT["Metrics"]
     AL["4 alarms: API 5xx, p95 latency<br/>over 2 s, Lambda errors,<br/>DynamoDB throttles"]
-    SNS["SNS e-mail (optional,<br/>AlarmEmail not set)"]
+    SNS["SNS e-mail<br/>(AlarmEmail set)"]
   end
   R -->|"push, pull request"| GH
   R --> CS --> CFN

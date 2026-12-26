@@ -1,0 +1,19 @@
+{
+  "recordedAt": "2026-12-26T20:19:12+00:00",
+  "cloudFrontEdge": "PRG50-P1",
+  "cpu": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz",
+  "logicalCpus": 8,
+  "memoryGiB": 7,
+  "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "network": "shared or public network used while travelling (not a home connection)",
+  "tcpConnectMsToApi": {
+    "n": 10,
+    "min": 69.69,
+    "median": 73.64,
+    "p95": 121.53,
+    "p99": 121.53,
+    "max": 121.53,
+    "mean": 78.97
+  }
+}

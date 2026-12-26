@@ -1,0 +1,128 @@
+{
+  "runAt": "2026-12-26T22:30:06+00:00",
+  "stageThrottle": "10 req/s, burst 20 per method",
+  "clients": 8,
+  "connections": "reused",
+  "runs": [
+    {
+      "run": 1,
+      "load": "one method",
+      "sent": 900,
+      "seconds": 30,
+      "targetRps": 30,
+      "statusCounts": {
+        "200": 328,
+        "429": 572
+      },
+      "byOperation": {
+        "get": {
+          "200": 328,
+          "429": 572
+        }
+      },
+      "successfulRps": 10.93
+    },
+    {
+      "run": 1,
+      "load": "three methods",
+      "sent": 900,
+      "seconds": 30,
+      "targetRps": 30,
+      "statusCounts": {
+        "200": 900
+      },
+      "byOperation": {
+        "get": {
+          "200": 300
+        },
+        "list": {
+          "200": 300
+        },
+        "put": {
+          "200": 300
+        }
+      },
+      "successfulRps": 30.0
+    },
+    {
+      "run": 2,
+      "load": "one method",
+      "sent": 900,
+      "seconds": 30,
+      "targetRps": 30,
+      "statusCounts": {
+        "200": 329,
+        "429": 571
+      },
+      "byOperation": {
+        "get": {
+          "200": 329,
+          "429": 571
+        }
+      },
+      "successfulRps": 10.97
+    },
+    {
+      "run": 2,
+      "load": "three methods",
+      "sent": 900,
+      "seconds": 30,
+      "targetRps": 30,
+      "statusCounts": {
+        "200": 900
+      },
+      "byOperation": {
+        "get": {
+          "200": 300
+        },
+        "list": {
+          "200": 300
+        },
+        "put": {
+          "200": 300
+        }
+      },
+      "successfulRps": 30.0
+    },
+    {
+      "run": 3,
+      "load": "one method",
+      "sent": 900,
+      "seconds": 30,
+      "targetRps": 30,
+      "statusCounts": {
+        "200": 329,
+        "429": 571
+      },
+      "byOperation": {
+        "get": {
+          "200": 329,
+          "429": 571
+        }
+      },
+      "successfulRps": 10.97
+    },
+    {
+      "run": 3,
+      "load": "three methods",
+      "sent": 900,
+      "seconds": 30,
+      "targetRps": 30,
+      "statusCounts": {
+        "200": 900
+      },
+      "byOperation": {
+        "get": {
+          "200": 300
+        },
+        "list": {
+          "200": 300
+        },
+        "put": {
+          "200": 300
+        }
+      },
+      "successfulRps": 30.0
+    }
+  ]
+}

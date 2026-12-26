@@ -1,18 +1,24 @@
+%%{init: {"flowchart": {"nodeSpacing": 10, "rankSpacing": 30, "padding": 6, "wrappingWidth": 200}, "themeVariables": {"fontSize": "21px"}}}%%
 flowchart TD
   A["Request to /notes/{id}"] --> B{"Token valid,<br/>scope present?"}
   B -->|no| E401["401 / 403 from<br/>API Gateway"]
-  B -->|yes| C{"id and body<br/>valid?"}
+  B -->|yes| C{"id valid?<br/>(PUT: body too)"}
   C -->|no| E400["400<br/>VALIDATION_ERROR"]
   C -->|yes| M{"Method"}
-  M -->|GET| G1["GetItem(noteId),<br/>strongly consistent"]
+  M -->|GET| G1["GetItem,<br/>strongly<br/>consistent"]
   G1 --> G2{"Item<br/>exists?"}
-  G2 -->|no| R404a["404 NOT_FOUND"]
+  G2 -->|no| R404a["404<br/>NOT_FOUND"]
   G2 -->|yes| G3{"userId<br/>= sub?"}
-  G3 -->|no| R403a["403 FORBIDDEN"]
+  G3 -->|no| R403a["403<br/>FORBIDDEN"]
   G3 -->|yes| OKa["200 + note"]
-  M -->|"PUT, DELETE"| W1["Conditional write:<br/>exists AND userId = sub<br/>[AND version = v]"]
-  W1 -->|success| OKb["200 + envelope"]
+  M -->|PUT| W1["UpdateItem if<br/>exists, owner<br/>[, version]"]
+  W1 -->|success| OKb["200 + note"]
   W1 -->|"condition failed"| W2{"Stored<br/>item?"}
-  W2 -->|none| R404b["404 NOT_FOUND"]
-  W2 -->|"other owner"| R403b["403 FORBIDDEN"]
-  W2 -->|"version differs"| R409["409<br/>VERSION_CONFLICT"]
+  W2 -->|none| R404b["404<br/>NOT_FOUND"]
+  W2 -->|"other owner"| R403b["403<br/>FORBIDDEN"]
+  W2 -->|"version differs"| R409["409<br/>VERSION_<br/>CONFLICT"]
+  M -->|DELETE| D1["DeleteItem if<br/>exists, owner"]
+  D1 -->|success| OKc["200 + envelope"]
+  D1 -->|"condition failed"| D2{"Stored<br/>item?"}
+  D2 -->|none| R404c["404<br/>NOT_FOUND"]
+  D2 -->|"other owner"| R403c["403<br/>FORBIDDEN"]

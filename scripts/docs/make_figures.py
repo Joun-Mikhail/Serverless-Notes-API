@@ -24,8 +24,8 @@ OUT = ROOT / "docs" / "thesis" / "figures"
 BLUE, ORANGE, INK, MUTED, GRID = "#2a78d6", "#eb6834", "#1f1f1e", "#5f5e58", "#e4e3df"
 
 
-def style(ax: plt.Axes, title: str, ylabel: str) -> None:
-    ax.set_title(title, loc="left", fontsize=11, color=INK)
+def style(ax: plt.Axes, ylabel: str) -> None:
+    """No chart title: the caption in the thesis names the figure."""
     ax.set_ylabel(ylabel, color=MUTED)
     ax.tick_params(colors=MUTED)
     ax.grid(axis="y", color=GRID, linewidth=0.8)
@@ -65,7 +65,7 @@ def latency_and_throughput() -> None:
         ax.annotate(f"{m:.0f}", (i - width / 2, m), ha="center", va="bottom", fontsize=7, color=INK)
         ax.annotate(f"{p:.0f}", (i + width / 2, p), ha="center", va="bottom", fontsize=7, color=INK)
     ax.set_xticks(list(x), [f"{c} client{'s' if c > 1 else ''}" for c in clients])
-    style(ax, "End-to-end latency of successful requests (60 per level, eu-north-1)", "ms")
+    style(ax, "ms")
     ax.legend(frameon=False, fontsize=8, loc="upper left")
     fig.tight_layout()
     fig.savefig(OUT / "fig-latency-concurrency.png")
@@ -74,11 +74,11 @@ def latency_and_throughput() -> None:
     fig, ax = plt.subplots(figsize=(6.4, 3.2), dpi=200)
     ax.plot(clients, rps, color=BLUE, linewidth=2, marker="o", markersize=6)
     for c, r in zip(clients, rps, strict=True):
-        ax.annotate(f"{r:.1f}", (c, r), textcoords="offset points", xytext=(0, 7), ha="center",
+        ax.annotate(f"{r:.2f}", (c, r), textcoords="offset points", xytext=(0, 7), ha="center",
                     fontsize=8, color=INK)
     ax.set_xticks(clients)
     ax.set_xlabel("concurrent clients", color=MUTED)
-    style(ax, "Successful requests per second (mixed workload, no 429)", "requests / s")
+    style(ax, "requests / s")
     fig.tight_layout()
     fig.savefig(OUT / "fig-throughput-concurrency.png")
     plt.close(fig)
@@ -101,7 +101,7 @@ def throttling() -> None:
         ax.annotate(f"{o} / {t}", (o + t + 2, i), va="center", fontsize=8, color=INK)
     ax.set_yticks(list(y), labels)
     ax.set_xlim(0, 115)
-    style(ax, "GET /notes/{id} only: 200 vs 429 (limit 10 req/s, burst 20)", "")
+    style(ax, "")
     ax.grid(axis="x", color=GRID, linewidth=0.8)
     ax.grid(axis="y", visible=False)
     ax.legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2)
@@ -126,10 +126,10 @@ def costs() -> None:
     colors = [BLUE, BLUE, BLUE, ORANGE]
     ax.bar(range(len(rows)), [r[1] for r in rows], color=colors, width=0.6)
     for i, (_l, v) in enumerate(rows):
-        ax.annotate(f"${v:.2f}", (i, v), textcoords="offset points", xytext=(0, 3), ha="center",
+        ax.annotate(f"USD {v:.2f}", (i, v), textcoords="offset points", xytext=(0, 3), ha="center",
                     fontsize=8, color=INK)
     ax.set_xticks(range(len(rows)), [r[0] for r in rows], fontsize=7)
-    style(ax, "Monthly cost: serverless estimates vs. an always-on small VM (USD)", "USD / month")
+    style(ax, "USD / month")
     fig.tight_layout()
     fig.savefig(OUT / "fig-cost-scenarios.png")
     plt.close(fig)
