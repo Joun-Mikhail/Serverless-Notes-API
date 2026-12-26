@@ -1,0 +1,261 @@
+{
+    "MetricAlarms": [
+        {
+            "AlarmName": "serverless-notes-dev-api-5xx",
+            "AlarmArn": "arn:aws:cloudwatch:eu-north-1:<account-id>:alarm:serverless-notes-dev-api-5xx",
+            "AlarmDescription": "The API returned at least one 5xx response in 5 minutes.",
+            "AlarmConfigurationUpdatedTimestamp": "2026-12-01T13:08:25.570000+01:00",
+            "ActionsEnabled": true,
+            "OKActions": [],
+            "AlarmActions": [
+                "arn:aws:sns:eu-north-1:<account-id>:serverless-notes-dev-alarms"
+            ],
+            "InsufficientDataActions": [],
+            "StateValue": "OK",
+            "StateReason": "Threshold Crossed: no datapoints were received for 1 period and 1 missing datapoint was treated as [NonBreaching].",
+            "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-11-17T13:14:54.291+0000\",\"statistic\":\"Sum\",\"period\":300,\"recentDatapoints\":[],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-11-17T13:09:00.000+0000\"}]}",
+            "StateUpdatedTimestamp": "2026-11-17T14:14:54.292000+01:00",
+            "MetricName": "5XXError",
+            "Namespace": "AWS/ApiGateway",
+            "Statistic": "Sum",
+            "Dimensions": [
+                {
+                    "Name": "ApiName",
+                    "Value": "serverless-notes-dev-api"
+                },
+                {
+                    "Name": "Stage",
+                    "Value": "dev"
+                }
+            ],
+            "Period": 300,
+            "EvaluationPeriods": 1,
+            "Threshold": 1.0,
+            "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+            "TreatMissingData": "notBreaching",
+            "StateTransitionedTimestamp": "2026-11-17T14:14:54.292000+01:00"
+        },
+        {
+            "AlarmName": "serverless-notes-dev-api-latency-p95",
+            "AlarmArn": "arn:aws:cloudwatch:eu-north-1:<account-id>:alarm:serverless-notes-dev-api-latency-p95",
+            "AlarmDescription": "p95 API latency above 2 seconds for 3 consecutive 5-minute periods.",
+            "AlarmConfigurationUpdatedTimestamp": "2026-12-01T13:08:25.657000+01:00",
+            "ActionsEnabled": true,
+            "OKActions": [],
+            "AlarmActions": [
+                "arn:aws:sns:eu-north-1:<account-id>:serverless-notes-dev-alarms"
+            ],
+            "InsufficientDataActions": [],
+            "StateValue": "OK",
+            "StateReason": "Threshold Crossed: no datapoints were received for 3 periods and 3 missing datapoints were treated as [NonBreaching].",
+            "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-11-17T13:15:13.408+0000\",\"statistic\":\"p95\",\"period\":300,\"recentDatapoints\":[],\"threshold\":2000.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-11-17T13:10:00.000+0000\"}]}",
+            "StateUpdatedTimestamp": "2026-11-17T14:15:13.409000+01:00",
+            "MetricName": "Latency",
+            "Namespace": "AWS/ApiGateway",
+            "ExtendedStatistic": "p95",
+            "Dimensions": [
+                {
+                    "Name": "ApiName",
+                    "Value": "serverless-notes-dev-api"
+                },
+                {
+                    "Name": "Stage",
+                    "Value": "dev"
+                }
+            ],
+            "Period": 300,
+            "EvaluationPeriods": 3,
+            "Threshold": 2000.0,
+            "ComparisonOperator": "GreaterThanThreshold",
+            "TreatMissingData": "notBreaching",
+            "StateTransitionedTimestamp": "2026-11-17T14:15:13.409000+01:00"
+        },
+        {
+            "AlarmName": "serverless-notes-dev-dynamodb-throttles",
+            "AlarmArn": "arn:aws:cloudwatch:eu-north-1:<account-id>:alarm:serverless-notes-dev-dynamodb-throttles",
+            "AlarmDescription": "DynamoDB throttled read or write requests on the notes table.",
+            "AlarmConfigurationUpdatedTimestamp": "2026-12-01T13:08:25.662000+01:00",
+            "ActionsEnabled": true,
+            "OKActions": [],
+            "AlarmActions": [
+                "arn:aws:sns:eu-north-1:<account-id>:serverless-notes-dev-alarms"
+            ],
+            "InsufficientDataActions": [],
+            "StateValue": "OK",
+            "StateReason": "Threshold Crossed: no datapoints were received for 1 period and 1 missing datapoint was treated as [NonBreaching].",
+            "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-11-17T13:16:28.840+0000\",\"period\":300,\"recentDatapoints\":[],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-11-17T13:10:00.000+0000\"}]}",
+            "StateUpdatedTimestamp": "2026-11-17T14:16:28.841000+01:00",
+            "Dimensions": [],
+            "EvaluationPeriods": 1,
+            "Threshold": 1.0,
+            "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+            "TreatMissingData": "notBreaching",
+            "Metrics": [
+                {
+                    "Id": "total",
+                    "Expression": "SUM(METRICS())",
+                    "Label": "Throttled reads + writes",
+                    "ReturnData": true
+                },
+                {
+                    "Id": "reads",
+                    "MetricStat": {
+                        "Metric": {
+                            "Namespace": "AWS/DynamoDB",
+                            "MetricName": "ReadThrottleEvents",
+                            "Dimensions": [
+                                {
+                                    "Name": "TableName",
+                                    "Value": "serverless-notes-dev-notes"
+                                }
+                            ]
+                        },
+                        "Period": 300,
+                        "Stat": "Sum"
+                    },
+                    "ReturnData": false
+                },
+                {
+                    "Id": "writes",
+                    "MetricStat": {
+                        "Metric": {
+                            "Namespace": "AWS/DynamoDB",
+                            "MetricName": "WriteThrottleEvents",
+                            "Dimensions": [
+                                {
+                                    "Name": "TableName",
+                                    "Value": "serverless-notes-dev-notes"
+                                }
+                            ]
+                        },
+                        "Period": 300,
+                        "Stat": "Sum"
+                    },
+                    "ReturnData": false
+                }
+            ],
+            "StateTransitionedTimestamp": "2026-11-17T14:16:28.841000+01:00"
+        },
+        {
+            "AlarmName": "serverless-notes-dev-lambda-errors",
+            "AlarmArn": "arn:aws:cloudwatch:eu-north-1:<account-id>:alarm:serverless-notes-dev-lambda-errors",
+            "AlarmDescription": "A notes Lambda function crashed, timed out or was throttled.",
+            "AlarmConfigurationUpdatedTimestamp": "2026-12-01T13:08:25.667000+01:00",
+            "ActionsEnabled": true,
+            "OKActions": [],
+            "AlarmActions": [
+                "arn:aws:sns:eu-north-1:<account-id>:serverless-notes-dev-alarms"
+            ],
+            "InsufficientDataActions": [],
+            "StateValue": "OK",
+            "StateReason": "Reset after manual notification-path verification (ID <student-id>).",
+            "StateUpdatedTimestamp": "2026-12-01T13:12:52.954000+01:00",
+            "Dimensions": [],
+            "EvaluationPeriods": 1,
+            "Threshold": 1.0,
+            "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+            "TreatMissingData": "notBreaching",
+            "Metrics": [
+                {
+                    "Id": "total",
+                    "Expression": "SUM(METRICS())",
+                    "Label": "Lambda errors and throttles (all five functions)",
+                    "ReturnData": true
+                },
+                {
+                    "Id": "createErrors",
+                    "MetricStat": {
+                        "Metric": {
+                            "Namespace": "AWS/Lambda",
+                            "MetricName": "Errors",
+                            "Dimensions": [
+                                {
+                                    "Name": "FunctionName",
+                                    "Value": "serverless-notes-dev-create-note"
+                                }
+                            ]
+                        },
+                        "Period": 300,
+                        "Stat": "Sum"
+                    },
+                    "ReturnData": false
+                },
+                {
+                    "Id": "listErrors",
+                    "MetricStat": {
+                        "Metric": {
+                            "Namespace": "AWS/Lambda",
+                            "MetricName": "Errors",
+                            "Dimensions": [
+                                {
+                                    "Name": "FunctionName",
+                                    "Value": "serverless-notes-dev-list-notes"
+                                }
+                            ]
+                        },
+                        "Period": 300,
+                        "Stat": "Sum"
+                    },
+                    "ReturnData": false
+                },
+                {
+                    "Id": "getErrors",
+                    "MetricStat": {
+                        "Metric": {
+                            "Namespace": "AWS/Lambda",
+                            "MetricName": "Errors",
+                            "Dimensions": [
+                                {
+                                    "Name": "FunctionName",
+                                    "Value": "serverless-notes-dev-get-note"
+                                }
+                            ]
+                        },
+                        "Period": 300,
+                        "Stat": "Sum"
+                    },
+                    "ReturnData": false
+                },
+                {
+                    "Id": "updateErrors",
+                    "MetricStat": {
+                        "Metric": {
+                            "Namespace": "AWS/Lambda",
+                            "MetricName": "Errors",
+                            "Dimensions": [
+                                {
+                                    "Name": "FunctionName",
+                                    "Value": "serverless-notes-dev-update-note"
+                                }
+                            ]
+                        },
+                        "Period": 300,
+                        "Stat": "Sum"
+                    },
+                    "ReturnData": false
+                },
+                {
+                    "Id": "deleteErrors",
+                    "MetricStat": {
+                        "Metric": {
+                            "Namespace": "AWS/Lambda",
+                            "MetricName": "Errors",
+                            "Dimensions": [
+                                {
+                                    "Name": "FunctionName",
+                                    "Value": "serverless-notes-dev-delete-note"
+                                }
+                            ]
+                        },
+                        "Period": 300,
+                        "Stat": "Sum"
+                    },
+                    "ReturnData": false
+                }
+            ],
+            "StateTransitionedTimestamp": "2026-12-01T13:12:52.954000+01:00"
+        }
+    ],
+    "CompositeAlarms": [],
+    "LogAlarms": []
+}
