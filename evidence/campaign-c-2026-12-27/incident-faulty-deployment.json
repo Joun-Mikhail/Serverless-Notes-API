@@ -89,5 +89,10 @@
    "first": "2026-12-27 01:53:00.458",
    "last": "2026-12-27 01:53:33.544"
   }
- ]
+ ],
+ "firstCheckRunOnTheFaultyDeployment": {
+  "passed": 16,
+  "failed": 24,
+  "source": "console output; the report file was overwritten by the successful rerun of 01:55"
+ }
 }

@@ -1,5 +1,9 @@
 # AWS cost analysis
 
+> **Version 1.1 (27 December 2026).** The DynamoDB alarm now also watches the index, so the stack
+> has 11 alarm metrics instead of 9: about $1.10 per month idle at list price. The figures below
+> are those of version 1.0; add $0.20 per month to each scenario.
+
 > **Read this first.** The unit prices below are list prices for `eu-north-1` (Stockholm), read from the **AWS Price List API** (`pricing:GetProducts`, filter `regionCode=eu-north-1`) on 2026-11-16. The scenario totals are still **estimates** built on the stated assumptions: the development stack was deployed on 2026-11-17, and the measured usage is compared with these estimates in the reconciliation section below. Usage during the 2026-11-17 tests: roughly 2,000 API requests, 2,000 Lambda invocations and a few thousand DynamoDB request units — a cost of well under one cent at the prices below. Prices exclude VAT and can change; re-check before quoting them in the thesis ([AWS Pricing Calculator](https://calculator.aws/)).
 
 ## Verification status

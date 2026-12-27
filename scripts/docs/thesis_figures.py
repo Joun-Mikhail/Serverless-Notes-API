@@ -19,6 +19,7 @@ from matplotlib.patches import FancyBboxPatch, Rectangle
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs/thesis/figures/print"
+LEVEL_RUNS = ("c01", "c02", "c04", "c08", "c16", "c32")
 WIDTH = 5.9
 FONT = 9
 INK, GREY, FILL = "#111111", "#666666", "#eef1f5"
@@ -272,8 +273,55 @@ def load():
     save(fig, "fig-load")
 
 
+def compare():
+    """Campaign C: the serverless backend and the server variant under the same load."""
+    runs = json.loads(
+        (ROOT / "evidence/campaign-c-2026-12-27/load-comparison.json").read_text()
+    )["runs"]
+    fig, (left, right) = plt.subplots(1, 2, figsize=(WIDTH, 2.9), layout="constrained")
+    for target, name, color, marker in (
+        ("serverless", "serverless", INK, "o"),
+        ("server", "server", GREY, "s"),
+    ):
+        data = [d for d in runs if d["target"] == target and d["run"] in LEVEL_RUNS]
+        x = [d["clients"] for d in data]
+        for key, text, line in (("median", "median", "-"), ("p95", "p95", "--")):
+            left.plot(
+                x,
+                [d["latencyMs"][key] for d in data],
+                line,
+                marker=marker,
+                color=color,
+                label=f"{name}, {text}",
+                markersize=4,
+                linewidth=1,
+            )
+        right.plot(
+            x,
+            [d["successfulRps"] for d in data],
+            "-",
+            marker=marker,
+            color=color,
+            label=name,
+            markersize=4,
+            linewidth=1,
+        )
+    left.set_ylabel("Latency (ms)")
+    left.set_ylim(0, 160)
+    right.set_ylabel("Successful requests per second")
+    right.set_ylim(0, 1150)
+    for ax in (left, right):
+        ax.set_xscale("log", base=2)
+        ax.set_xticks([1, 2, 4, 8, 16, 32], ["1", "2", "4", "8", "16", "32"])
+        ax.set_xlabel("Concurrent clients")
+        ax.grid(color="#dddddd", linewidth=0.6)
+        ax.legend(frameon=False, loc="upper left")
+    save(fig, "fig-compare")
+
+
 def cost():
     fixed, per_million = 0.90, 4.87
+    database = 0.57  # DynamoDB per million requests, paid by the server variant too
     servers = (
         ("t3.small", 0.0216 * 730 + 5.45, "-."),
         ("t4g.small", 0.0172 * 730 + 5.45, "--"),
@@ -291,17 +339,18 @@ def cost():
     for name, price, style in servers:
         ax.plot(
             xs,
-            [price, price],
+            [price + database * v for v in xs],
             style,
             color=GREY,
             linewidth=1.1,
-            label=f"server, {name}",
+            label=f"server, {name}, with database",
         )
-        even = (price - fixed) / per_million
-        ax.plot([even], [price], "o", color=INK, markersize=4)
-        ax.plot([even, even], [0, price], ":", color=GREY, linewidth=0.8)
-    ax.text(3.4, 1.2, "3.5 million", ha="right", fontsize=8.5)
-    ax.text(4.27, 1.2, "4.2 million", ha="left", fontsize=8.5)
+        even = (price - fixed) / (per_million - database)
+        total = price + database * even
+        ax.plot([even], [total], "o", color=INK, markersize=4)
+        ax.plot([even, even], [0, total], ":", color=GREY, linewidth=0.8)
+    ax.text(3.9, 1.2, "4.0 million", ha="right", fontsize=8.5)
+    ax.text(4.8, 1.2, "4.7 million", ha="left", fontsize=8.5)
     for requests, total in ((0.01, 0.96), (0.3, 2.37), (5.0, 25.52)):
         ax.plot(
             [requests],
@@ -337,5 +386,5 @@ def cost():
 
 
 if __name__ == "__main__":
-    for draw in (architecture, delivery, request_flow, auth_flow, load, cost):
+    for draw in (architecture, delivery, request_flow, auth_flow, load, compare, cost):
         draw()

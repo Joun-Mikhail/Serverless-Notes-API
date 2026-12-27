@@ -129,7 +129,7 @@ DynamoDB tries the conditional update. If the condition fails it returns the old
 | Automated tests | **206** backend (99 % coverage) · **118** frontend · **18** browser end-to-end incl. accessibility audit |
 | Response time | Median **≈ 120 ms** end to end; inside Lambda only **≈ 10 ms** |
 | Scaling | 1 → 8 parallel clients: median stayed 120–126 ms, throughput grew linearly, Lambda scaled to 8 instances, **0 errors** |
-| Cost | Thesis-scale usage: **cents**; about **$0.90 / month** idle (alarm metrics) |
+| Cost | Thesis-scale usage: **cents**; about **$1.10 / month** idle (alarm metrics) |
 
 ![Latency under concurrency](docs/thesis/figures/fig-latency-concurrency.png)
 
