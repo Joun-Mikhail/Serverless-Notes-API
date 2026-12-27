@@ -124,7 +124,7 @@ DynamoDB tries the conditional update. If the condition fails it returns the old
 
 | What | Result |
 |---|---|
-| Live API acceptance tests | **38 / 38 passed** (auth, scopes, isolation, validation, errors, CORS, throttling) |
+| Live API acceptance tests | **40 / 40 passed** (auth, scopes, isolation, validation, errors, CORS, throttling) |
 | Token security tests | **10 / 10 passed** (expired, forged and foreign-issuer tokens) |
 | Automated tests | **206** backend (99 % coverage) · **118** frontend · **18** browser end-to-end incl. accessibility audit |
 | Response time | Median **≈ 120 ms** end to end; inside Lambda only **≈ 10 ms** |
