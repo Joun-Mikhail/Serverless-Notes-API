@@ -28,7 +28,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 REGION, STACK, TAG = "eu-north-1", "serverless-notes-dev", "thesis-temp"
 TABLE, ROLE, GROUP = f"{TAG}-notes", f"{TAG}-role", f"{TAG}-sg"
-TYPES = {"loadgen": "c7g.xlarge", "server": "t4g.small"}
+# Both types are among those the account's free plan allows to launch.
+TYPES = {"loadgen": "c7i-flex.large", "server": "t4g.small"}
+ARCHITECTURE = {"loadgen": "x86_64", "server": "arm64"}
 TAGS = [{"Key": TAG, "Value": "true"}]
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "evidence" / "campaign-c-2026-12-27"
@@ -88,7 +90,13 @@ def user_data(role: str, commit: str, environment: dict[str, str]) -> str:
     return f"{head}\nROLE={role}\nCOMMIT={commit}\nENV_LINES={shlex.quote(env)}\n{body}"
 
 
-def launch(role: str, commit: str, environment: dict[str, str], ami: str, subnet: str, group: str) -> str:
+def image(role: str) -> str:
+    name = f"/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-{ARCHITECTURE[role]}"
+    return str(boto3.client("ssm", region_name=REGION).get_parameter(Name=name)["Parameter"]["Value"])
+
+
+def launch(role: str, commit: str, environment: dict[str, str], subnet: str, group: str) -> str:
+    ami = image(role)
     for attempt in range(10):
         try:
             tags = [*TAGS, {"Key": "Name", "Value": f"{TAG}-{role}"}]
@@ -112,8 +120,6 @@ def launch(role: str, commit: str, environment: dict[str, str], ami: str, subnet
 def up() -> None:
     outputs, api_id = stack()
     commit = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
-    ami = boto3.client("ssm", region_name=REGION).get_parameter(
-        Name="/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64")["Parameter"]["Value"]
     vpc = ec2.describe_vpcs(Filters=[{"Name": "is-default", "Values": ["true"]}])["Vpcs"][0]["VpcId"]
     subnet = sorted(ec2.describe_subnets(Filters=[{"Name": "vpc-id", "Values": [vpc]}])["Subnets"],
                     key=lambda s: s["AvailabilityZone"])[0]
@@ -125,7 +131,7 @@ def up() -> None:
     loadgen = launch("loadgen", commit, {
         **shared, "API_BASE_URL": outputs["ApiBaseUrl"], "REST_API_ID": api_id, "USER_POOL_ID": outputs["UserPoolId"],
         "COGNITO_DOMAIN": outputs["CognitoDomain"], "TOKEN_CLIENT_ID": outputs["UserPoolClientId"]},
-        ami, subnet["SubnetId"], group)
+        subnet["SubnetId"], group)
     ec2.get_waiter("instance_running").wait(InstanceIds=[loadgen])
     address = ec2.describe_instances(InstanceIds=[loadgen])["Reservations"][0]["Instances"][0]["PublicIpAddress"]
     ec2.authorize_security_group_ingress(GroupId=group, IpPermissions=[
@@ -133,18 +139,19 @@ def up() -> None:
     launch("server", commit, {
         **shared, "CORS_ALLOW_ORIGIN": outputs["ApiBaseUrl"], "LOG_LEVEL": "INFO",
         "TOKEN_ISSUER": outputs["TokenIssuer"], "TOKEN_CLIENT_ID": outputs["UserPoolClientId"]},
-        ami, subnet["SubnetId"], group)
+        subnet["SubnetId"], group)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "setup.json").write_text(json.dumps({
         "launchedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "commit": commit, "region": REGION,
-        "availabilityZone": subnet["AvailabilityZone"], "ami": ami, "instanceTypes": TYPES,
+        "availabilityZone": subnet["AvailabilityZone"], "instanceTypes": TYPES,
+        "images": {role: image(role) for role in TYPES},
         "serverPath": "load generator to the public IP address of the server, TLS, security group allows only it",
     }, indent=2) + "\n")
     print("launched", commit[:7])
 
 
 def instances() -> list[dict]:
-    found = ec2.describe_instances(Filters=[{"Name": f"tag-key", "Values": [TAG]}])["Reservations"]
+    found = ec2.describe_instances(Filters=[{"Name": "tag-key", "Values": [TAG]}])["Reservations"]
     return [i for r in found for i in r["Instances"]]
 
 
