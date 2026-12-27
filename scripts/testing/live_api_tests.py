@@ -243,6 +243,14 @@ def main() -> None:
         check("V03", "invalid note id", api(base, "GET", "/notes/not-a-uuid", a)[0], 400)
         check("V04", "body over 128 KB", api_full(base, "POST", "/notes", a, raw_body=json.dumps(
             {"title": "big", "content": "x" * (130 * 1024)}).encode())[0], 413)
+        status, body, _h = api_full(base, "POST", "/notes", a, VALID, extra_headers={"Content-Type": "text/plain"})
+        check("V05", "JSON body sent as text/plain", (status, (body or {}).get("error", {}).get("code")),
+              (415, "UNSUPPORTED_MEDIA_TYPE"))
+        status, body, _h = api_full(base, "POST", "/notes", a, VALID,
+                                    extra_headers={"Content-Type": "application/json; charset=utf-8"})
+        if status == 201:
+            created_notes.append((a, body["data"]["noteId"]))
+        check("V06", "application/json with a charset parameter", status, 201)
         origin = {"Origin": args.origin}
         _s, _b, pre = api_full(base, "OPTIONS", "/notes", extra_headers={
             **origin, "Access-Control-Request-Method": "POST",
@@ -259,7 +267,8 @@ def main() -> None:
         check("T12", "DELETE own note", api(base, "DELETE", f"/notes/{note_id}", a)[0], 200)
         check("T14", "GET after delete", api(base, "GET", f"/notes/{note_id}", a)[0], 404)
         check("T15", "DELETE missing note", api(base, "DELETE", f"/notes/{note_id}", a)[0], 404)
-        created_notes.clear()
+        # V06 created a second note; the finally block deletes it.
+        created_notes[:] = [(token, created) for token, created in created_notes if created != note_id]
 
         if not args.skip_throttle:
             # Stage throttle: 10 req/s, burst 20. Requests rejected by the authorizer are not
