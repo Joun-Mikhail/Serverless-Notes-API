@@ -1,7 +1,7 @@
-"""Graphs of campaign C drawn by CloudWatch itself (GetMetricWidgetImage), with their data.
+"""CloudWatch data points of campaign C for two figures of the thesis.
 
 Read-only. CloudWatch keeps one-minute data points for 15 days, so this works only until
-11 January 2027; the returned data is therefore stored next to the images.
+11 January 2027; the returned data is therefore stored in evidence/. thesis_figures.py draws it.
 
     python scripts/docs/cloudwatch_graphs.py
 """
@@ -9,87 +9,54 @@ Read-only. CloudWatch keeps one-minute data points for 15 days, so this works on
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import boto3
 
 ROOT = Path(__file__).resolve().parents[2]
-IMAGES = ROOT / "docs/thesis/figures/print"
 DATA = ROOT / "evidence/campaign-c-2026-12-27/cloudwatch-graphs.json"
 FUNCTIONS = ("create-note", "list-notes", "get-note", "update-note", "delete-note")
 
 
-def lambda_errors() -> list:
-    hidden = [
-        ["AWS/Lambda", "Errors", "FunctionName", f"serverless-notes-dev-{name}", {"id": f"e{i}", "visible": False}]
-        for i, name in enumerate(FUNCTIONS)
-    ]
-    total = {"expression": "FILL(SUM([e0,e1,e2,e3,e4]), 0)", "id": "total", "color": "#a3195b",
-             "label": "Lambda Errors, five functions"}
-    return hidden + [[total]]
-
-
+# (namespace, metric, dimension name, dimension value); no dimension means the whole account
+ERRORS = [("AWS/ApiGateway", "5XXError", "ApiName", "serverless-notes-dev-api")] + [
+    ("AWS/Lambda", "Errors", "FunctionName", f"serverless-notes-dev-{name}") for name in FUNCTIONS
+]
 GRAPHS = {
-    "cw-incident": {
-        "start": "2026-12-27T01:40:00Z",
-        "end": "2026-12-27T02:10:00Z",
-        "stat": "Sum",
-        "title": "Errors per minute, faulty deployment (UTC)",
-        "metrics": [
-            ["AWS/ApiGateway", "5XXError", "ApiName", "serverless-notes-dev-api", "Stage", "dev",
-             {"id": "gw", "visible": False}],
-            [{"expression": "FILL(gw, 0)", "id": "gw0", "label": "API Gateway 5XXError", "color": "#2a78d6"}],
-            *lambda_errors(),
-        ],
-    },
-    "cw-concurrency": {
-        "start": "2026-12-27T02:08:00Z",
-        "end": "2026-12-27T02:45:00Z",
-        "stat": "Maximum",
-        "title": "Concurrent executions, load test (UTC)",
-        "metrics": [["AWS/Lambda", "ConcurrentExecutions",
-                     {"label": "ConcurrentExecutions, maximum per minute", "color": "#2a78d6"}]],
-    },
+    "cw-incident": ("2026-12-27T01:40:00Z", "2026-12-27T02:10:00Z", "Sum", ERRORS),
+    "cw-concurrency": ("2026-12-27T02:08:00Z", "2026-12-27T02:45:00Z", "Maximum",
+                       [("AWS/Lambda", "ConcurrentExecutions")]),
 }
+
+
+def query(number: int, stat: str, namespace: str, metric: str, *dimension: str) -> dict:
+    name, value = dimension or (None, None)
+    return {
+        "Id": f"m{number}",
+        "Label": f"{metric} {value or 'account'}",
+        "MetricStat": {
+            "Metric": {"Namespace": namespace, "MetricName": metric,
+                       "Dimensions": [{"Name": name, "Value": value}] if name else []},
+            "Period": 60,
+            "Stat": stat,
+        },
+    }
 
 
 def main() -> None:
     cloudwatch = boto3.client("cloudwatch", region_name="eu-north-1")
     stored = {}
-    for name, graph in GRAPHS.items():
-        widget = {
-            **graph, "width": 580, "height": 245, "period": 60, "view": "timeSeries", "stacked": False,
-            "region": "eu-north-1", "timezone": "+0000",
-            "yAxis": {"left": {"min": 0, "showUnits": False}},
-        }
-        image = cloudwatch.get_metric_widget_image(MetricWidget=json.dumps(widget))["MetricWidgetImage"]
-        (IMAGES / f"{name}.png").write_bytes(image)
-        queries = []
-        for metric in graph["metrics"]:
-            if "expression" in metric[0]:
-                continue
-            options = metric[-1]
-            dims = metric[2:-1]
-            queries.append({
-                "Id": options.get("id", "m"),
-                "Label": metric[1] + (f" {dims[1]}" if dims else " account"),
-                "MetricStat": {
-                    "Metric": {"Namespace": metric[0], "MetricName": metric[1],
-                               "Dimensions": [{"Name": a, "Value": b} for a, b in zip(dims[::2], dims[1::2])]},
-                    "Period": 60,
-                    "Stat": graph["stat"],
-                },
-            })
+    for name, (start, end, stat, metrics) in GRAPHS.items():
         result = cloudwatch.get_metric_data(
-            MetricDataQueries=queries,
-            StartTime=datetime.fromisoformat(graph["start"]),
-            EndTime=datetime.fromisoformat(graph["end"]),
+            MetricDataQueries=[query(i, stat, *m) for i, m in enumerate(metrics)],
+            StartTime=datetime.fromisoformat(start),
+            EndTime=datetime.fromisoformat(end),
             ScanBy="TimestampAscending",
         )
         stored[name] = {
-            "stat": graph["stat"],
-            "series": {r["Label"]: [[t.astimezone(timezone.utc).strftime("%H:%M"), v] for t, v in zip(r["Timestamps"], r["Values"])]
+            "stat": stat,
+            "series": {r["Label"]: [[t.astimezone(UTC).strftime("%H:%M"), v] for t, v in zip(r["Timestamps"], r["Values"])]
                        for r in result["MetricDataResults"]},
         }
         print(name, stored[name]["series"])

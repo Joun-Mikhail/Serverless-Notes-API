@@ -33,6 +33,8 @@ LEVEL_RUNS = ("c01", "c02", "c04", "c08", "c16", "c32")
 WIDTH = 5.9
 SLESS, SERVER, DATA, ERROR = "#2a78d6", "#d9641e", "#12916a", "#a3195b"
 INK, MUTED, OTHER, GRID = "#111111", "#5c6066", "#8a8f98", "#dddddd"
+# White ground behind a text, so that no grid line runs through it.
+BOX = {"facecolor": "white", "edgecolor": "none", "pad": 0.8}
 STYLE = {
     "serverless": {"color": SLESS, "marker": "o"},
     "server": {"color": SERVER, "marker": "s"},
@@ -48,6 +50,10 @@ plt.rcParams.update(
         "axes.titlesize": 9,
         "axes.labelsize": 9,
         "legend.fontsize": 8.5,
+        "legend.frameon": True,
+        "legend.framealpha": 1,
+        "legend.edgecolor": "none",
+        "legend.fancybox": False,
         "xtick.labelsize": 8.5,
         "ytick.labelsize": 8.5,
         "axes.edgecolor": MUTED,
@@ -101,7 +107,7 @@ def latency_split() -> None:
         ax.barh(i, stats["median"], height=0.55, color=SLESS if i >= 4 else "#8fb8ea")
         ax.plot([stats["median"], stats["p95"]], [i, i], color=INK, linewidth=0.9)
         ax.plot([stats["p95"]], [i], "|", color=INK, markersize=8, markeredgewidth=1)
-        ax.text(stats["p95"] + 5, i, f"{stats['median']:.1f} ({stats['p95']:.1f})", va="center", fontsize=8.5)
+        ax.text(stats["p95"] + 5, i, f"{stats['median']:.1f} ({stats['p95']:.1f})", va="center", fontsize=8.5, bbox=BOX)
     ax.set_yticks(range(len(rows)), [name for name, _ in rows])
     ax.invert_yaxis()
     ax.axhline(3.5, color=MUTED, linewidth=0.6, linestyle=":")
@@ -131,7 +137,7 @@ def memory() -> None:
         cold.plot(x, [d[key]["median"] for d in s], style, marker=marker, color=SLESS, label=label)
     cold.set_title("Cold start (ms)")
     cold.set_ylim(0, 600)
-    cold.legend(frameon=False, loc="upper right")
+    cold.legend(loc="upper right")
     warm.plot(x, [d["warmDurationMs"]["median"] for d in s], "-o", color=SLESS)
     for i, d in enumerate(s):
         value = d["warmDurationMs"]["median"]
@@ -150,7 +156,8 @@ def memory() -> None:
     price.set_yticks([0.03, 0.1, 0.3, 1, 3], ["0.03", "0.1", "0.3", "1", "3"])
     price.minorticks_off()
     price.set_title("Compute cost (USD/million)")
-    price.legend(frameon=False, loc="upper left", ncols=2)
+    price.set_ylabel("logarithmic scale")
+    price.legend(loc="upper left", ncols=2)
     for ax in axes:
         ax.set_xticks(list(x), [str(v) for v in sizes])
         ax.set_xlabel("Memory (MB)")
@@ -171,7 +178,7 @@ def load() -> None:
         left.plot(x, [d["latencyMs"][key] for d in data], style, marker=marker, color=SLESS, label=text)
     left.set_ylim(0, 180)
     left.set_ylabel("Latency (ms)")
-    left.legend(frameon=False, loc="lower center")
+    left.legend(loc="lower center")
     right.plot(x, [d["successfulRps"] for d in data], "-o", color=SLESS)
     right.set_ylabel("Successful requests per second")
     right.set_ylim(0, 350)
@@ -208,16 +215,16 @@ def compare() -> None:
         plt.Line2D([], [], color=SLESS, marker="o", label="serverless"),
         plt.Line2D([], [], color=SERVER, marker="s", label="server"),
     ]
-    left.legend(handles=handles, frameon=False, loc="upper left")
-    left.text(1, 128, "solid: median\ndashed: p95", color=MUTED, fontsize=8.5, va="top")
+    left.legend(handles=handles, loc="upper left")
+    left.text(1.1, 128, "solid: median\ndashed: p95", color=MUTED, fontsize=8.5, va="top", bbox=BOX)
     middle.set_title("Requests per second")
     middle.set_ylim(0, 1150)
-    middle.text(17, 940, "serverless", color=SLESS, fontsize=8.5, ha="right")
-    middle.text(32, 420, "server", color=SERVER, fontsize=8.5, ha="right")
+    middle.text(17, 940, "serverless", color=SLESS, fontsize=8.5, ha="right", bbox=BOX)
+    middle.text(32, 420, "server", color=SERVER, fontsize=8.5, ha="right", bbox=BOX)
     right.set_title(r"Server processors busy (\%)")
     right.set_ylim(0, 105)
     right.axhline(20, color=MUTED, linewidth=0.8, linestyle=":")
-    right.text(32, 10, r"baseline 20 \%", color=MUTED, fontsize=8.5, ha="right")
+    right.text(32, 10, r"baseline 20 \%", color=MUTED, fontsize=8.5, ha="right", bbox=BOX)
     for ax in (left, middle, right):
         clients_axis(ax)
         ax.set_xlabel("Clients")
@@ -251,7 +258,7 @@ def cdf() -> None:
         ax.set_yticks([0, 25, 50, 75, 95])
         ax.grid(True)
     axes[0].set_ylabel(r"Requests answered within (\%)")
-    axes[0].legend(frameon=False, loc="lower right")
+    axes[0].legend(loc="lower right")
     save(fig, "fig-cdf")
 
 
@@ -264,19 +271,82 @@ def throttling() -> None:
     for y, run in zip(positions, rows):
         ok, rejected = run["statusCounts"].get("200", 0), run["statusCounts"].get("429", 0)
         ax.barh(y, ok, color=SLESS, height=0.75)
-        ax.barh(y, rejected, left=ok, color="white", edgecolor=ERROR, hatch="////", height=0.75, linewidth=0.8)
+        if rejected:
+            ax.barh(y, rejected, left=ok, color="white", edgecolor=ERROR, hatch="////", height=0.75, linewidth=0.8)
         ax.text(12, y, f"{ok} accepted", color="white", va="center", fontsize=8.5)
         if rejected:
             ax.text(ok + rejected / 2, y, f"{rejected} rejected (429)", va="center", ha="center", fontsize=8.5,
                     bbox={"facecolor": "white", "edgecolor": "none", "pad": 1})
     ax.plot([320, 320], [-0.55, 2.55], color=INK, linestyle="--", linewidth=1)
-    ax.text(320, -0.6, "token bucket: 20 + 30 s of 10 per second = 320", fontsize=8.5, ha="center", va="bottom")
+    ax.text(320, -0.6, "token bucket: 20 + 30 s of 10 per second = 320", fontsize=8.5, ha="center", va="bottom", bbox=BOX)
     ax.set_yticks(positions, [f"{r['load']}, run {r['run']}" for r in rows])
     ax.set_ylim(6.1, -1.3)
     ax.set_xlim(0, 900)
     ax.set_xlabel("Requests of one run (900 sent in 30 s)")
     ax.grid(True, axis="x")
     save(fig, "fig-throttling")
+
+
+def minute_of(clock: str) -> int:
+    hours, minutes = clock.split(":")
+    return 60 * int(hours) + int(minutes)
+
+
+def clock_axis(ax, first: str, last: str, step: int) -> None:
+    ticks = range(minute_of(first), minute_of(last) + 1, step)
+    ax.set_xticks(list(ticks), [f"{t // 60:02d}:{t % 60:02d}" for t in ticks])
+    ax.set_xlim(minute_of(first) - 0.6, minute_of(last) + 0.6)
+    ax.set_xlabel("Time (UTC)")
+
+
+def cloudwatch_errors() -> None:
+    """Faulty deployment: errors per minute at the gateway and in the five functions."""
+    series = read(CAMPAIGN_C / "cloudwatch-graphs.json")["cw-incident"]["series"]
+    gateway, functions = {}, {}
+    for name, points in series.items():
+        target = gateway if name.startswith("5XXError") else functions
+        for clock, value in points:
+            target[minute_of(clock)] = target.get(minute_of(clock), 0) + value
+    fig, ax = plt.subplots(figsize=(WIDTH, 2.2), layout="constrained")
+    for data, shift, label, marker, face, hatch in (
+        (gateway, -0.21, "server errors (5xx) at API Gateway", "s", ERROR, None),
+        (functions, 0.21, "errors of the five Lambda functions", "o", "white", "////"),
+    ):
+        x = [t + shift for t in sorted(data)]
+        y = [data[t] for t in sorted(data)]
+        ax.bar(x, y, width=0.4, color=face, edgecolor=ERROR, hatch=hatch, linewidth=0.8, label=label)
+        ax.plot(x, [v if v == 0 else float("nan") for v in y], marker, color=ERROR, markerfacecolor=face,
+                markersize=3.5, clip_on=False, linestyle="none")
+        for t, v in zip(x, y):
+            if v:
+                ax.text(t + (-0.05 if shift < 0 else 0.05), v + 3, f"{v:.0f}", fontsize=8.5,
+                        ha="right" if shift < 0 else "left")
+    clock_axis(ax, "01:45", "02:10", 5)
+    ax.set_ylim(0, 135)
+    ax.set_yticks([0, 25, 50, 75, 100, 125])
+    ax.set_ylabel("Errors per minute")
+    ax.grid(True, axis="y")
+    ax.legend(loc="upper right")
+    save(fig, "fig-cw-incident")
+
+
+def cloudwatch_concurrency() -> None:
+    """Campaign C: concurrent executions of the account, maximum of each minute."""
+    series = read(CAMPAIGN_C / "cloudwatch-graphs.json")["cw-concurrency"]["series"]
+    (points,) = series.values()
+    x = [minute_of(clock) for clock, _ in points]
+    y = [value for _, value in points]
+    fig, ax = plt.subplots(figsize=(WIDTH, 2.2), layout="constrained")
+    ax.plot(x, y, "-", **STYLE["serverless"])
+    top = max(range(len(y)), key=y.__getitem__)
+    ax.text(x[top], y[top] + 1.5, f"{y[top]:.0f}", ha="center", fontsize=8.5, bbox=BOX)
+    clock_axis(ax, "02:10", "02:40", 5)
+    ax.set_xlim(x[0] - 0.6, x[-1] + 0.6)
+    ax.set_ylim(0, 45)
+    ax.set_yticks([0, 10, 20, 30, 40])
+    ax.set_ylabel("Concurrent executions")
+    ax.grid(True)
+    save(fig, "fig-cw-concurrency")
 
 
 SCENARIOS = ("Demonstration", "Small", "Moderate")
@@ -302,7 +372,7 @@ def cost_components() -> None:
         top = max(values)
         for y, v in enumerate(values):
             text = r"$<$0.01" if v < 0.01 else f"{v:.2f}"
-            ax.text(v + top * 0.03, y, text, va="center", fontsize=8.5)
+            ax.text(v + top * 0.03, y, text, va="center", fontsize=8.5, bbox=BOX)
         ax.set_xlim(0, top * 1.45)
         ax.set_title(f"{name}: USD {total:.2f}")
         ax.set_xlabel("USD per month")
@@ -331,18 +401,19 @@ def cost() -> None:
         side, shift = ("right", -0.08) if name == "t4g.small" else ("left", 0.08)
         ax.text(even + shift, 1.2, f"{even:.1f} million", ha=side, fontsize=8.5)
     for requests, total in ((0.01, 1.15), (0.3, 2.57), (5.0, 25.70)):
-        ax.plot([requests], [total], "s", color="white", markeredgecolor=SLESS, markersize=5, zorder=5)
-    ax.annotate("demonstration and small", (0.3, 2.57), textcoords="offset points", xytext=(9, -5), fontsize=8.5)
+        ax.plot([requests], [total], "s", color="white", markeredgecolor=SLESS, markersize=5, zorder=5, clip_on=False)
+    ax.annotate("demonstration and small", (0.3, 2.57), textcoords="offset points", xytext=(9, -5), fontsize=8.5, bbox=BOX)
     ax.annotate("moderate", (5.0, 25.70), textcoords="offset points", xytext=(-6, 6), ha="right", fontsize=8.5)
     ax.set_xlim(0, 6)
     ax.set_ylim(0, 32)
     ax.set_xlabel("Requests per month (millions)")
     ax.set_ylabel("Cost per month (USD)")
     ax.grid(True)
-    ax.legend(frameon=False, loc="upper left")
+    ax.legend(loc="upper left")
     save(fig, "fig-cost")
 
 
 if __name__ == "__main__":
-    for draw in (latency_split, memory, load, compare, cdf, throttling, cost_components, cost):
+    for draw in (latency_split, memory, load, compare, cdf, throttling, cost_components, cost,
+                 cloudwatch_errors, cloudwatch_concurrency):
         draw()

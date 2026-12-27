@@ -83,7 +83,7 @@ with token verification on a `t4g.small`. Results of the run: `load-comparison.j
 ```bash
 uv run --no-project --with matplotlib python scripts/docs/thesis_figures.py   # thesis charts (needs pdflatex)
 python scripts/docs/thesis_diagrams.py --icons <unpacked AWS icon package>     # thesis diagrams
-python scripts/docs/cloudwatch_graphs.py                                       # until 11 January 2027
+python scripts/docs/cloudwatch_graphs.py                                       # data points, until 11 January 2027
 uv run --no-project --with matplotlib python scripts/docs/make_figures.py     # earlier charts
 node scripts/docs/render_diagrams.mjs                                          # earlier diagrams
 make destroy                # deletes the backend stack after confirmation

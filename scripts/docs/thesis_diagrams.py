@@ -78,6 +78,7 @@ def compile_tex(name: str, body: str, icons: dict[str, str], work: Path) -> None
     run = subprocess.run(
         ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", f"{name}.tex"],
         cwd=work,
+        check=False,
         capture_output=True,
         text=True,
     )
@@ -93,12 +94,12 @@ def architecture() -> str:
 \icon{cf}{(2.95,2.3)}{<cloudfront>}{CloudFront}
 \icon{s3}{(5.15,2.3)}{<s3>}{S3 bucket}
 \icon{cog}{(2.95,-2.6)}{<cognito>}{Cognito\\user pool}
-\icon{api}{(4.95,0)}{<apigw>}{API Gateway\\REST API,\\authorizer}
-\icon{fn}{(8.7,0)}{<lambda>}{Lambda\\five functions}
-\icon{db}{(12.4,0)}{<dynamodb>}{DynamoDB table\\and index}
-\icon{cw}{(8.7,-3.05)}{<cloudwatch>}{CloudWatch\\logs, alarms}
+\icon{api}{(4.7,0)}{<apigw>}{API Gateway\\REST API,\\authorizer}
+\icon{fn}{(8.45,0)}{<lambda>}{Lambda\\five functions}
+\icon{db}{(12.15,0)}{<dynamodb>}{DynamoDB table\\and index}
+\icon{cw}{(8.45,-3.05)}{<cloudwatch>}{CloudWatch\\logs, alarms}
 \begin{scope}[on background layer]
-  \node[grp, fit=(user)(user-t)] (g1) {};
+  \node[grp, fit=(user)(user-t), inner xsep=4pt] (g1) {};
   \node[grp, fit=(cf)(cf-t)(s3)(s3-t), inner xsep=9pt] (g2) {};
   \node[grp, fit=(cog)(cog-t), inner xsep=9pt] (g3) {};
   \node[grp, fit=(api)(api-t), inner xsep=5pt] (g4) {};
@@ -106,21 +107,21 @@ def architecture() -> str:
   \node[grp, draw=data, fill=data!6, fit=(db)(db-t), inner xsep=5pt] (g6) {};
   \node[grp, fit=(cw)(cw-t), inner xsep=9pt] (g7) {};
 \end{scope}
-\node[gname, anchor=south] at (g1.north) {Client};
-\node[gname, anchor=south] at (g2.north) {Web delivery};
+\node[gname, anchor=north] at (g1.south) {Client};
+\node[gname, anchor=north] at (g2.south) {Web delivery};
 \node[gname, anchor=north] at (g3.south) {Identity};
 \node[gname, anchor=north] at (g4.south) {API};
-\node[gname, anchor=south] at (g5.north) {Compute};
-\node[gname, anchor=south] at (g6.north) {Data};
+\node[gname, anchor=north] at (g5.south) {Compute};
+\node[gname, anchor=north] at (g6.south) {Data};
 \node[gname, anchor=north] at (g7.south) {Monitoring};
 \draw[flow] (user.north) |- node[lab, pos=0.75] {1 files} (cf.west);
 \draw[flow] (cf) -- (s3);
-\draw[flow, {Stealth[length=5pt]}-{Stealth[length=5pt]}] (user-t.south) |- node[lab, pos=0.72] {2 sign-in\\3 tokens} (cog.west);
+\draw[flow, {Stealth[length=5pt]}-{Stealth[length=5pt]}] (g1.west) -- ++(-0.22,0) |- node[lab, pos=0.75] {2 sign-in\\3 tokens} (cog.west);
 \draw[flow] (user.east) -- node[lab] {4 request\\and token} (api.west);
-\draw[side] (api-t.west) -| node[lab, pos=0.25] {keys} (cog.north);
+\draw[side] (api-t.west) -| node[lab, pos=0.75] {keys} (cog.north);
 \draw[flow] (api) -- node[lab] {5 claims} (fn);
 \draw[flow] (fn) -- node[lab, pos=0.46] {6 read,\\write} (db);
-\draw[side] (g5.south) -- node[lab] {logs} (cw.north);
+\draw[side] ([yshift=-4mm]g5.east) -- ++(0.55,0) |- node[lab, pos=0.25] {logs} (g7.east);
 \draw[side] (g4.east |- 0,-1.72) -| node[lab, pos=0.25] {metrics} ([xshift=-6mm]g7.north);
 """
 
@@ -160,13 +161,13 @@ def sequence(heads, messages, width_cm=14.4, frames=()) -> str:
             continue
         kind = {"call": "flow", "reply": "side", "error": "flow, dashed, draw=err", "ok": "side, draw=ink"}[style]
         colour = ", text=err" if style == "error" else ""
-        out.append(rf"\draw[{kind}] ({xa},{y}) -- node[lab, above=0.5pt{colour}] {{{text}}} ({xb},{y});")
+        out.append(rf"\draw[{kind}] ({xa},{y}) -- node[lab, above=1.8pt{colour}] {{{text}}} ({xb},{y});")
     return "\n".join(out) + "\n"
 
 
 def auth_flow() -> str:
     return sequence(
-        [(1.0, "Browser"), (5.2, r"Cognito\\user pool"), (9.6, r"API\\Gateway"), (13.2, r"Lambda\\function")],
+        [(1.0, "Browser"), (6.3, r"Cognito\\user pool"), (10.5, r"API\\Gateway"), (13.7, r"Lambda\\function")],
         [
             (-1.12, 0, 1, r"1 /oauth2/authorize, code\_challenge", "call"),
             (-1.75, 1, 0, "2 hosted sign-in page", "reply"),
@@ -245,30 +246,31 @@ def data_model() -> str:
 \draw[flow] (r.east) -- (t.west |- r);
 \draw[flow] (u.east) -- (t.west |- u);
 \draw[flow] (l.east) -- (g.west |- l);
-\node[box, draw=rule, text width=24mm] (co) at (11.35,0) {\textbf{Cognito user}\\\texttt{sub}, e-mail};
-\draw[side] (co) -- node[lab, above] {\texttt{userId}\\= \texttt{sub}} (t);
+\node[box, draw=rule, text width=24mm] (co) at (11.35,-1.95) {\textbf{Cognito user}\\\texttt{sub}, e-mail};
+\draw[side] (co.north) |- node[lab, pos=0.22] {\texttt{userId}\\= \texttt{sub}} (t.east);
 """
 
 
 def decision() -> str:
     steps = [
         (r"token usable,\\scope granted?", r"no", r"\textbf{401} or \textbf{403}\\by API Gateway"),
-        (r"identifier and\\body valid?", r"no", r"\textbf{400}\\(body also 413, 415)"),
+        (r"identifier and\\body valid?", r"no", r"\textbf{400} (body\\also 413, 415)"),
         (r"note exists?", r"no", r"\textbf{404}\\NOT\_FOUND"),
-        (r"owner = caller?", r"no", r"\textbf{403}\\FORBIDDEN"),
+        (r"owner =\\caller?", r"no", r"\textbf{403}\\FORBIDDEN"),
         (r"PUT with an\\old version?", r"yes", r"\textbf{409}\\VERSION\_CONFLICT"),
     ]
-    out = [r"\node[box, fill=rule!25] (start) at (0,0) {request to /notes/\{id\}};"]
-    previous, previous_label = "start", ""
+    out = [r"\node[box, fill=rule!25] (start) at (0,1.55) {request to\\/notes/\{id\}};"]
+    out.append(r"\draw[flow] (start) -- (0,0.5);")
     for i, (question, branch, result) in enumerate(steps):
-        y = -1.15 - 1.18 * i
-        out.append(rf"\node[box, draw=muted, rounded corners=9pt, inner sep=2pt, font=\fsm, minimum width=36mm, minimum height=8.6mm] (q{i}) at (0,{y}) {{{question}}};")
-        out.append(rf"\node[ebox, minimum width=38mm] (e{i}) at (5.4,{y}) {{{result}}};")
-        out.append(rf"\draw[flow] ({previous}) -- node[lab, right] {{{previous_label}}} (q{i});")
-        out.append(rf"\draw[flow, draw=err] (q{i}) -- node[lab, above] {{{branch}}} (e{i});")
-        previous, previous_label = f"q{i}", "no" if branch == "yes" else "yes"
-    out.append(r"\node[sbox, minimum width=40mm] (ok) at (0,-6.95) {\textbf{200}};")
-    out.append(r"\draw[flow] (q4) -- node[lab, right] {no} (ok);")
+        x = (0, 2.85, 5.7, 8.55, 11.78)[i]
+        out.append(rf"\node[box, draw=muted, rounded corners=9pt, inner sep=1pt, font=\fsm, minimum width=21mm, minimum height=10mm] (q{i}) at ({x},0) {{{question}}};")
+        out.append(rf"\node[ebox, font=\fsm, inner sep=2pt, minimum width=26mm, minimum height=11mm] (e{i}) at ({x},-1.9) {{{result}}};")
+        out.append(rf"\draw[flow, draw=err] (q{i}) -- node[lab, right=1.5pt, pos=0.4] {{{branch}}} (e{i});")
+        if i:
+            passed = "no" if steps[i - 1][1] == "yes" else "yes"
+            out.append(rf"\draw[flow] (q{i - 1}) -- node[lab, above=1.5pt, pos=0.4] {{{passed}}} (q{i});")
+    out.append(r"\node[sbox, minimum width=21mm] (ok) at (11.78,1.55) {\textbf{200}};")
+    out.append(r"\draw[flow] (q4) -- node[lab, right=1.5pt, pos=0.4] {no} (ok);")
     return "\n".join(out) + "\n"
 
 
