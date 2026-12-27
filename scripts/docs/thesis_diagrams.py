@@ -95,7 +95,7 @@ def architecture() -> str:
 \icon{s3}{(5.15,2.3)}{<s3>}{S3 bucket}
 \icon{cog}{(2.95,-2.6)}{<cognito>}{Cognito\\user pool}
 \icon{api}{(4.7,0)}{<apigw>}{API Gateway\\REST API,\\authorizer}
-\icon{fn}{(8.45,0)}{<lambda>}{Lambda\\five functions}
+\icon{fn}{(8.45,0)}{<lambda>}{Lambda\\six functions}
 \icon{db}{(12.15,0)}{<dynamodb>}{DynamoDB table\\and index}
 \icon{cw}{(8.45,-3.05)}{<cloudwatch>}{CloudWatch\\logs, alarms}
 \begin{scope}[on background layer]
@@ -122,7 +122,7 @@ def architecture() -> str:
 \draw[flow] (api) -- node[lab] {5 claims} (fn);
 \draw[flow] (fn) -- node[lab, pos=0.46] {6 read,\\write} (db);
 \draw[side] ([yshift=-4mm]g5.east) -- ++(0.55,0) |- node[lab, pos=0.25] {logs} (g7.east);
-\draw[side] (g4.east |- 0,-1.72) -| node[lab, pos=0.25] {metrics} ([xshift=-6mm]g7.north);
+\draw[side] (g4.east |- 0,-1.72) -| node[lab, pos=0.25] {logs, metrics} ([xshift=-6mm]g7.north);
 """
 
 
@@ -133,7 +133,7 @@ def delivery() -> str:
 \node[box, minimum width=27mm, minimum height=12mm] (pc) at (3.8,0) {Developer's PC\\build, change set};
 \icon{cfn}{(7.1,0)}{<cfn>}{CloudFormation}
 \node[sbox, minimum width=31mm, minimum height=12mm] (st) at (10.9,0) {Backend stack\\Web client stack};
-\icon{cw}{(10.9,-2.4)}{<cloudwatch>}{CloudWatch\\logs, 4 alarms}
+\icon{cw}{(10.9,-2.4)}{<cloudwatch>}{CloudWatch\\logs, 5 alarms}
 \icon{sns}{(7.1,-2.4)}{<sns>}{SNS e-mail}
 \draw[flow] (git) -- node[lab] {pull request} (ci);
 \draw[flow] (git) -- (pc);

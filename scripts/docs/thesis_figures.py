@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs/thesis/figures/print"
 CAMPAIGN_B = ROOT / "evidence/followup-2026-12"
 CAMPAIGN_C = ROOT / "evidence/campaign-c-2026-12-27"
+CAMPAIGN_D = ROOT / "evidence/campaign-d-2026-12-28"
 LEVEL_RUNS = ("c01", "c02", "c04", "c08", "c16", "c32")
 WIDTH = 5.9
 SLESS, SERVER, DATA, ERROR = "#2a78d6", "#d9641e", "#12916a", "#a3195b"
@@ -231,6 +232,60 @@ def compare() -> None:
     save(fig, "fig-compare")
 
 
+def spread() -> None:
+    """Campaign D: every repetition of the closed-loop runs, with the median of the three."""
+    runs = read(CAMPAIGN_D / "summary.json")["runs"]
+    fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 2.5), layout="constrained")
+    for ax, key, title in zip(axes, ("rps", "p95"), ("Requests per second", "95th percentile of latency (ms)")):
+        for target, shift in (("serverless", -0.14), ("server", 0.14)):
+            for i, clients in enumerate((1, 8, 32)):
+                values = sorted(r[key] for r in runs if r["target"] == target and not r["rate"] and r["clients"] == clients)
+                style = STYLE[target]
+                ax.plot([i + shift - 0.05, i + shift, i + shift + 0.05][: len(values)], values, linestyle="", **style)
+                middle = values[len(values) // 2]
+                ax.plot([i + shift - 0.11, i + shift + 0.11], [middle, middle], color=style["color"], linewidth=0.9)
+        ax.set_title(title)
+        ax.set_xticks(range(3), ["1", "8", "32"])
+        ax.set_xlabel("Clients")
+        ax.set_ylim(0, None)
+        ax.grid(True, axis="y")
+    axes[0].legend(handles=[
+        plt.Line2D([], [], color=SLESS, marker="o", linestyle="", label="serverless"),
+        plt.Line2D([], [], color=SERVER, marker="s", linestyle="", label="server"),
+    ], loc="upper left")
+    save(fig, "fig-d-spread")
+
+
+def rates() -> None:
+    """Campaign D: achieved rate and 99th percentile at the fixed arrival rates."""
+    runs = [r for r in read(CAMPAIGN_D / "summary.json")["runs"] if r["rate"]]
+    fig, (left, right) = plt.subplots(1, 2, figsize=(WIDTH, 2.6), layout="constrained")
+    for target, shift in (("serverless", -18), ("server", 18)):
+        data = [r for r in runs if r["target"] == target]
+        offered = sorted({r["rate"] for r in data})
+        for ax, key in ((left, "rps"), (right, "p99FromDue")):
+            style = STYLE[target]
+            ax.plot([r["rate"] + shift for r in data], [r[key] for r in data], linestyle="", **style)
+            middles = [sorted(r[key] for r in data if r["rate"] == x) for x in offered]
+            ax.plot([x + shift for x in offered], [m[len(m) // 2] for m in middles], color=style["color"],
+                    linestyle="-" if target == "serverless" else "--", linewidth=0.9)
+    top = max(r["rate"] for r in runs)
+    left.plot([0, top], [0, top], color=MUTED, linewidth=0.8, linestyle=":")
+    left.set_title("Successful requests per second")
+    right.set_title("99th percentile from planned time (ms)")
+    right.set_yscale("log")
+    right.axhline(1000, color=MUTED, linewidth=0.8, linestyle=":")
+    for ax in (left, right):
+        ax.set_xlabel("Offered requests per second")
+        ax.set_xticks(sorted({r["rate"] for r in runs}))
+        ax.grid(True)
+    left.legend(handles=[
+        plt.Line2D([], [], color=SLESS, marker="o", label="serverless"),
+        plt.Line2D([], [], color=SERVER, marker="s", linestyle="--", label="server"),
+    ], loc="upper left")
+    save(fig, "fig-d-rates")
+
+
 def cdf() -> None:
     """Campaign C: distribution of the latency of every measured request at 1 and 32 clients."""
     wanted = {"c01": 1, "c32": 32}
@@ -359,13 +414,14 @@ COMPONENTS = (
     ("DynamoDB reads", (0.0024, 0.07, 1.18), DATA),
     ("DynamoDB storage", (0.0005, 0.01, 0.27), DATA),
     ("CloudWatch logs", (0.005, 0.15, 2.49), OTHER),
-    ("CloudWatch alarms", (1.10, 1.10, 1.10), OTHER),
+    ("CloudWatch access logs", (0.001, 0.029, 0.476), OTHER),
+    ("Alarms, custom metric", (1.60, 1.60, 1.60), OTHER),
 )
 
 
 def cost_components() -> None:
     fig, axes = plt.subplots(1, 3, figsize=(WIDTH, 2.6), layout="constrained", sharey=True)
-    for i, (ax, name, total) in enumerate(zip(axes, SCENARIOS, (1.15, 2.57, 25.70))):
+    for i, (ax, name, total) in enumerate(zip(axes, SCENARIOS, (1.65, 3.10, 26.70))):
         values = [v[i] for _, v, _ in COMPONENTS]
         assert abs(sum(values) - total) < 0.02, (name, sum(values))
         ax.barh(range(len(values)), values, color=[c for _, _, c in COMPONENTS], height=0.65)
@@ -383,7 +439,7 @@ def cost_components() -> None:
 
 
 def cost() -> None:
-    fixed, per_million = 1.10, 4.87
+    fixed, per_million = 1.60, 4.97
     database = 0.57  # DynamoDB per million requests, paid by the server variant too
     servers = (
         ("t3.small", 0.0216 * 730 + 5.45, "-."),
@@ -400,10 +456,10 @@ def cost() -> None:
         ax.plot([even, even], [0, total], ":", color=MUTED, linewidth=0.8)
         side, shift = ("right", -0.08) if name == "t4g.small" else ("left", 0.08)
         ax.text(even + shift, 1.2, f"{even:.1f} million", ha=side, fontsize=8.5)
-    for requests, total in ((0.01, 1.15), (0.3, 2.57), (5.0, 25.70)):
+    for requests, total in ((0.01, 1.65), (0.3, 3.10), (5.0, 26.70)):
         ax.plot([requests], [total], "s", color="white", markeredgecolor=SLESS, markersize=5, zorder=5, clip_on=False)
-    ax.annotate("demonstration and small", (0.3, 2.57), textcoords="offset points", xytext=(9, -5), fontsize=8.5, bbox=BOX)
-    ax.annotate("moderate", (5.0, 25.70), textcoords="offset points", xytext=(-6, 6), ha="right", fontsize=8.5)
+    ax.annotate("demonstration and small", (0.3, 3.10), textcoords="offset points", xytext=(9, -5), fontsize=8.5, bbox=BOX)
+    ax.annotate("moderate", (5.0, 26.70), textcoords="offset points", xytext=(-6, 6), ha="right", fontsize=8.5)
     ax.set_xlim(0, 6)
     ax.set_ylim(0, 32)
     ax.set_xlabel("Requests per month (millions)")
@@ -415,5 +471,5 @@ def cost() -> None:
 
 if __name__ == "__main__":
     for draw in (latency_split, memory, load, compare, cdf, throttling, cost_components, cost,
-                 cloudwatch_errors, cloudwatch_concurrency):
+                 cloudwatch_errors, cloudwatch_concurrency, spread, rates):
         draw()
