@@ -15,6 +15,7 @@ from __future__ import annotations
 import base64
 import gzip
 import json
+import os
 import shlex
 import subprocess
 import sys
@@ -33,7 +34,8 @@ TYPES = {"loadgen": "c7i-flex.large", "server": "t4g.small"}
 ARCHITECTURE = {"loadgen": "x86_64", "server": "arm64"}
 TAGS = [{"Key": TAG, "Value": "true"}]
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "evidence" / "campaign-c-2026-12-27"
+CAMPAIGN = os.environ.get("CAMPAIGN", "c")
+OUT = ROOT / "evidence" / ("campaign-d-2026-12-28" if CAMPAIGN == "d" else "campaign-c-2026-12-27")
 
 ec2 = boto3.client("ec2", region_name=REGION)
 iam = boto3.client("iam")
@@ -86,6 +88,9 @@ def create_role(table_arn: str, api_id: str, pool_id: str) -> None:
 def user_data(role: str, commit: str, environment: dict[str, str]) -> str:
     env = "\n".join(f"{k}={v}" for k, v in environment.items())
     script = (ROOT / "scripts" / "comparison" / "instance.sh").read_text()
+    if CAMPAIGN == "d":  # shutdown after 3 hours, throttle restore after 150 minutes
+        script = script.replace("shutdown -h +170", "shutdown -h +180").replace(
+            "--on-active=120min", "--on-active=150min")
     head, _, body = script.partition("\n")
     return f"{head}\nROLE={role}\nCOMMIT={commit}\nENV_LINES={shlex.quote(env)}\n{body}"
 
@@ -131,7 +136,7 @@ def up() -> None:
         TagSpecifications=[{"ResourceType": "security-group", "Tags": TAGS}])["GroupId"]
     shared = {"AWS_DEFAULT_REGION": REGION, "NOTES_TABLE_NAME": TABLE, "NOTES_USER_INDEX_NAME": "byUser"}
     loadgen = launch("loadgen", commit, {
-        **shared, "API_BASE_URL": outputs["ApiBaseUrl"], "REST_API_ID": api_id, "USER_POOL_ID": outputs["UserPoolId"],
+        **shared, "CAMPAIGN": CAMPAIGN, "API_BASE_URL": outputs["ApiBaseUrl"], "REST_API_ID": api_id, "USER_POOL_ID": outputs["UserPoolId"],
         "COGNITO_DOMAIN": outputs["CognitoDomain"], "TOKEN_CLIENT_ID": outputs["UserPoolClientId"]},
         subnet["SubnetId"], group)
     ec2.get_waiter("instance_running").wait(InstanceIds=[loadgen])
@@ -158,8 +163,6 @@ def instances() -> list[dict]:
 
 
 def status() -> None:
-    import os
-
     os.environ["NOTES_TABLE_NAME"] = TABLE
     from common import get
 
@@ -168,14 +171,40 @@ def status() -> None:
     items = db.scan(TableName=TABLE, ProjectionExpression="noteId",
                     FilterExpression="begins_with(noteId, :p)",
                     ExpressionAttributeValues={":p": {"S": "result#"}})["Items"]
-    print(sorted({i["noteId"]["S"].split("#")[1] for i in items}))
+    print(sorted({i["noteId"]["S"].split("#")[1] for i in items if "-rows" not in i["noteId"]["S"]}))
     done = get("done")
     print("done:", done.decode() if done else None)
 
 
-def fetch() -> None:
-    import os
+def fetch_d() -> None:
+    os.environ["NOTES_TABLE_NAME"] = TABLE
+    from common import get
 
+    done = json.loads(get("done") or b"{}")
+    runs, rows = [], ["run,t,op,status,ms,msFromDue"]
+    for name in done.get("runs", []):
+        runs.append(json.loads(get(f"d-{name}")))
+        text = gzip.decompress(get(f"d-{name}-rows")).decode()
+        rows += [f"{name},{line}" for line in text.splitlines()]
+    OUT.mkdir(parents=True, exist_ok=True)
+    result = {"notes": done, "runs": runs,
+              "loadGeneratorCpu": json.loads(get("loadgen-cpu") or b"[]"),
+              "serverCpu": json.loads(get("server-cpu") or b"[]")}
+    (OUT / "load.json").write_text(json.dumps(result, indent=1) + "\n")
+    with gzip.open(OUT / "load-requests.csv.gz", "wt") as handle:
+        handle.write("\n".join(rows) + "\n")
+    for role in ("loadgen", "server"):
+        log = get(f"log-{role}")
+        if log:
+            print(f"--- {role} log (end) ---\n" + log.decode(errors="replace")[-1500:])
+    print(len(runs), "runs,", len(rows) - 1, "requests; stopped:", done.get("stopped"),
+          "error:", done.get("error"), "throttle:", done.get("throttleAtEnd"))
+
+
+def fetch() -> None:
+    if CAMPAIGN == "d":
+        fetch_d()
+        return
     os.environ["NOTES_TABLE_NAME"] = TABLE
     from common import get
 
