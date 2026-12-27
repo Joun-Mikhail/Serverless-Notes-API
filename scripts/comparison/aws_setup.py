@@ -122,7 +122,7 @@ def up() -> None:
     commit = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
     vpc = ec2.describe_vpcs(Filters=[{"Name": "is-default", "Values": ["true"]}])["Vpcs"][0]["VpcId"]
     subnet = sorted(ec2.describe_subnets(Filters=[{"Name": "vpc-id", "Values": [vpc]}])["Subnets"],
-                    key=lambda s: s["AvailabilityZone"])[0]
+                    key=lambda s: s["AvailabilityZone"])[1]  # the second zone: the first had no t4g.small
     create_role(create_table(), api_id, outputs["UserPoolId"])
     group = ec2.create_security_group(
         GroupName=GROUP, Description="temporary: server variant, from the load generator only", VpcId=vpc,
