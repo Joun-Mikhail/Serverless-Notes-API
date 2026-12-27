@@ -1,4 +1,4 @@
-"""The five note operations as pure functions: (Request, NotesService) -> Result.
+"""The six operations of the API as pure functions: (Request, NotesService) -> Result.
 
 They contain no AWS or HTTP-envelope code, which keeps them trivial to unit test.
 """
@@ -8,6 +8,7 @@ from __future__ import annotations
 from notes_api.errors import ValidationError
 from notes_api.http import Request, Result
 from notes_api.pagination import decode_cursor, encode_cursor
+from notes_api.services.account_service import AccountService
 from notes_api.services.notes_service import NotesService
 from notes_api.validation.notes import (
     parse_json_object,
@@ -66,3 +67,8 @@ def delete_note(request: Request, service: NotesService) -> Result:
     note_id = validate_note_id(request.path_parameters.get("id"))
     service.delete_note(request.user_id, note_id)
     return Result(200, {"noteId": note_id, "deleted": True})
+
+
+def delete_account(request: Request, service: AccountService) -> Result:
+    # Path, query and body are ignored: only the account of the token can be deleted.
+    return Result(200, {"deleted": True, "notesDeleted": service.delete_account(request.user_id)})

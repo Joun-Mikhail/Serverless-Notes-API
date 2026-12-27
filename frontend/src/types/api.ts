@@ -33,6 +33,11 @@ export interface NotesPage {
   meta: ListMeta
 }
 
+export interface DeleteAccountResult {
+  deleted: true
+  notesDeleted: number
+}
+
 export interface DeleteResult {
   noteId: string
   deleted: true

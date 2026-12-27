@@ -21,7 +21,6 @@ from typing import Any
 from notes_api.errors import AppError, MalformedJsonError, UnsupportedMediaTypeError
 from notes_api.logging_utils import get_logger, log_event
 from notes_api.security.identity import get_user_id, require_scope
-from notes_api.services.notes_service import NotesService
 
 LambdaResponse = dict[str, Any]
 
@@ -43,14 +42,11 @@ class Result:
     meta: dict[str, Any] | None = None
 
 
-Operation = Callable[[Request, NotesService], Result]
-
-
-def api_handler(
+def api_handler[ServiceT](
     operation_name: str,
     required_scope: str,
-    operation: Operation,
-    service_provider: Callable[[], NotesService],
+    operation: Callable[[Request, ServiceT], Result],
+    service_provider: Callable[[], ServiceT],
     *,
     cors_allow_origin: Callable[[], str],
     log_level: Callable[[], str] = lambda: "INFO",

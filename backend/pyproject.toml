@@ -11,7 +11,7 @@ dependencies = ["boto3>=1.35"]
 dev = [
     "pytest>=8.3",
     "pytest-cov>=6.0",
-    "moto[dynamodb]>=5.0.20",
+    "moto[dynamodb,cognitoidp]>=5.0.20",
     "ruff>=0.8",
     "mypy>=1.13",
     "pip-audit>=2.7",

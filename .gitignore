@@ -37,3 +37,6 @@ frontend/.env.hosted
 
 # Thesis build intermediates and Word lock files
 ~$*
+
+# deployment package
+build/

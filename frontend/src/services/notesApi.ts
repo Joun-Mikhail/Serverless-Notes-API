@@ -1,4 +1,4 @@
-import type { DeleteResult, ListMeta, Note, NoteInput, NotesPage, NoteUpdateInput } from '../types/api'
+import type { DeleteAccountResult, DeleteResult, ListMeta, Note, NoteInput, NotesPage, NoteUpdateInput } from '../types/api'
 import { ApiError, type ApiClient } from './apiClient'
 
 export interface NotesApi {
@@ -7,6 +7,8 @@ export interface NotesApi {
   create(input: NoteInput): Promise<Note>
   update(noteId: string, input: NoteUpdateInput): Promise<Note>
   remove(noteId: string): Promise<DeleteResult>
+  /** Deletes all notes of the signed-in user and then the user. */
+  deleteAccount(): Promise<DeleteAccountResult>
 }
 
 interface DataEnvelope<T> {
@@ -51,6 +53,9 @@ export function createNotesApi(client: ApiClient): NotesApi {
     },
     async update(noteId, input) {
       return unwrap<Note>(await client.request({ method: 'PUT', path: notePath(noteId), body: input }))
+    },
+    async deleteAccount() {
+      return unwrap<DeleteAccountResult>(await client.request({ method: 'DELETE', path: '/account' }))
     },
     async remove(noteId) {
       return unwrap<DeleteResult>(await client.request({ method: 'DELETE', path: notePath(noteId) }))

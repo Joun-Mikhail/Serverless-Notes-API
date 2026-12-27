@@ -5,6 +5,7 @@ warm invocations)."""
 from __future__ import annotations
 
 import os
+from collections.abc import Callable
 from contextlib import suppress
 from functools import lru_cache
 
@@ -12,6 +13,8 @@ import boto3
 
 from notes_api.config import Settings, load_settings
 from notes_api.repositories.notes_repository import DynamoNotesRepository
+from notes_api.repositories.user_directory import CognitoUserDirectory
+from notes_api.services.account_service import AccountService
 from notes_api.services.notes_service import NotesService
 
 
@@ -27,7 +30,17 @@ def get_service() -> NotesService:
     return NotesService(DynamoNotesRepository(table, settings.user_index_name))
 
 
-def prewarm() -> None:
+@lru_cache(maxsize=1)
+def get_account_service() -> AccountService:
+    settings = get_settings()
+    table = boto3.resource("dynamodb").Table(settings.table_name)
+    return AccountService(
+        DynamoNotesRepository(table, settings.user_index_name),
+        CognitoUserDirectory(boto3.client("cognito-idp"), os.environ["COGNITO_USER_POOL_ID"]),
+    )
+
+
+def prewarm(build: Callable[[], object] | None = None) -> None:
     """Inside AWS Lambda, build the service while the execution environment initialises.
 
     Creating the boto3 resource loads botocore's service model. Done lazily it added about
@@ -39,7 +52,7 @@ def prewarm() -> None:
     if not os.environ.get("AWS_LAMBDA_FUNCTION_NAME"):
         return
     with suppress(Exception):  # see docstring: the first request reports the problem
-        get_service()
+        (build or get_service)()
 
 
 def cors_allow_origin() -> str:
@@ -54,3 +67,4 @@ def reset() -> None:
     """Forget cached settings and clients (used by tests and the local demo server)."""
     get_settings.cache_clear()
     get_service.cache_clear()
+    get_account_service.cache_clear()

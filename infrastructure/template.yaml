@@ -2,7 +2,7 @@ AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
 Description: >
   Serverless Notes - secure serverless CRUD API with authentication.
-  API Gateway (REST) + Cognito authorizer + 5 Lambda functions (Python) + DynamoDB + CloudWatch.
+  API Gateway (REST) + Cognito authorizer + 6 Lambda functions (Python) + DynamoDB + CloudWatch.
 
 # ---------------------------------------------------------------------------------------
 # Parameters
@@ -261,6 +261,8 @@ Resources:
       EndpointConfiguration:
         Type: REGIONAL
       TracingEnabled: false
+      # Referring to the account setting makes the stage wait for the CloudWatch role.
+      Variables: !If [AccessLogsEnabled, {logAccount: !Ref ApiGatewayAccount}, !Ref AWS::NoValue]
       # Every method requires a valid Cognito *access token*; the per-route OAuth scope is
       # set on each function event below. Each event also names the authorizer explicitly:
       # the SAM transform rejects AuthorizationScopes that rely on DefaultAuthorizer alone.
@@ -289,12 +291,9 @@ Resources:
         - AccessLogsEnabled
         - DestinationArn: !GetAtt ApiAccessLogGroup.Arn
           Format: >-
-            {"requestId":"$context.requestId","requestTime":"$context.requestTime",
-            "httpMethod":"$context.httpMethod","resourcePath":"$context.resourcePath",
-            "status":$context.status,"responseLatencyMs":$context.responseLatency,
-            "integrationLatencyMs":"$context.integrationLatency",
-            "userId":"$context.authorizer.claims.sub",
-            "errorType":"$context.error.responseType","sourceIp":"$context.identity.sourceIp"}
+            {"requestId":"$context.requestId","time":"$context.requestTime",
+            "route":"$context.httpMethod $context.resourcePath","status":$context.status,
+            "errorType":"$context.error.responseType","sub":"$context.authorizer.claims.sub"}
         - !Ref AWS::NoValue
       # Errors produced by API Gateway itself (before Lambda runs) use the same JSON
       # envelope as errors produced by the Lambda functions.
@@ -513,6 +512,43 @@ Resources:
               Authorizer: CognitoAuthorizer
               AuthorizationScopes: [notes/write]
 
+  DeleteAccountFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub ${AWS::StackName}-delete-account
+      Description: DELETE /account - delete the caller's notes and then the caller's user
+      Handler: notes_api.handlers.delete_account.handler
+      # Longer than the other functions: one note is deleted at a time. API Gateway waits
+      # 29 s; a request that does not finish can be repeated.
+      Timeout: 29
+      Environment:
+        Variables:
+          COGNITO_USER_POOL_ID: !Ref UserPool
+      LoggingConfig:
+        LogGroup: !Ref DeleteAccountLogGroup
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action: dynamodb:Query
+              Resource: !Sub ${NotesTable.Arn}/index/byUser
+            - Effect: Allow
+              Action: dynamodb:DeleteItem
+              Resource: !GetAtt NotesTable.Arn
+            - Effect: Allow
+              Action: cognito-idp:AdminDeleteUser
+              Resource: !GetAtt UserPool.Arn
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            RestApiId: !Ref NotesApi
+            Path: /account
+            Method: DELETE
+            Auth:
+              Authorizer: CognitoAuthorizer
+              AuthorizationScopes: [notes/write]
+
   # Explicit log groups so retention is controlled and the logs are deleted with the stack.
   CreateNoteLogGroup:
     Type: AWS::Logs::LogGroup
@@ -550,8 +586,16 @@ Resources:
       LogGroupName: !Sub /aws/lambda/${AWS::StackName}-delete-note
       RetentionInDays: !Ref LogRetentionDays
 
+  DeleteAccountLogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${AWS::StackName}-delete-account
+      RetentionInDays: !Ref LogRetentionDays
+
   # -------------------------------------------------------------------------------------
-  # Monitoring: 4 alarms (the first 10 standard alarms per month are within the free tier)
+  # Monitoring: 4 alarms, and a fifth with access logs (the first 10 standard alarms per month are within the free tier)
   # -------------------------------------------------------------------------------------
   AlarmTopic:
     Type: AWS::SNS::Topic
@@ -657,8 +701,45 @@ Resources:
               Namespace: AWS/Lambda
               MetricName: Errors
               Dimensions: [{Name: FunctionName, Value: !Ref DeleteNoteFunction}]
+        - Id: accountErrors
+          ReturnData: false
+          MetricStat:
+            Stat: Sum
+            Period: 300
+            Metric:
+              Namespace: AWS/Lambda
+              MetricName: Errors
+              Dimensions: [{Name: FunctionName, Value: !Ref DeleteAccountFunction}]
       EvaluationPeriods: 1
       Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: !If [HasAlarmEmail, [!Ref AlarmTopic], !Ref AWS::NoValue]
+
+  # Requests rejected with 429 never reach a function, so they are counted in the access log.
+  RejectedRequestsMetricFilter:
+    Type: AWS::Logs::MetricFilter
+    Condition: AccessLogsEnabled
+    Properties:
+      LogGroupName: !Ref ApiAccessLogGroup
+      FilterPattern: "{ $.status = 429 }"
+      MetricTransformations:
+        - MetricNamespace: !Sub ${AWS::StackName}
+          MetricName: RejectedRequests
+          MetricValue: "1"
+
+  RejectedRequestsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Condition: AccessLogsEnabled
+    Properties:
+      AlarmName: !Sub ${AWS::StackName}-rejected-requests
+      AlarmDescription: API Gateway rejected at least 10 requests with 429 in 5 minutes.
+      Namespace: !Sub ${AWS::StackName}
+      MetricName: RejectedRequests
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 10
       ComparisonOperator: GreaterThanOrEqualToThreshold
       TreatMissingData: notBreaching
       AlarmActions: !If [HasAlarmEmail, [!Ref AlarmTopic], !Ref AWS::NoValue]

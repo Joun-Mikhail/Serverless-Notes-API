@@ -1,15 +1,19 @@
-import { LogOut } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { LogOut, Trash2 } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
 import { ModeBadge } from '../components/ModeBadge'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
+import { ConfirmDialog } from '../components/ui/Dialog'
+import { useApi } from '../hooks/useApi'
 import { useAuth } from '../hooks/useAuth'
 import { useConfig } from '../hooks/useConfig'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useTheme, type ThemePreference } from '../hooks/useTheme'
+import { useToast } from '../hooks/useToast'
 import { PageHeader } from '../layouts/AppLayout'
 import { DEMO_IDENTITIES, DemoAuthService } from '../services/auth/demoAuth'
 import { cx } from '../utils/cx'
+import { summarizeError } from '../utils/errors'
 import { formatDateTime } from '../utils/format'
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
@@ -41,6 +45,22 @@ export function SettingsPage() {
   const { user, service, expiresAt } = useAuth()
   const config = useConfig()
   const theme = useTheme()
+  const { notes } = useApi()
+  const toast = useToast()
+  const [confirming, setConfirming] = useState(false)
+  const [deleting, setDeleting] = useState(false)
+
+  async function deleteAccount() {
+    setDeleting(true)
+    try {
+      await notes.deleteAccount()
+      await service.signOut()
+    } catch (error) {
+      toast.error(`Could not delete the account: ${summarizeError(error).message}`)
+      setDeleting(false)
+      setConfirming(false)
+    }
+  }
 
   return (
     <>
@@ -72,6 +92,24 @@ export function SettingsPage() {
           >
             Sign out
           </Button>
+          <Button
+            className="mt-4 ml-2"
+            variant="danger"
+            icon={<Trash2 aria-hidden="true" className="size-4" />}
+            onClick={() => setConfirming(true)}
+          >
+            Delete account
+          </Button>
+          <ConfirmDialog
+            open={confirming}
+            title="Delete your account?"
+            description="All your notes and your account are removed. This cannot be undone."
+            confirmLabel="Delete account and notes"
+            destructive
+            busy={deleting}
+            onConfirm={() => void deleteAccount()}
+            onCancel={() => setConfirming(false)}
+          />
         </Section>
 
         {service instanceof DemoAuthService ? (

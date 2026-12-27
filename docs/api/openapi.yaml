@@ -137,6 +137,33 @@ paths:
         "429": { $ref: "#/components/responses/Throttled" }
         "500": { $ref: "#/components/responses/InternalError" }
         "503": { $ref: "#/components/responses/ServiceUnavailable" }
+  /account:
+    delete:
+      tags: [account]
+      operationId: deleteAccount
+      summary: Delete the caller's notes and then the caller's user (version 1.2)
+      description: >
+        Only the account of the access token can be deleted. Safe to repeat. An access token
+        that was issued before stays accepted by the gateway until it expires.
+      security: [{ cognito: [notes/write] }]
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      deleted: { type: boolean }
+                      notesDeleted: { type: integer }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "429": { $ref: "#/components/responses/Throttled" }
+        "500": { $ref: "#/components/responses/InternalError" }
+        "503": { $ref: "#/components/responses/ServiceUnavailable" }
 components:
   securitySchemes:
     cognito:

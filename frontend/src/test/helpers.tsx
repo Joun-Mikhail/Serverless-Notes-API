@@ -51,6 +51,10 @@ export function fakeNotesApi(initial: Note[] = []): FakeNotesApi {
       store[index] = note
       return note
     }),
+    deleteAccount: vi.fn<NotesApi['deleteAccount']>(async () => {
+      const notesDeleted = store.splice(0).length
+      return { deleted: true as const, notesDeleted }
+    }),
     remove: vi.fn<NotesApi['remove']>(async (noteId) => {
       const index = store.findIndex((item) => item.noteId === noteId)
       if (index >= 0) store.splice(index, 1)

@@ -24,6 +24,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import parse_qsl, urlsplit
 
+import boto3
+
 DEMO_USERS = {
     "alice": {"sub": "demo-user-alice", "email": "alice@demo.local"},
     "bob": {"sub": "demo-user-bob", "email": "bob@demo.local"},
@@ -77,6 +79,31 @@ def configure_environment() -> None:
     os.environ.pop("AWS_PROFILE", None)
 
 
+def account_route() -> LambdaHandler:
+    """DELETE /account. Demo identities are simulated, so there is no user to remove."""
+    from notes_api import operations, runtime
+    from notes_api.http import api_handler
+    from notes_api.repositories.notes_repository import DynamoNotesRepository
+    from notes_api.services.account_service import AccountService
+
+    class NoDirectory:
+        def delete_user(self, username: str) -> None:
+            return
+
+    def service() -> AccountService:
+        table = boto3.resource("dynamodb").Table(TABLE_NAME)
+        return AccountService(DynamoNotesRepository(table, INDEX_NAME), NoDirectory())
+
+    return api_handler(
+        "DeleteAccount",
+        operations.SCOPE_WRITE,
+        operations.delete_account,
+        service,
+        cors_allow_origin=runtime.cors_allow_origin,
+        log_level=runtime.log_level,
+    )
+
+
 def load_routes() -> dict[tuple[str, bool], LambdaHandler]:
     """(HTTP method, has note id) -> Lambda handler; mirrors the API Gateway routes."""
     from notes_api.handlers import create_note, delete_note, get_note, list_notes, update_note
@@ -92,6 +119,7 @@ def load_routes() -> dict[tuple[str, bool], LambdaHandler]:
 
 class DemoRequestHandler(BaseHTTPRequestHandler):
     routes: dict[tuple[str, bool], LambdaHandler] = {}
+    account_handler: LambdaHandler | None = None
     reset_data: Callable[[], None] = staticmethod(lambda: None)
     server_version = "ServerlessNotesLocalDemo/1.0"
 
@@ -126,10 +154,14 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
             return
 
         note_match = _NOTE_PATH.match(url.path)
-        if url.path != "/notes" and not note_match:
+        is_account = url.path == "/account"
+        if url.path != "/notes" and not note_match and not is_account:
             self._send_error(404, "NOT_FOUND", "No such route", request_id)
             return
-        handler = self.routes.get((method, bool(note_match)))
+        if is_account:
+            handler = self.account_handler if method == "DELETE" else None
+        else:
+            handler = self.routes.get((method, bool(note_match)))
         if handler is None:
             self._send_error(405, "METHOD_NOT_ALLOWED", "Method not allowed", request_id)
             return
@@ -232,6 +264,7 @@ def build_server(port: int, *, with_seed: bool = False, host: str = "127.0.0.1")
     runtime.reset()
 
     DemoRequestHandler.routes = load_routes()
+    DemoRequestHandler.account_handler = staticmethod(account_route())
     DemoRequestHandler.reset_data = staticmethod(reset_data)
     server = ThreadingHTTPServer((host, port), DemoRequestHandler)
 

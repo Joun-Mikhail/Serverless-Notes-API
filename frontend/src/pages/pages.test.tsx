@@ -408,3 +408,47 @@ describe('other pages', () => {
     expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
   })
 })
+
+describe('account deletion', () => {
+  async function openDialog(api: ReturnType<typeof fakeNotesApi>, auth: DemoAuthService) {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('{"data":{"status":"ok"}}', { status: 200 })))
+    renderApp({ path: '/settings', auth, notesApi: api })
+    await userEvent.click(await screen.findByRole('button', { name: 'Delete account' }))
+    return screen.getByRole('alertdialog', { name: 'Delete your account?' })
+  }
+
+  function signedIn() {
+    const auth = new DemoAuthService(window.sessionStorage)
+    auth.signInAs('alice')
+    return auth
+  }
+
+  it('does nothing until the confirmation, and cancel keeps the account', async () => {
+    const api = fakeNotesApi([makeNote()])
+    const auth = signedIn()
+    const dialog = await openDialog(api, auth)
+    expect(api.deleteAccount).not.toHaveBeenCalled()
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+    expect(api.deleteAccount).not.toHaveBeenCalled()
+    expect(auth.getSnapshot().user).not.toBeNull()
+  })
+
+  it('deletes the account and then signs out', async () => {
+    const api = fakeNotesApi([makeNote()])
+    const auth = signedIn()
+    const dialog = await openDialog(api, auth)
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Delete account and notes' }))
+    expect(api.deleteAccount).toHaveBeenCalledTimes(1)
+    await waitFor(() => expect(auth.getSnapshot().user).toBeNull())
+  })
+
+  it('keeps the user signed in and shows the error when the deletion fails', async () => {
+    const api = fakeNotesApi([makeNote()])
+    api.deleteAccount.mockRejectedValue(httpError(503, 'SERVICE_UNAVAILABLE', 'please repeat the request'))
+    const auth = signedIn()
+    const dialog = await openDialog(api, auth)
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Delete account and notes' }))
+    expect(await screen.findByText(/please repeat the request/)).toBeInTheDocument()
+    expect(auth.getSnapshot().user).not.toBeNull()
+  })
+})

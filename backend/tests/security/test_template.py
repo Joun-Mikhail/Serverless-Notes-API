@@ -6,6 +6,7 @@ that it keeps this project's security rules.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -111,3 +112,52 @@ def test_dynamodb_alarm_covers_the_table_and_its_index(resources: dict[str, Any]
         for name in ("ReadThrottleEvents", "WriteThrottleEvents")
         for dimensions in (("TableName",), ("GlobalSecondaryIndexName", "TableName"))
     }
+
+
+def test_delete_account_has_only_the_three_actions_it_needs(resources: dict[str, Any]) -> None:
+    properties = resources["DeleteAccountFunction"]["Properties"]
+    statements = [s for p in properties["Policies"] for s in p["Statement"]]
+    assert [s["Action"] for s in statements] == [
+        "dynamodb:Query",
+        "dynamodb:DeleteItem",
+        "cognito-idp:AdminDeleteUser",
+    ]
+    assert [s["Resource"] for s in statements] == [
+        {"!Sub": "${NotesTable.Arn}/index/byUser"},
+        {"!GetAtt": "NotesTable.Arn"},
+        {"!GetAtt": "UserPool.Arn"},
+    ]
+    event = properties["Events"]["Api"]["Properties"]
+    assert (event["Method"], event["Path"]) == ("DELETE", "/account")
+    assert event["Auth"] == {
+        "Authorizer": "CognitoAuthorizer",
+        "AuthorizationScopes": ["notes/write"],
+    }
+
+
+def test_access_log_has_no_address_token_or_content(resources: dict[str, Any]) -> None:
+    setting = resources["NotesApi"]["Properties"]["AccessLogSetting"]["!If"][1]
+    log_format = setting["Format"]
+    fields = set(re.findall(r"\$context\.([A-Za-z0-9_.]+)", log_format))
+    assert fields == {
+        "requestId",
+        "requestTime",
+        "httpMethod",
+        "resourcePath",
+        "status",
+        "error.responseType",
+        "authorizer.claims.sub",
+    }
+    assert resources["ApiAccessLogGroup"]["Properties"]["RetentionInDays"] == {
+        "!Ref": "LogRetentionDays"
+    }
+
+
+def test_rejected_requests_are_counted_and_alarmed(resources: dict[str, Any]) -> None:
+    metric = resources["RejectedRequestsMetricFilter"]["Properties"]
+    assert metric["FilterPattern"] == "{ $.status = 429 }"
+    name = metric["MetricTransformations"][0]["MetricName"]
+    alarm = resources["RejectedRequestsAlarm"]["Properties"]
+    assert alarm["MetricName"] == name
+    assert alarm["Namespace"] == metric["MetricTransformations"][0]["MetricNamespace"]
+    assert alarm["TreatMissingData"] == "notBreaching"
