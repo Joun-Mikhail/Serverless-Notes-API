@@ -1,0 +1,25 @@
+Alarm e-mails of 27 December 2026 (Amazon SNS, received in Gmail)
+
+The originals are kept by the author. They are not part of this repository because they hold
+private data. Gmail shows the arrival time to the minute, in the local time of the reader (UTC+1).
+
+1. Manual test
+   Alarm:            serverless-notes-dev-api-5xx
+   Alarm time:       01:45:02 UTC
+   Arrival (Gmail):  2:45 AM (01:45 UTC)
+   Reason:           "Manual notification test" (state set by hand)
+   Number of errors: none, no error occurred
+
+2. Faulty deployment
+   Alarm:            serverless-notes-dev-api-5xx
+   Alarm time:       01:54:04 UTC
+   Arrival (Gmail):  2:54 AM (01:54 UTC)
+   Reason:           threshold crossed (at least 1 in one period of 300 s)
+   Number of errors: 115
+
+3. Faulty deployment
+   Alarm:            serverless-notes-dev-lambda-errors
+   Alarm time:       01:54:14 UTC
+   Arrival (Gmail):  2:54 AM (01:54 UTC)
+   Reason:           threshold crossed (at least 1 in one period of 300 s)
+   Number of errors: 108
