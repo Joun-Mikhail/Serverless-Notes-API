@@ -32,8 +32,8 @@ def lambda_errors() -> list:
 
 GRAPHS = {
     "cw-incident": {
-        "start": "2026-12-27T01:45:00Z",
-        "end": "2026-12-27T02:00:00Z",
+        "start": "2026-12-27T01:40:00Z",
+        "end": "2026-12-27T02:10:00Z",
         "stat": "Sum",
         "title": "Errors per minute, faulty deployment (UTC)",
         "metrics": [
@@ -59,7 +59,7 @@ def main() -> None:
     stored = {}
     for name, graph in GRAPHS.items():
         widget = {
-            **graph, "width": 620, "height": 260, "period": 60, "view": "timeSeries", "stacked": False,
+            **graph, "width": 580, "height": 245, "period": 60, "view": "timeSeries", "stacked": False,
             "region": "eu-north-1", "timezone": "+0000",
             "yAxis": {"left": {"min": 0, "showUnits": False}},
         }
