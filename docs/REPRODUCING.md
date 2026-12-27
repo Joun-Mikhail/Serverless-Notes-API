@@ -81,11 +81,18 @@ with token verification on a `t4g.small`. Results of the run: `load-comparison.j
 ## Figures and removal of the stack
 
 ```bash
-uv run --no-project --with matplotlib python scripts/docs/thesis_figures.py   # thesis figures
+uv run --no-project --with matplotlib python scripts/docs/thesis_figures.py   # thesis charts (needs pdflatex)
+python scripts/docs/thesis_diagrams.py --icons <unpacked AWS icon package>     # thesis diagrams
+python scripts/docs/cloudwatch_graphs.py                                       # until 11 January 2027
 uv run --no-project --with matplotlib python scripts/docs/make_figures.py     # earlier charts
 node scripts/docs/render_diagrams.mjs                                          # earlier diagrams
 make destroy                # deletes the backend stack after confirmation
 ```
+
+The diagrams need `pdflatex`, `rsvg-convert` and the AWS Architecture Icons package from
+<https://aws.amazon.com/architecture/icons/>, which is not stored here. CloudWatch keeps
+one-minute data points for 15 days; the plotted points are stored in
+`evidence/campaign-c-2026-12-27/cloudwatch-graphs.json`.
 
 The test scripts create temporary users and delete them afterwards. The sequential benchmark uses
 the user whose token it is given and deletes the notes that it creates. Several scripts write their

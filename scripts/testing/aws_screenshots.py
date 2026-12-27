@@ -62,6 +62,8 @@ def main() -> None:
             time.sleep(1.2)
         env = {**os.environ, "SITE": SITE, "EMAIL": users["owner"], "PASSWORD": passwords["owner"],
                "FOREIGN_NOTE": notes[-1][1], "OUT": str(Path(args.out).resolve()),
+               # The version conflict needs a second writer: this note is changed through the API.
+               "API": out["ApiBaseUrl"], "TOKEN": tokens["owner"], "EDIT_NOTE": notes[1][1],
                "FRONTEND": str(Path(args.frontend).resolve())}
         subprocess.run(["node", str(Path(__file__).with_suffix(".mjs"))], env=env, check=True, timeout=300)
     finally:

@@ -1,391 +1,348 @@
-"""Vector figures of the thesis, drawn at their printed size.
+"""Charts of the thesis: vector PDF with the thesis font, drawn at their printed size.
 
-Every figure is 5.9 inches wide (the text width), so it is included without scaling and the
-font size below is the printed size. Charts read the measured data from evidence/.
+Every chart is 5.9 inches wide (the text width), so it is included without scaling and the
+font size below is the printed size. All measured values are read from evidence/.
+
+One colour has one meaning in every figure: blue is the serverless backend, orange the server
+variant, green the database, dark red an error; grey is everything else. Markers, line styles
+and labels repeat the distinction, so the charts also work in black and white.
+
+The diagrams are drawn by thesis_diagrams.py. Needs matplotlib and pdflatex:
 
     uv run --no-project --with matplotlib python scripts/docs/thesis_figures.py
 """
 
 from __future__ import annotations
 
+import csv
+import gzip
 import json
+from datetime import datetime
 from pathlib import Path
 
 import matplotlib
 
-matplotlib.use("Agg")
+matplotlib.use("pgf")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, Rectangle
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs/thesis/figures/print"
+CAMPAIGN_B = ROOT / "evidence/followup-2026-12"
+CAMPAIGN_C = ROOT / "evidence/campaign-c-2026-12-27"
 LEVEL_RUNS = ("c01", "c02", "c04", "c08", "c16", "c32")
 WIDTH = 5.9
-FONT = 9
-INK, GREY, FILL = "#111111", "#666666", "#eef1f5"
+SLESS, SERVER, DATA, ERROR = "#2a78d6", "#d9641e", "#12916a", "#a3195b"
+INK, MUTED, OTHER, GRID = "#111111", "#5c6066", "#8a8f98", "#dddddd"
+STYLE = {
+    "serverless": {"color": SLESS, "marker": "o"},
+    "server": {"color": SERVER, "marker": "s"},
+}
 
 plt.rcParams.update(
     {
-        "font.family": "DejaVu Sans",
-        "font.size": FONT,
-        "pdf.fonttype": 42,
-        "axes.titlesize": FONT,
-        "axes.labelsize": FONT,
+        "pgf.texsystem": "pdflatex",
+        "pgf.rcfonts": False,
+        "pgf.preamble": r"\usepackage[T1]{fontenc}\usepackage{lmodern}",
+        "font.family": "serif",
+        "font.size": 9,
+        "axes.titlesize": 9,
+        "axes.labelsize": 9,
         "legend.fontsize": 8.5,
         "xtick.labelsize": 8.5,
         "ytick.labelsize": 8.5,
+        "axes.edgecolor": MUTED,
+        "axes.linewidth": 0.6,
+        "xtick.color": INK,
+        "ytick.color": INK,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "grid.color": GRID,
+        "grid.linewidth": 0.6,
+        "axes.axisbelow": True,
+        "lines.linewidth": 1.3,
+        "lines.markersize": 4,
     }
 )
 
 
-# --- diagram helpers (coordinates are inches) ----------------------------------------------
-def canvas(height: float):
-    fig = plt.figure(figsize=(WIDTH, height))
-    ax = fig.add_axes((0, 0, 1, 1))
-    ax.set_xlim(0, WIDTH)
-    ax.set_ylim(0, height)
-    ax.axis("off")
-    return fig, ax
+def read(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
-def box(ax, x, y, w, h, text, fill=FILL, size=FONT):
-    ax.add_patch(
-        FancyBboxPatch(
-            (x - w / 2, y - h / 2),
-            w,
-            h,
-            boxstyle="round,pad=0,rounding_size=0.06",
-            linewidth=0.9,
-            edgecolor=INK,
-            facecolor=fill,
-            zorder=2,
-        )
-    )
-    ax.text(
-        x,
-        y,
-        text,
-        ha="center",
-        va="center",
-        fontsize=size,
-        color=INK,
-        zorder=3,
-        linespacing=1.25,
-    )
-
-
-def arrow(ax, start, end, dashed=False, both=False):
-    ax.annotate(
-        "",
-        xy=end,
-        xytext=start,
-        zorder=1,
-        arrowprops={
-            "arrowstyle": "<|-|>" if both else "-|>",
-            "color": GREY if dashed else INK,
-            "linewidth": 0.9,
-            "linestyle": (0, (4, 3)) if dashed else "-",
-            "shrinkA": 0,
-            "shrinkB": 0,
-            "mutation_scale": 9,
-        },
-    )
-
-
-def label(ax, x, y, text, ha="center", color=INK, size=8.5):
-    ax.text(
-        x,
-        y,
-        text,
-        ha=ha,
-        va="center",
-        fontsize=size,
-        color=color,
-        zorder=4,
-        linespacing=1.2,
-        bbox={"boxstyle": "square,pad=0.12", "facecolor": "white", "edgecolor": "none"},
-    )
-
-
-def save(fig, name):
+def save(fig, name: str) -> None:
     fig.savefig(OUT / f"{name}.pdf", metadata={"CreationDate": None})
     plt.close(fig)
+    print(name)
 
 
-def architecture():
-    fig, ax = canvas(4.5)
-    box(ax, 2.75, 4.2, 1.8, 0.45, "Web browser\n(React client)", fill="white")
-    box(ax, 0.8, 2.95, 1.45, 0.55, "CloudFront and S3\nstatic web files")
-    box(ax, 2.75, 2.95, 1.8, 0.55, "API Gateway\nREST API, authorizer")
-    box(ax, 4.98, 2.95, 1.4, 0.55, "Cognito\nuser pool")
-    box(ax, 2.75, 1.75, 1.8, 0.55, "Lambda\nfive functions")
-    box(ax, 2.75, 0.45, 1.8, 0.55, "DynamoDB\ntable and index")
-    box(ax, 4.98, 1.15, 1.4, 0.55, "CloudWatch\nlogs, alarms")
-    arrow(ax, (1.9, 4.2), (0.8, 3.23))
-    label(ax, 1.12, 3.82, "1 files")
-    arrow(ax, (3.65, 4.2), (5.05, 3.23), both=True)
-    label(ax, 4.55, 3.86, "2 sign-in\n3 token")
-    arrow(ax, (2.75, 3.97), (2.75, 3.23))
-    label(ax, 2.75, 3.6, "4 request and token")
-    arrow(ax, (2.75, 2.67), (2.75, 2.03))
-    label(ax, 2.75, 2.35, "5 verified claims")
-    arrow(ax, (2.75, 1.47), (2.75, 0.73))
-    label(ax, 2.75, 1.1, "6 read or write")
-    arrow(ax, (3.65, 2.95), (4.28, 2.95), dashed=True)
-    label(ax, 3.96, 3.14, "keys", color=GREY)
-    arrow(ax, (3.65, 2.75), (4.3, 1.4), dashed=True)
-    arrow(ax, (3.65, 1.65), (4.28, 1.3), dashed=True)
-    label(ax, 4.3, 2.02, "logs,\nmetrics", color=GREY)
-    save(fig, "fig-architecture")
+def clients_axis(ax, levels=(1, 2, 4, 8, 16, 32)) -> None:
+    ax.set_xscale("log", base=2)
+    ax.set_xticks(list(levels), [str(v) for v in levels])
+    ax.minorticks_off()
+    ax.set_xlabel("Concurrent clients")
+    ax.grid(True)
 
 
-def delivery():
-    fig, ax = canvas(2.3)
-    box(ax, 0.62, 1.75, 1.1, 0.6, "Git repository\ncode, templates")
-    box(ax, 0.62, 0.55, 1.1, 0.6, "GitHub Actions\nchecks")
-    box(ax, 2.12, 1.75, 1.15, 0.6, "Developer PC\nsam build,\nchange set")
-    box(ax, 3.62, 1.75, 1.15, 0.6, "Cloud-\nFormation")
-    box(ax, 5.18, 1.75, 1.3, 0.6, "Backend stack\nWeb client stack")
-    box(ax, 5.18, 0.55, 1.3, 0.6, "CloudWatch\nlogs, metrics,\n4 alarms")
-    box(ax, 3.62, 0.55, 1.15, 0.6, "SNS e-mail\n(optional)")
-    arrow(ax, (0.62, 1.45), (0.62, 0.85))
-    label(ax, 0.62, 1.15, "pull request")
-    arrow(ax, (1.17, 1.75), (1.55, 1.75))
-    arrow(ax, (2.69, 1.75), (3.05, 1.75))
-    arrow(ax, (4.19, 1.75), (4.53, 1.75))
-    arrow(ax, (5.18, 1.45), (5.18, 0.85))
-    arrow(ax, (4.53, 0.55), (4.19, 0.55))
-    save(fig, "fig-delivery")
-
-
-def sequence(name, height, heads, messages, frames=()):
-    """Messages are (y, from, to, text, dashed); from == to draws a note on that lifeline."""
-    fig, ax = canvas(height)
-    xs = [x for x, _ in heads]
-    for x, text in heads:
-        ax.plot([x, x], [0.08, height - 0.45], color=GREY, linewidth=0.7, zorder=0)
-        box(ax, x, height - 0.25, 1.05, 0.38, text, size=8.5)
-    for y_top, y_bottom, title in frames:
-        ax.add_patch(
-            Rectangle(
-                (0.08, y_bottom),
-                WIDTH - 0.16,
-                y_top - y_bottom,
-                fill=False,
-                edgecolor=GREY,
-                linewidth=0.8,
-                linestyle=(0, (4, 3)),
-            )
-        )
-        label(ax, 0.14, y_top - 0.1, title, ha="left", color=GREY)
-    for y, a, b, text, dashed in messages:
-        if a == b:
-            label(ax, xs[a], y, text)
-            continue
-        arrow(ax, (xs[a], y), (xs[b], y), dashed=dashed)
-        label(ax, (xs[a] + xs[b]) / 2, y + 0.04 + 0.075 * (text.count("\n") + 1), text)
-    save(fig, name)
-
-
-def request_flow():
-    sequence(
-        "fig-request-flow",
-        3.25,
-        [
-            (0.6, "API\nGateway"),
-            (1.78, "HTTP\nwrapper"),
-            (2.95, "Operation,\nservice"),
-            (4.12, "Repository"),
-            (5.3, "DynamoDB"),
-        ],
-        [
-            (2.5, 0, 1, "PUT, claims", False),
-            (2.18, 1, 2, "id, body", False),
-            (1.86, 2, 3, "owner = sub", False),
-            (1.54, 3, 4, "UpdateItem\nif owner", False),
-            (1.1, 4, 3, "new or old item", True),
-            (0.78, 3, 2, "note or reason", True),
-            (0.46, 2, 1, "note or error", True),
-            (0.14, 1, 0, "200, 404,\n403, 409", True),
-        ],
-    )
-
-
-def auth_flow():
-    sequence(
-        "fig-auth-flow",
-        4.45,
-        [(0.75, "Browser"), (2.3, "Cognito"), (3.95, "API\nGateway"), (5.25, "Lambda")],
-        [
-            (3.64, 0, 1, "1 /authorize,\ncode_challenge", False),
-            (3.28, 1, 0, "2 sign-in page", True),
-            (2.95, 0, 1, "3 e-mail, password", False),
-            (2.62, 1, 0, "4 code, state", True),
-            (2.17, 0, 1, "5 /oauth2/token,\ncode_verifier", False),
-            (1.83, 1, 0, "6 tokens", True),
-            (1.5, 0, 2, "7 GET /notes, access token", False),
-            (1.22, 2, 2, "checks signature,\nissuer, expiry, scope", False),
-            (0.72, 2, 0, "invalid: 401 or 403", True),
-            (0.45, 2, 3, "8 claims", False),
-            (0.16, 3, 0, "9 200 with the notes", True),
-        ],
-    )
-
-
-def load():
-    data = json.loads((ROOT / "evidence/followup-2026-12/h-load.json").read_text())[
-        "levels"
+def latency_split() -> None:
+    """Campaign B: where the time of one GET goes, new and reused connections."""
+    runs = read(CAMPAIGN_B / "e-latency-split.json")["curlRuns"]
+    new = runs["new"]["newConnection"]
+    reused = runs["reused"]["reusedConnection"]["total"]
+    rows = [
+        ("DNS lookup", new["dns"]),
+        ("TCP connection", new["tcp"]),
+        ("TLS handshake", new["tls"]),
+        ("request to first byte", new["requestToFirstByte"]),
+        ("total, new connection", new["total"]),
+        ("total, reused connection", reused),
     ]
-    x = [d["clients"] for d in data]
-    fig, (left, right) = plt.subplots(1, 2, figsize=(WIDTH, 2.7), layout="constrained")
-    for key, text, style in (
-        ("p99", "99th percentile", "^:"),
-        ("p95", "95th percentile", "s--"),
-        ("median", "median", "o-"),
+    fig, ax = plt.subplots(figsize=(WIDTH, 2.5), layout="constrained")
+    for i, (_, stats) in enumerate(rows):
+        ax.barh(i, stats["median"], height=0.55, color=SLESS if i >= 4 else "#8fb8ea")
+        ax.plot([stats["median"], stats["p95"]], [i, i], color=INK, linewidth=0.9)
+        ax.plot([stats["p95"]], [i], "|", color=INK, markersize=8, markeredgewidth=1)
+        ax.text(stats["p95"] + 5, i, f"{stats['median']:.1f} ({stats['p95']:.1f})", va="center", fontsize=8.5)
+    ax.set_yticks(range(len(rows)), [name for name, _ in rows])
+    ax.invert_yaxis()
+    ax.axhline(3.5, color=MUTED, linewidth=0.6, linestyle=":")
+    ax.set_xlim(0, 420)
+    ax.set_xlabel(r"Time seen by the client (ms): bar = median, tick = 95th percentile")
+    ax.grid(True, axis="x")
+    save(fig, "fig-latency-split")
+
+
+def memory() -> None:
+    """Campaign B: GetNote at four memory sizes."""
+    summary = read(CAMPAIGN_B / "f-memory.json")["summary"]
+    sizes = [128, 256, 512, 1024]
+    s = [summary[str(v)] for v in sizes]
+
+    def cost(key: str, size: int, data: dict) -> float:
+        # USD per million calls, compute only (the formula of the table in the thesis)
+        return data[key]["mean"] / 1000 * size / 1024 * 0.0000133334 * 1e6
+
+    fig, axes = plt.subplots(1, 3, figsize=(WIDTH, 2.4), layout="constrained")
+    x = range(len(sizes))
+    cold, warm, price = axes
+    for key, label, style, marker in (
+        ("initMs", "initialization", "--", "^"),
+        ("coldDurationMs", "first call", "-", "o"),
     ):
-        left.plot(
-            x,
-            [d["latencyMs"][key] for d in data],
-            style,
-            color=INK,
-            label=text,
-            markersize=4,
-            linewidth=1,
-        )
+        cold.plot(x, [d[key]["median"] for d in s], style, marker=marker, color=SLESS, label=label)
+    cold.set_title("Cold start (ms)")
+    cold.set_ylim(0, 600)
+    cold.legend(frameon=False, loc="upper right")
+    warm.plot(x, [d["warmDurationMs"]["median"] for d in s], "-o", color=SLESS)
+    for i, d in enumerate(s):
+        value = d["warmDurationMs"]["median"]
+        warm.annotate(f"{value:.1f}", (i, value), textcoords="offset points", xytext=(3, 4), fontsize=8.5)
+    warm.set_title("Warm call (ms)")
+    warm.set_ylim(0, 34)
+    for key, label, style, marker in (
+        ("coldBilledMs", "cold", "-", "o"),
+        ("warmBilledMs", "warm", "--", "s"),
+    ):
+        values = [cost(key, size, d) for size, d in zip(sizes, s)]
+        print(f"  compute USD per million, {label}:", [round(v, 3) for v in values])
+        price.plot(x, values, style, marker=marker, color=SLESS, label=label)
+    price.set_yscale("log")
+    price.set_ylim(0.02, 30)
+    price.set_yticks([0.03, 0.1, 0.3, 1, 3], ["0.03", "0.1", "0.3", "1", "3"])
+    price.minorticks_off()
+    price.set_title("Compute cost (USD/million)")
+    price.legend(frameon=False, loc="upper left", ncols=2)
+    for ax in axes:
+        ax.set_xticks(list(x), [str(v) for v in sizes])
+        ax.set_xlabel("Memory (MB)")
+        ax.grid(True, axis="y")
+    save(fig, "fig-memory")
+
+
+def load() -> None:
+    """Campaign B: latency and throughput from a laptop."""
+    data = read(CAMPAIGN_B / "h-load.json")["levels"]
+    x = [d["clients"] for d in data]
+    fig, (left, right) = plt.subplots(1, 2, figsize=(WIDTH, 2.4), layout="constrained")
+    for key, text, style, marker in (
+        ("p99", "99th percentile", ":", "^"),
+        ("p95", "95th percentile", "--", "D"),
+        ("median", "median", "-", "o"),
+    ):
+        left.plot(x, [d["latencyMs"][key] for d in data], style, marker=marker, color=SLESS, label=text)
     left.set_ylim(0, 180)
     left.set_ylabel("Latency (ms)")
     left.legend(frameon=False, loc="lower center")
-    right.plot(
-        x,
-        [d["successfulRps"] for d in data],
-        "o-",
-        color=INK,
-        markersize=4,
-        linewidth=1,
-    )
+    right.plot(x, [d["successfulRps"] for d in data], "-o", color=SLESS)
     right.set_ylabel("Successful requests per second")
     right.set_ylim(0, 350)
     for ax in (left, right):
-        ax.set_xscale("log", base=2)
-        ax.set_xticks(x, [str(v) for v in x])
-        ax.set_xlabel("Concurrent clients")
-        ax.grid(color="#dddddd", linewidth=0.6)
+        clients_axis(ax)
     save(fig, "fig-load")
 
 
-def compare():
-    """Campaign C: the serverless backend and the server variant under the same load."""
-    runs = json.loads(
-        (ROOT / "evidence/campaign-c-2026-12-27/load-comparison.json").read_text()
-    )["runs"]
-    fig, (left, right) = plt.subplots(1, 2, figsize=(WIDTH, 2.9), layout="constrained")
-    for target, name, color, marker in (
-        ("serverless", "serverless", INK, "o"),
-        ("server", "server", GREY, "s"),
-    ):
-        data = [d for d in runs if d["target"] == target and d["run"] in LEVEL_RUNS]
+def server_cpu(run: dict, samples: list) -> float:
+    start = datetime.fromisoformat(run["windowStart"]).timestamp() + run["warmupSeconds"]
+    end = start + run["measuredSeconds"]
+    values = [busy for t, busy in samples if start <= t <= end]
+    return 100 * sum(values) / len(values)
+
+
+def compare() -> None:
+    """Campaign C: both targets under the same load, with the processor load of the server."""
+    result = read(CAMPAIGN_C / "load-comparison.json")
+    fig, (left, middle, right) = plt.subplots(1, 3, figsize=(WIDTH, 2.6), layout="constrained")
+    for target in ("serverless", "server"):
+        data = [d for d in result["runs"] if d["target"] == target and d["run"] in LEVEL_RUNS]
         x = [d["clients"] for d in data]
-        for key, text, line in (("median", "median", "-"), ("p95", "p95", "--")):
-            left.plot(
-                x,
-                [d["latencyMs"][key] for d in data],
-                line,
-                marker=marker,
-                color=color,
-                label=f"{name}, {text}",
-                markersize=4,
-                linewidth=1,
-            )
-        right.plot(
-            x,
-            [d["successfulRps"] for d in data],
-            "-",
-            marker=marker,
-            color=color,
-            label=name,
-            markersize=4,
-            linewidth=1,
-        )
-    left.set_ylabel("Latency (ms)")
-    left.set_ylim(0, 160)
-    right.set_ylabel("Successful requests per second")
-    right.set_ylim(0, 1150)
-    for ax in (left, right):
-        ax.set_xscale("log", base=2)
-        ax.set_xticks([1, 2, 4, 8, 16, 32], ["1", "2", "4", "8", "16", "32"])
-        ax.set_xlabel("Concurrent clients")
-        ax.grid(color="#dddddd", linewidth=0.6)
-        ax.legend(frameon=False, loc="upper left")
+        style = STYLE[target]
+        left.plot(x, [d["latencyMs"]["median"] for d in data], "-", **style)
+        left.plot(x, [d["latencyMs"]["p95"] for d in data], "--", **style, markerfacecolor="white")
+        middle.plot(x, [d["successfulRps"] for d in data], "-" if target == "serverless" else "--", **style)
+        if target == "server":
+            cpu = [server_cpu(d, result["serverCpu"]) for d in data]
+            right.plot(x, cpu, "--", **style)
+            print("  server CPU %:", [round(v) for v in cpu])
+    left.set_title("Latency (ms)")
+    left.set_ylim(0, 185)
+    handles = [
+        plt.Line2D([], [], color=SLESS, marker="o", label="serverless"),
+        plt.Line2D([], [], color=SERVER, marker="s", label="server"),
+    ]
+    left.legend(handles=handles, frameon=False, loc="upper left")
+    left.text(1, 128, "solid: median\ndashed: p95", color=MUTED, fontsize=8.5, va="top")
+    middle.set_title("Requests per second")
+    middle.set_ylim(0, 1150)
+    middle.text(17, 940, "serverless", color=SLESS, fontsize=8.5, ha="right")
+    middle.text(32, 420, "server", color=SERVER, fontsize=8.5, ha="right")
+    right.set_title(r"Server processors busy (\%)")
+    right.set_ylim(0, 105)
+    right.axhline(20, color=MUTED, linewidth=0.8, linestyle=":")
+    right.text(32, 10, r"baseline 20 \%", color=MUTED, fontsize=8.5, ha="right")
+    for ax in (left, middle, right):
+        clients_axis(ax)
+        ax.set_xlabel("Clients")
     save(fig, "fig-compare")
 
 
-def cost():
+def cdf() -> None:
+    """Campaign C: distribution of the latency of every measured request at 1 and 32 clients."""
+    wanted = {"c01": 1, "c32": 32}
+    values: dict = {}
+    with gzip.open(CAMPAIGN_C / "load-comparison-requests.csv.gz", "rt", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            if row["run"] in wanted and float(row["t"]) >= 30:
+                values.setdefault((row["target"], row["run"]), []).append(float(row["ms"]))
+    fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 2.4), layout="constrained", sharey=True)
+    for ax, (run, clients) in zip(axes, wanted.items()):
+        for target, line in (("serverless", "-"), ("server", "--")):
+            data = sorted(values[(target, run)])
+            share = [100 * (i + 1) / len(data) for i in range(len(data))]
+            step = max(1, len(data) // 1500)
+            ax.plot(data[::step] + data[-1:], share[::step] + share[-1:], line, color=STYLE[target]["color"],
+                    label=target)
+            print(f"  {target} {run}: n={len(data)} median={data[len(data) // 2]:.2f} max={data[-1]:.0f}")
+        ax.set_title(f"{clients} client" + ("s" if clients > 1 else ""))
+        ax.set_xscale("log")
+        ax.set_xlim(3, 1000)
+        ax.set_xticks([3, 10, 30, 100, 300, 1000], ["3", "10", "30", "100", "300", "1000"])
+        ax.minorticks_off()
+        ax.set_xlabel("Latency (ms, logarithmic)")
+        ax.set_ylim(0, 102)
+        ax.set_yticks([0, 25, 50, 75, 95])
+        ax.grid(True)
+    axes[0].set_ylabel(r"Requests answered within (\%)")
+    axes[0].legend(frameon=False, loc="lower right")
+    save(fig, "fig-cdf")
+
+
+def throttling() -> None:
+    """Campaign B: 30 requests per second for 30 s, to one method and to three."""
+    runs = read(CAMPAIGN_B / "g-throttling.json")["runs"]
+    fig, ax = plt.subplots(figsize=(WIDTH, 2.3), layout="constrained")
+    rows = [r for name in ("one method", "three methods") for r in runs if r["load"] == name]
+    positions = [0, 1, 2, 3.6, 4.6, 5.6]
+    for y, run in zip(positions, rows):
+        ok, rejected = run["statusCounts"].get("200", 0), run["statusCounts"].get("429", 0)
+        ax.barh(y, ok, color=SLESS, height=0.75)
+        ax.barh(y, rejected, left=ok, color="white", edgecolor=ERROR, hatch="////", height=0.75, linewidth=0.8)
+        ax.text(12, y, f"{ok} accepted", color="white", va="center", fontsize=8.5)
+        if rejected:
+            ax.text(ok + rejected / 2, y, f"{rejected} rejected (429)", va="center", ha="center", fontsize=8.5,
+                    bbox={"facecolor": "white", "edgecolor": "none", "pad": 1})
+    ax.plot([320, 320], [-0.55, 2.55], color=INK, linestyle="--", linewidth=1)
+    ax.text(320, -0.6, "token bucket: 20 + 30 s of 10 per second = 320", fontsize=8.5, ha="center", va="bottom")
+    ax.set_yticks(positions, [f"{r['load']}, run {r['run']}" for r in rows])
+    ax.set_ylim(6.1, -1.3)
+    ax.set_xlim(0, 900)
+    ax.set_xlabel("Requests of one run (900 sent in 30 s)")
+    ax.grid(True, axis="x")
+    save(fig, "fig-throttling")
+
+
+SCENARIOS = ("Demonstration", "Small", "Moderate")
+# The estimate of the cost chapter (list prices, USD per month), one value per scenario.
+COMPONENTS = (
+    ("API Gateway", (0.035, 1.05, 17.50), SLESS),
+    ("Lambda requests", (0.002, 0.06, 1.00), SLESS),
+    ("Lambda duration", (0.001, 0.03, 0.50), SLESS),
+    ("DynamoDB writes", (0.0034, 0.10, 1.68), DATA),
+    ("DynamoDB reads", (0.0024, 0.07, 1.18), DATA),
+    ("DynamoDB storage", (0.0005, 0.01, 0.27), DATA),
+    ("CloudWatch logs", (0.005, 0.15, 2.49), OTHER),
+    ("CloudWatch alarms", (1.10, 1.10, 1.10), OTHER),
+)
+
+
+def cost_components() -> None:
+    fig, axes = plt.subplots(1, 3, figsize=(WIDTH, 2.6), layout="constrained", sharey=True)
+    for i, (ax, name, total) in enumerate(zip(axes, SCENARIOS, (1.15, 2.57, 25.70))):
+        values = [v[i] for _, v, _ in COMPONENTS]
+        assert abs(sum(values) - total) < 0.02, (name, sum(values))
+        ax.barh(range(len(values)), values, color=[c for _, _, c in COMPONENTS], height=0.65)
+        top = max(values)
+        for y, v in enumerate(values):
+            text = r"$<$0.01" if v < 0.01 else f"{v:.2f}"
+            ax.text(v + top * 0.03, y, text, va="center", fontsize=8.5)
+        ax.set_xlim(0, top * 1.45)
+        ax.set_title(f"{name}: USD {total:.2f}")
+        ax.set_xlabel("USD per month")
+        ax.grid(True, axis="x")
+    axes[0].set_yticks(range(len(COMPONENTS)), [n for n, _, _ in COMPONENTS])
+    axes[0].invert_yaxis()
+    save(fig, "fig-cost-components")
+
+
+def cost() -> None:
     fixed, per_million = 1.10, 4.87
     database = 0.57  # DynamoDB per million requests, paid by the server variant too
     servers = (
         ("t3.small", 0.0216 * 730 + 5.45, "-."),
         ("t4g.small", 0.0172 * 730 + 5.45, "--"),
     )
-    fig, ax = plt.subplots(figsize=(WIDTH, 3.0), layout="constrained")
+    fig, ax = plt.subplots(figsize=(WIDTH, 2.7), layout="constrained")
     xs = [0, 6]
-    ax.plot(
-        xs,
-        [fixed + per_million * v for v in xs],
-        "-",
-        color=INK,
-        linewidth=1.4,
-        label="serverless estimate",
-    )
+    ax.plot(xs, [fixed + per_million * v for v in xs], "-", color=SLESS, linewidth=1.6, label="serverless estimate")
     for name, price, style in servers:
-        ax.plot(
-            xs,
-            [price + database * v for v in xs],
-            style,
-            color=GREY,
-            linewidth=1.1,
-            label=f"server, {name}, with database",
-        )
+        ax.plot(xs, [price + database * v for v in xs], style, color=SERVER, label=f"server {name} with database")
         even = (price - fixed) / (per_million - database)
         total = price + database * even
         ax.plot([even], [total], "o", color=INK, markersize=4)
-        ax.plot([even, even], [0, total], ":", color=GREY, linewidth=0.8)
-        # The label of the lower break-even stands left of its line, the other right.
+        ax.plot([even, even], [0, total], ":", color=MUTED, linewidth=0.8)
         side, shift = ("right", -0.08) if name == "t4g.small" else ("left", 0.08)
         ax.text(even + shift, 1.2, f"{even:.1f} million", ha=side, fontsize=8.5)
     for requests, total in ((0.01, 1.15), (0.3, 2.57), (5.0, 25.70)):
-        ax.plot(
-            [requests],
-            [total],
-            "s",
-            color="white",
-            markeredgecolor=INK,
-            markersize=5,
-            zorder=5,
-        )
-    ax.annotate(
-        "demonstration and small",
-        (0.3, 2.57),
-        textcoords="offset points",
-        xytext=(9, -5),
-        fontsize=8.5,
-    )
-    ax.annotate(
-        "moderate",
-        (5.0, 25.70),
-        textcoords="offset points",
-        xytext=(-6, 6),
-        ha="right",
-        fontsize=8.5,
-    )
+        ax.plot([requests], [total], "s", color="white", markeredgecolor=SLESS, markersize=5, zorder=5)
+    ax.annotate("demonstration and small", (0.3, 2.57), textcoords="offset points", xytext=(9, -5), fontsize=8.5)
+    ax.annotate("moderate", (5.0, 25.70), textcoords="offset points", xytext=(-6, 6), ha="right", fontsize=8.5)
     ax.set_xlim(0, 6)
     ax.set_ylim(0, 32)
     ax.set_xlabel("Requests per month (millions)")
     ax.set_ylabel("Cost per month (USD)")
-    ax.grid(color="#dddddd", linewidth=0.6)
+    ax.grid(True)
     ax.legend(frameon=False, loc="upper left")
     save(fig, "fig-cost")
 
 
 if __name__ == "__main__":
-    for draw in (architecture, delivery, request_flow, auth_flow, load, compare, cost):
+    for draw in (latency_split, memory, load, compare, cdf, throttling, cost_components, cost):
         draw()
