@@ -157,3 +157,20 @@ for (const width of [375, 768, 1280, 1920]) {
     }
   })
 }
+
+test('a long account name stays inside the account menu button', async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 600 })
+  await signInAs(page, 'Alice')
+  const button = page.getByRole('button', { name: /account menu/ })
+  const name = button.locator('[data-testid="account-name"]')
+  await name.evaluate((element) => {
+    element.textContent = 'a-very-long-account-name+with-a-tag@simulator.amazonses.com'
+  })
+  const outer = await button.boundingBox()
+  const inner = await name.boundingBox()
+  if (!outer || !inner) throw new Error('the account button must be visible')
+  expect(inner.y).toBeGreaterThanOrEqual(outer.y)
+  expect(inner.y + inner.height).toBeLessThanOrEqual(outer.y + outer.height)
+  expect(inner.x + inner.width).toBeLessThanOrEqual(outer.x + outer.width)
+  await expectNoHorizontalOverflow(page)
+})

@@ -41,6 +41,11 @@ def test_id_token_is_refused() -> None:
         get_user_id(_event({"sub": "abc", "token_use": "id"}))
 
 
+def test_claims_without_token_use_are_refused() -> None:
+    with pytest.raises(UnauthenticatedError):
+        get_user_id(_event({"sub": "abc"}))
+
+
 def test_identity_is_never_read_from_headers_or_body() -> None:
     event = {
         "headers": {"x-user-id": "attacker", "sub": "attacker"},

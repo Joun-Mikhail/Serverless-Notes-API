@@ -23,8 +23,7 @@ def get_user_id(event: dict[str, Any]) -> str:
         raise UnauthenticatedError("Authentication is required")
     # Defense in depth: the authorizer only admits access tokens when scopes are
     # configured, but refuse ID tokens here too in case the API is misconfigured.
-    token_use = claims.get("token_use")
-    if token_use is not None and token_use != "access":  # noqa: S105 - claim value, not a secret
+    if claims.get("token_use") != "access":  # noqa: S105 - claim value, not a secret
         raise UnauthenticatedError("An access token is required")
     return subject
 

@@ -44,7 +44,7 @@ export const COMPONENTS: Record<ComponentId, ArchComponent> = {
     summary: 'The public HTTPS front door. It rejects unauthenticated requests before any of our code runs.',
     does: [
       'Routes POST/GET /notes and GET/PUT/DELETE /notes/{id} to the matching Lambda function.',
-      'Throttles the stage (10 requests/s, burst 20) and answers 429 above that.',
+      'Throttles each method separately (10 requests/s, burst 20) and answers 429 above that.',
       'Answers CORS preflight requests for the configured origin only.',
     ],
     checks: [

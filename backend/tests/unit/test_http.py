@@ -122,6 +122,41 @@ def test_wrong_content_type_and_non_string_body() -> None:
     assert _handler(op)(event, None)["statusCode"] == 400
 
 
+@pytest.mark.parametrize(
+    "content_type",
+    [
+        "application/json",
+        "application/json; charset=utf-8",
+        "Application/JSON ;charset=UTF-8",
+    ],
+)
+def test_json_content_type_is_accepted_with_parameters(content_type: str) -> None:
+    event = make_event("POST", body="{}", headers={"Content-Type": content_type})
+    assert _handler(lambda r, s: Result(200, {}))(event, None)["statusCode"] == 200
+
+
+@pytest.mark.parametrize(
+    "headers",
+    [
+        {},
+        {"Content-Type": ""},
+        {"Content-Type": "application/x-amz-json-1.1"},
+        {"Content-Type": "application/jsonp"},
+        {"Content-Type": "application/problem+json"},
+        {"Content-Type": "text/json"},
+        {"Content-Type": "text/plain; format=application/json"},
+    ],
+)
+def test_other_content_types_are_rejected(headers: dict[str, str]) -> None:
+    event = make_event("POST", body="{}", headers=headers)
+    assert _handler(lambda r, s: Result(200, {}))(event, None)["statusCode"] == 415
+
+
+def test_request_without_body_needs_no_content_type() -> None:
+    event = make_event("GET", headers={})
+    assert _handler(lambda r, s: Result(200, {}))(event, None)["statusCode"] == 200
+
+
 def test_settings_loading() -> None:
     settings = load_settings({"NOTES_TABLE_NAME": "t", "LOG_LEVEL": "debug"})
     assert settings.table_name == "t"

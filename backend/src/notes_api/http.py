@@ -172,8 +172,9 @@ def _decode_body(event: dict[str, Any]) -> str | None:
         return None
     if not isinstance(body, str):
         raise MalformedJsonError("The request body must be a JSON object")
-    content_type = _header(event, "content-type")
-    if content_type and "json" not in content_type.lower():
+    # The media type must be exactly application/json; parameters such as charset are allowed.
+    media_type = (_header(event, "content-type") or "").split(";", 1)[0].strip().lower()
+    if media_type != "application/json":
         raise UnsupportedMediaTypeError("The Content-Type must be application/json")
     if event.get("isBase64Encoded"):
         try:

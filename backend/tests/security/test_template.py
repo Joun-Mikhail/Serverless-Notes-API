@@ -94,3 +94,20 @@ def test_gateway_errors_use_the_api_envelope(
 def test_api_redeploys_on_every_update(resources: dict[str, Any]) -> None:
     """Parameter-only changes (AllowedOrigin) must reach the live stage (ADR 0009)."""
     assert resources["NotesApi"]["Properties"]["AlwaysDeploy"] is True
+
+
+def test_dynamodb_alarm_covers_the_table_and_its_index(resources: dict[str, Any]) -> None:
+    metrics = resources["DynamoThrottleAlarm"]["Properties"]["Metrics"]
+    watched = {
+        (
+            m["MetricStat"]["Metric"]["MetricName"],
+            tuple(sorted(d["Name"] for d in m["MetricStat"]["Metric"]["Dimensions"])),
+        )
+        for m in metrics
+        if "MetricStat" in m
+    }
+    assert watched == {
+        (name, dimensions)
+        for name in ("ReadThrottleEvents", "WriteThrottleEvents")
+        for dimensions in (("TableName",), ("GlobalSecondaryIndexName", "TableName"))
+    }

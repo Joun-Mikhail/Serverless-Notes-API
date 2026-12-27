@@ -667,7 +667,7 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmName: !Sub ${AWS::StackName}-dynamodb-throttles
-      AlarmDescription: DynamoDB throttled read or write requests on the notes table.
+      AlarmDescription: DynamoDB throttled read or write requests on the notes table or its index.
       Metrics:
         - Id: total
           Label: Throttled reads + writes
@@ -691,6 +691,28 @@ Resources:
               Namespace: AWS/DynamoDB
               MetricName: WriteThrottleEvents
               Dimensions: [{Name: TableName, Value: !Ref NotesTable}]
+        - Id: indexReads
+          ReturnData: false
+          MetricStat:
+            Stat: Sum
+            Period: 300
+            Metric:
+              Namespace: AWS/DynamoDB
+              MetricName: ReadThrottleEvents
+              Dimensions:
+                - {Name: TableName, Value: !Ref NotesTable}
+                - {Name: GlobalSecondaryIndexName, Value: byUser}
+        - Id: indexWrites
+          ReturnData: false
+          MetricStat:
+            Stat: Sum
+            Period: 300
+            Metric:
+              Namespace: AWS/DynamoDB
+              MetricName: WriteThrottleEvents
+              Dimensions:
+                - {Name: TableName, Value: !Ref NotesTable}
+                - {Name: GlobalSecondaryIndexName, Value: byUser}
       EvaluationPeriods: 1
       Threshold: 1
       ComparisonOperator: GreaterThanOrEqualToThreshold

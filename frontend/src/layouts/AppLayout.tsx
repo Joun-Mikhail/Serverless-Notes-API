@@ -80,7 +80,12 @@ function AccountMenu() {
           {initial}
         </span>
         {/* The name is always part of the accessible name; it is only visually hidden on small screens. */}
-        <span className="sr-only max-w-40 truncate sm:not-sr-only">{user.displayName}</span>
+        <span className="sr-only sm:not-sr-only">
+          {/* Truncated on an inner element: not-sr-only above would reset the white-space and overflow of this one. */}
+          <span data-testid="account-name" className="block max-w-40 truncate">
+            {user.displayName}
+          </span>
+        </span>
         <span className="sr-only">account menu</span>
       </button>
       {open ? (
