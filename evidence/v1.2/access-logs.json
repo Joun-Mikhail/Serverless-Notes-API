@@ -1,0 +1,66 @@
+{
+  "checkedAt": "2026-12-27T22:28:09+00:00",
+  "retentionDays": 14,
+  "entries": 697,
+  "fields": [
+    "errorType",
+    "requestId",
+    "route",
+    "status",
+    "sub",
+    "time"
+  ],
+  "bytesPerEntry": 189,
+  "status": {
+    "200": 144,
+    "201": 115,
+    "400": 8,
+    "401": 21,
+    "403": 15,
+    "404": 13,
+    "409": 1,
+    "413": 2,
+    "415": 2,
+    "429": 376
+  },
+  "errorTypes": {
+    "UNAUTHORIZED": 21,
+    "-": 289,
+    "ACCESS_DENIED": 5,
+    "DEFAULT_4XX": 4,
+    "MISSING_AUTHENTICATION_TOKEN": 2,
+    "THROTTLED": 376
+  },
+  "entriesMatching": {
+    "ip_address": 0,
+    "email": 0,
+    "token": 0,
+    "note_text": 0
+  },
+  "example429": {
+    "requestId": "4b5b8021-ffe9-4e26-8ba4-2e0a92665ef3",
+    "time": "27/Dec/2026:22:21:12 +0000",
+    "route": "GET /notes",
+    "status": 429,
+    "errorType": "THROTTLED",
+    "sub": "<sub>"
+  },
+  "alarmState": "ALARM",
+  "alarmHistory": [
+    {
+      "at": "2026-12-27T22:22:11+00:00",
+      "type": "Action",
+      "summary": "Successfully executed action arn:aws:sns:eu-north-1:<account-id>:serverless-notes-dev-alarms"
+    },
+    {
+      "at": "2026-12-27T22:22:11+00:00",
+      "type": "StateUpdate",
+      "summary": "Alarm updated from OK to ALARM"
+    },
+    {
+      "at": "2026-12-27T22:20:11+00:00",
+      "type": "StateUpdate",
+      "summary": "Alarm updated from INSUFFICIENT_DATA to OK"
+    }
+  ]
+}

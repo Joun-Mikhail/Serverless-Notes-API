@@ -168,3 +168,14 @@ make destroy             # scripts/cleanup/destroy.sh: lists resources, asks you
 4. Actions → "Deploy (manual)" → Run workflow → approve.
 
 **Frontend publishing job** (`publish-frontend` in the same workflow, manual, input `target: frontend`): builds with `npm run build:hosted` and syncs to the bucket. It uses a *separate*, narrower role (`AWS_FRONTEND_ROLE_ARN`) allowed only `cloudformation:DescribeStacks` on the two stacks, `s3:ListBucket` on the site bucket, `s3:PutObject`/`s3:DeleteObject` on `<bucket>/*` and `cloudfront:CreateInvalidation` on the distribution. **Not created yet** (decision of 2026-11-17); until it exists, publish from the workstation with `make publish-frontend`.
+
+## Version 1.2: checked deployment without the SAM CLI
+
+`scripts/deployment/deploy_checked.py plan` builds the package from `backend/src`, checks it
+(`check_package.py`: every file present, every handler imports from the package), and only then
+creates a change set. It refuses a change set that would remove or replace the table or the user
+pool. `deploy_checked.py execute --change-set NAME` runs it and then `smoke_test.py`.
+
+Version 1.2 adds `DELETE /account`, API access logs (`EnableApiAccessLogs=true`, which sets the
+region-wide API Gateway CloudWatch role) and an alarm for requests rejected with 429. Results of
+the tests on AWS are in `evidence/v1.2/`.
