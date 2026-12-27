@@ -94,7 +94,7 @@ Send the `version` you last read with `PUT`. If the stored version differs, noth
 | 405 | `METHOD_NOT_ALLOWED` | Local Demo only. In AWS an unsupported method is an unknown route (404 without, 403 `BAD_REQUEST` with an `Authorization` header) | — |
 | 409 | `VERSION_CONFLICT` | stale `version` on PUT | Lambda |
 | 413 | `PAYLOAD_TOO_LARGE` | body over 128 KiB (Lambda). Bodies over 10 MB are cut off by API Gateway before any gateway response: 413 with a plain-text body and no CORS header | Lambda / API Gateway |
-| 415 | `UNSUPPORTED_MEDIA_TYPE` | Content-Type is not JSON | Lambda |
+| 415 | `UNSUPPORTED_MEDIA_TYPE` | Content-Type of a body is missing or not `application/json` | Lambda |
 | 429 | `THROTTLED` | throttle exceeded (default 10 req/s, burst 20 per method; enforced approximately — see `docs/performance/PERFORMANCE.md`) | API Gateway |
 | 500 | `INTERNAL_ERROR` | unexpected failure; no details are exposed | Lambda / API Gateway |
 | 503 | `SERVICE_UNAVAILABLE` | DynamoDB failed or throttled; safe to retry | Lambda |

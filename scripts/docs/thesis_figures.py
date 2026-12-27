@@ -320,7 +320,7 @@ def compare():
 
 
 def cost():
-    fixed, per_million = 0.90, 4.87
+    fixed, per_million = 1.10, 4.87
     database = 0.57  # DynamoDB per million requests, paid by the server variant too
     servers = (
         ("t3.small", 0.0216 * 730 + 5.45, "-."),
@@ -349,9 +349,10 @@ def cost():
         total = price + database * even
         ax.plot([even], [total], "o", color=INK, markersize=4)
         ax.plot([even, even], [0, total], ":", color=GREY, linewidth=0.8)
-    ax.text(3.9, 1.2, "4.0 million", ha="right", fontsize=8.5)
-    ax.text(4.8, 1.2, "4.7 million", ha="left", fontsize=8.5)
-    for requests, total in ((0.01, 0.96), (0.3, 2.37), (5.0, 25.52)):
+        # The label of the lower break-even stands left of its line, the other right.
+        side, shift = ("right", -0.08) if name == "t4g.small" else ("left", 0.08)
+        ax.text(even + shift, 1.2, f"{even:.1f} million", ha=side, fontsize=8.5)
+    for requests, total in ((0.01, 1.15), (0.3, 2.57), (5.0, 25.70)):
         ax.plot(
             [requests],
             [total],
@@ -363,14 +364,14 @@ def cost():
         )
     ax.annotate(
         "demonstration and small",
-        (0.3, 2.37),
+        (0.3, 2.57),
         textcoords="offset points",
         xytext=(9, -5),
         fontsize=8.5,
     )
     ax.annotate(
         "moderate",
-        (5.0, 25.52),
+        (5.0, 25.70),
         textcoords="offset points",
         xytext=(-6, 6),
         ha="right",

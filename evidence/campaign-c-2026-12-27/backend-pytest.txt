@@ -1,0 +1,39 @@
+Backend tests of tag v1.1-eval, Python 3.13.18 on Linux, run on 27 December 2026
+Command: python -m pytest -q --cov=notes_api --cov-branch --cov-report=term-missing
+........................................................................ [ 34%]
+........................................................................ [ 69%]
+..............................................................           [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                                             Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------------
+src/notes_api/__init__.py                            0      0      0      0   100%
+src/notes_api/config.py                             18      0      0      0   100%
+src/notes_api/errors.py                             39      0      0      0   100%
+src/notes_api/handlers/__init__.py                   0      0      0      0   100%
+src/notes_api/handlers/create_note.py                4      0      0      0   100%
+src/notes_api/handlers/delete_note.py                4      0      0      0   100%
+src/notes_api/handlers/get_note.py                   4      0      0      0   100%
+src/notes_api/handlers/list_notes.py                 4      0      0      0   100%
+src/notes_api/handlers/update_note.py                4      0      0      0   100%
+src/notes_api/http.py                               96      2     24      2    97%   80, 149
+src/notes_api/logging_utils.py                      30      0      6      1    97%   27->29
+src/notes_api/models/__init__.py                     0      0      0      0   100%
+src/notes_api/models/note.py                        32      0      0      0   100%
+src/notes_api/operations.py                         33      0      2      0   100%
+src/notes_api/pagination.py                         31      0     10      0   100%
+src/notes_api/repositories/__init__.py               0      0      0      0   100%
+src/notes_api/repositories/errors.py                 9      0      0      0   100%
+src/notes_api/repositories/notes_repository.py      80      0     14      0   100%
+src/notes_api/runtime.py                            28      0      2      0   100%
+src/notes_api/security/__init__.py                   0      0      0      0   100%
+src/notes_api/security/identity.py                  23      0      8      0   100%
+src/notes_api/services/__init__.py                   0      0      0      0   100%
+src/notes_api/services/notes_service.py             69      0      6      0   100%
+src/notes_api/validation/__init__.py                 0      0      0      0   100%
+src/notes_api/validation/notes.py                   89      0     38      0   100%
+--------------------------------------------------------------------------------------------
+TOTAL                                              597      2    110      3    99%
+Required test coverage of 85.0% reached. Total coverage: 99.29%
+206 passed in 13.18s
