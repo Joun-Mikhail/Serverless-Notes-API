@@ -44,7 +44,7 @@ plt.rcParams.update(
     {
         "pgf.texsystem": "pdflatex",
         "pgf.rcfonts": False,
-        "pgf.preamble": r"\usepackage[T1]{fontenc}\usepackage{lmodern}",
+        "pgf.preamble": r"\usepackage[T1]{fontenc}\usepackage{lmodern}\pagestyle{empty}",
         "font.family": "serif",
         "font.size": 9,
         "axes.titlesize": 9,
