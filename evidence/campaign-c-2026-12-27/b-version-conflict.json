@@ -1,0 +1,41 @@
+{
+  "runAt": "2026-12-27T01:56:23+00:00",
+  "steps": [
+    {
+      "step": "PUT with version 1",
+      "status": 200,
+      "version": 2,
+      "errorCode": null
+    },
+    {
+      "step": "PUT again with version 1 (stale)",
+      "status": 409,
+      "version": null,
+      "errorCode": "VERSION_CONFLICT"
+    },
+    {
+      "step": "GET after the conflict",
+      "status": 200,
+      "version": 2,
+      "errorCode": null
+    },
+    {
+      "step": "DELETE",
+      "status": 200,
+      "version": null,
+      "errorCode": null
+    },
+    {
+      "step": "PUT after DELETE",
+      "status": 404,
+      "version": null,
+      "errorCode": "NOT_FOUND"
+    },
+    {
+      "step": "GET after that PUT",
+      "status": 404,
+      "version": null,
+      "errorCode": "NOT_FOUND"
+    }
+  ]
+}

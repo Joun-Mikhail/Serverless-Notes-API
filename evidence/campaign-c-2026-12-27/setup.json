@@ -1,0 +1,15 @@
+{
+  "launchedAt": "2026-12-27T02:08:14Z",
+  "commit": "2470c96ca4ecba845e07fced2a8fd0282df22222",
+  "region": "eu-north-1",
+  "availabilityZone": "eu-north-1b",
+  "instanceTypes": {
+    "loadgen": "c7i-flex.large",
+    "server": "t4g.small"
+  },
+  "images": {
+    "loadgen": "ami-0a925b514f77b3e1e",
+    "server": "ami-0d628283fcb247ed1"
+  },
+  "serverPath": "load generator to the public IP address of the server, TLS, security group allows only it"
+}

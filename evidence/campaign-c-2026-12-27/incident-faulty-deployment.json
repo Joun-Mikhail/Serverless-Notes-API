@@ -1,0 +1,93 @@
+{
+ "cause": "aws cloudformation package ignores CodeUri in Globals; the zip held infrastructure/ instead of backend/src",
+ "stackEvents": [
+  [
+   "2026-12-27T01:50:57+00:00",
+   "UPDATE_IN_PROGRESS"
+  ],
+  [
+   "2026-12-27T01:51:18+00:00",
+   "UPDATE_COMPLETE_CLEANUP_IN_PROGRESS"
+  ],
+  [
+   "2026-12-27T01:51:20+00:00",
+   "UPDATE_COMPLETE"
+  ],
+  [
+   "2026-12-27T01:54:41+00:00",
+   "UPDATE_IN_PROGRESS"
+  ],
+  [
+   "2026-12-27T01:55:00+00:00",
+   "UPDATE_COMPLETE_CLEANUP_IN_PROGRESS"
+  ],
+  [
+   "2026-12-27T01:55:03+00:00",
+   "UPDATE_COMPLETE"
+  ]
+ ],
+ "5xxPerMinute": [
+  [
+   "2026-12-27T01:53:00+00:00",
+   115.0
+  ]
+ ],
+ "alarms": {
+  "api-5xx": [
+   [
+    "2026-12-27T01:45:02+00:00",
+    "Action",
+    "Successfully executed action"
+   ],
+   [
+    "2026-12-27T01:45:02+00:00",
+    "StateUpdate",
+    "Alarm updated from OK to ALARM"
+   ],
+   [
+    "2026-12-27T01:45:22+00:00",
+    "StateUpdate",
+    "Alarm updated from ALARM to OK"
+   ],
+   [
+    "2026-12-27T01:54:04+00:00",
+    "Action",
+    "Successfully executed action"
+   ],
+   [
+    "2026-12-27T01:54:04+00:00",
+    "StateUpdate",
+    "Alarm updated from OK to ALARM"
+   ],
+   [
+    "2026-12-27T01:59:04+00:00",
+    "StateUpdate",
+    "Alarm updated from ALARM to OK"
+   ]
+  ],
+  "lambda-errors": [
+   [
+    "2026-12-27T01:54:14+00:00",
+    "Action",
+    "Successfully executed action"
+   ],
+   [
+    "2026-12-27T01:54:14+00:00",
+    "StateUpdate",
+    "Alarm updated from OK to ALARM"
+   ],
+   [
+    "2026-12-27T01:59:14+00:00",
+    "StateUpdate",
+    "Alarm updated from ALARM to OK"
+   ]
+  ]
+ },
+ "importModuleErrorLogLines": [
+  {
+   "lines": "455",
+   "first": "2026-12-27 01:53:00.458",
+   "last": "2026-12-27 01:53:33.544"
+  }
+ ]
+}

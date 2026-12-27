@@ -1,0 +1,22 @@
+{
+  "runAt": "2026-12-27T01:56:12+00:00",
+  "variants": [
+    {
+      "hmacSecret": "SPKI PEM",
+      "status": 401
+    },
+    {
+      "hmacSecret": "SPKI PEM without final newline",
+      "status": 401
+    },
+    {
+      "hmacSecret": "SPKI DER",
+      "status": 401
+    },
+    {
+      "hmacSecret": "PKCS1 PEM",
+      "status": 401
+    }
+  ],
+  "controlWithGenuineToken": 200
+}

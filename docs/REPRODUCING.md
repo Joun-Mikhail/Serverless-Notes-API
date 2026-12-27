@@ -58,6 +58,26 @@ durations, are constants in this script. Latency was measured with `curl --http1
 variables `time_namelookup`, `time_connect`, `time_appconnect`, `time_starttransfer` and
 `time_total`.
 
+## Version 1.1: load test in the region and server comparison (27 December 2026)
+
+```bash
+git checkout v1.1-eval   # the deployed code of this campaign
+# later commits on main add the comparison scripts and the results
+git checkout main
+python scripts/comparison/aws_setup.py up       # temporary table, role, security group, two instances
+python scripts/comparison/aws_setup.py status   # until "done"
+python scripts/comparison/aws_setup.py fetch    # results into evidence/campaign-c-2026-12-27/
+python scripts/comparison/aws_setup.py down     # only after fetch: the table holds the results
+python scripts/testing/aws_screenshots.py       # screenshots; removes its test users
+```
+
+The load generator runs on an instance of its own and raises the stage throttle for the
+serverless runs; it restores it itself, and a timer restores it if the program hangs. The
+server variant (`scripts/comparison/server.py`) runs the unchanged handlers under gunicorn
+with token verification on a `t4g.small`. Results of the run: `load-comparison.json` and
+`load-comparison-requests.csv.gz` (every request), `lambda-metrics.json`, `ec2-metrics.json`.
+`incident-faulty-deployment.json` records a failed deployment of the same day.
+
 ## Figures and removal of the stack
 
 ```bash

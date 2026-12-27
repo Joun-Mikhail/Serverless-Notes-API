@@ -1,0 +1,18 @@
+{
+ "note": "estimate at list prices from request counts and instance hours; not a bill",
+ "serverlessRequests": 489610,
+ "serverRequests": 587852,
+ "usd": {
+  "API Gateway (USD 3.50 per million)": 1.7206,
+  "Lambda requests and duration": 0.1229,
+  "DynamoDB writes (2 units per update)": 0.277,
+  "DynamoDB reads": 0.0963,
+  "DynamoDB result items": 0.0235,
+  "CloudWatch Logs (0.9 KB per Lambda request)": 0.2389,
+  "EC2 c7i-flex.large (about 1.2 h)": 0.1089,
+  "EC2 t4g.small (about 1.1 h) and surplus credits": 0.0456,
+  "public IPv4, disks, regional data transfer": 0.055
+ },
+ "totalUsd": 2.69,
+ "freePlanCreditsReportedAfterTheRun": 158.61
+}

@@ -1,0 +1,293 @@
+{
+ "runAt": "2026-12-27T03:14:30+00:00",
+ "load": [
+  {
+   "run": "c01",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "1622",
+     "coldStarts": "1",
+     "initMs": "380.08",
+     "medianMs": "10.4315",
+     "p95Ms": "20.9153",
+     "maxMs": "209.46"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "4054",
+     "coldStarts": "1",
+     "initMs": "394.13",
+     "medianMs": "10.3261",
+     "p95Ms": "20.49",
+     "maxMs": "206.72"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "2432",
+     "medianMs": "14.0895",
+     "p95Ms": "22.5459",
+     "maxMs": "123.78"
+    }
+   ],
+   "accountMaxConcurrentExecutions": [
+    {
+     "Maximum": 4.0,
+     "Unit": "Count"
+    }
+   ]
+  },
+  {
+   "run": "c02",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "4740",
+     "coldStarts": "1",
+     "initMs": "392.21",
+     "medianMs": "13.7567",
+     "p95Ms": "22.0134",
+     "maxMs": "216.55"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "8258",
+     "coldStarts": "1",
+     "initMs": "383.07",
+     "medianMs": "14.3927",
+     "p95Ms": "21.746",
+     "maxMs": "217.01"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "3160",
+     "medianMs": "11.824",
+     "p95Ms": "20.9857",
+     "maxMs": "35.23"
+    }
+   ],
+   "accountMaxConcurrentExecutions": [
+    {
+     "Maximum": 4.0,
+     "Unit": "Count"
+    }
+   ]
+  },
+  {
+   "run": "c04",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "16441",
+     "coldStarts": "2",
+     "initMs": "345.715",
+     "medianMs": "10.3128",
+     "p95Ms": "20.7347",
+     "maxMs": "185.04"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "6213",
+     "coldStarts": "1",
+     "initMs": "391.15",
+     "medianMs": "10.6605",
+     "p95Ms": "21.8387",
+     "maxMs": "209.99"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "9319",
+     "coldStarts": "1",
+     "initMs": "386.68",
+     "medianMs": "14.1661",
+     "p95Ms": "22.8066",
+     "maxMs": "203.62"
+    }
+   ],
+   "accountMaxConcurrentExecutions": [
+    {
+     "Maximum": 7.0,
+     "Unit": "Count"
+    }
+   ]
+  },
+  {
+   "run": "c08",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "17894",
+     "coldStarts": "2",
+     "initMs": "447.24",
+     "medianMs": "14.1661",
+     "p95Ms": "29.8713",
+     "maxMs": "243.52"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "31684",
+     "coldStarts": "3",
+     "initMs": "436.6833",
+     "medianMs": "12.8791",
+     "p95Ms": "25.8947",
+     "maxMs": "245.97"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "11930",
+     "coldStarts": "1",
+     "initMs": "416.94",
+     "medianMs": "13.0852",
+     "p95Ms": "23.5422",
+     "maxMs": "197.22"
+    }
+   ],
+   "accountMaxConcurrentExecutions": [
+    {
+     "Maximum": 22.0,
+     "Unit": "Count"
+    }
+   ]
+  },
+  {
+   "run": "c16",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "23226",
+     "coldStarts": "3",
+     "initMs": "376.2067",
+     "medianMs": "14.1661",
+     "p95Ms": "28.9378",
+     "maxMs": "221.97"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "60445",
+     "coldStarts": "5",
+     "initMs": "382.53",
+     "medianMs": "14.3927",
+     "p95Ms": "28.4821",
+     "maxMs": "212.12"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "34838",
+     "coldStarts": "4",
+     "initMs": "380.9625",
+     "medianMs": "15.8309",
+     "p95Ms": "30.8348",
+     "maxMs": "217.07"
+    }
+   ],
+   "accountMaxConcurrentExecutions": [
+    {
+     "Maximum": 37.0,
+     "Unit": "Count"
+    }
+   ]
+  },
+  {
+   "run": "c32",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "44315",
+     "coldStarts": "3",
+     "initMs": "394.5167",
+     "medianMs": "14.857",
+     "p95Ms": "30.8348",
+     "maxMs": "249.48"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "112664",
+     "coldStarts": "9",
+     "initMs": "376.2433",
+     "medianMs": "15.0947",
+     "p95Ms": "30.8348",
+     "maxMs": "215.81"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "66473",
+     "coldStarts": "5",
+     "initMs": "372.452",
+     "medianMs": "15.8309",
+     "p95Ms": "32.8561",
+     "maxMs": "232.03"
+    }
+   ],
+   "accountMaxConcurrentExecutions": [
+    {
+     "Maximum": 38.0,
+     "Unit": "Count"
+    }
+   ]
+  },
+  {
+   "run": "rate100",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "10500",
+     "medianMs": "11.8965",
+     "p95Ms": "30.8348",
+     "maxMs": "52.23"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "6300",
+     "medianMs": "13.5392",
+     "p95Ms": "16.9234",
+     "maxMs": "132.39"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "4200",
+     "medianMs": "8.23",
+     "p95Ms": "21.9732",
+     "maxMs": "61.98"
+    }
+   ],
+   "accountMaxConcurrentExecutions": [
+    {
+     "Maximum": 38.0,
+     "Unit": "Count"
+    }
+   ]
+  },
+  {
+   "run": "c01-again",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "2671",
+     "medianMs": "13.4318",
+     "p95Ms": "21.8387",
+     "maxMs": "110.88"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "4451",
+     "medianMs": "8.8754",
+     "p95Ms": "20.6539",
+     "maxMs": "22.89"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "1780",
+     "medianMs": "10.8833",
+     "p95Ms": "21.1133",
+     "maxMs": "111.02"
+    }
+   ],
+   "accountMaxConcurrentExecutions": [
+    {
+     "Maximum": 5.0,
+     "Unit": "Count"
+    }
+   ]
+  }
+ ]
+}
