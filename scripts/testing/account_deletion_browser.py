@@ -43,6 +43,7 @@ def main() -> int:
         UserPoolId=pool, Username=email, MessageAction="SUPPRESS",
         UserAttributes=[{"Name": "email", "Value": email},
                         {"Name": "email_verified", "Value": "true"}])
+    token = None
     try:
         cognito.admin_set_user_password(
             UserPoolId=pool, Username=email, Password=password, Permanent=True)
@@ -64,6 +65,8 @@ def main() -> int:
             user_gone = True
         remaining = len(api(out["ApiBaseUrl"], "GET", "/notes", token)[1]["data"])
     finally:
+        if token:
+            api(out["ApiBaseUrl"], "DELETE", "/account", token)  # also removes the note
         try:
             cognito.admin_delete_user(UserPoolId=pool, Username=email)
         except cognito.exceptions.UserNotFoundException:
