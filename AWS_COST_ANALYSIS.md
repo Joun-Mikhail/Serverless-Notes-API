@@ -1,6 +1,6 @@
 # AWS cost analysis
 
-> **Read this first.** The unit prices below are list prices for `eu-north-1` (Stockholm), read from the **AWS Price List API** (`pricing:GetProducts`, filter `regionCode=eu-north-1`) on 2026-11-16. The scenario totals are still **estimates** built on the stated assumptions: the development stack was deployed on 2026-11-17, but Cost Explorer needs a day or more to show usage, so no real bill has been compared yet. Usage during the 2026-11-17 tests: roughly 2,000 API requests, 2,000 Lambda invocations and a few thousand DynamoDB request units — a cost of well under one cent at the prices below. Prices exclude VAT and can change; re-check before quoting them in the thesis ([AWS Pricing Calculator](https://calculator.aws/)).
+> **Read this first.** The unit prices below are list prices for `eu-north-1` (Stockholm), read from the **AWS Price List API** (`pricing:GetProducts`, filter `regionCode=eu-north-1`) on 2026-11-16. The scenario totals are still **estimates** built on the stated assumptions: the development stack was deployed on 2026-11-17, and the measured usage is compared with these estimates in the reconciliation section below. Usage during the 2026-11-17 tests: roughly 2,000 API requests, 2,000 Lambda invocations and a few thousand DynamoDB request units — a cost of well under one cent at the prices below. Prices exclude VAT and can change; re-check before quoting them in the thesis ([AWS Pricing Calculator](https://calculator.aws/)).
 
 ## Verification status
 
@@ -57,7 +57,7 @@ The estimates below therefore show **list price without any free tier** (worst c
 
 - Mix per 100 requests: 50 list, 25 get, 10 create, 10 update, 5 delete.
 - Lambda: 256 MB, average billed duration 30 ms (assumption — measure it; includes occasional cold starts) → 0.0075 GB-s per request.
-- DynamoDB: notes ≈ 1 KB. Create = 2 write units (table + index), delete = 2, update = 1; get (strongly consistent) = 1 read unit; list page of 20 × 1 KB eventually consistent ≈ 3 read units. Per 100 requests: 40 write units, 175 read units.
+- DynamoDB: notes ≈ 1 KB. Create, update and delete = 2 write units each (table + the index, which holds a full copy); get (strongly consistent) = 1 read unit; list page of 20 × 1 KB eventually consistent ≈ 3 read units. Per 100 requests: 50 write units, 175 read units.
 - Logs: ≈ 0.5 KB of application log + ≈ 0.4 KB of Lambda START/END/REPORT lines per request ≈ 0.9 KB.
 - Response size ≈ 2 KB average (list pages up to ≈ 25 KB).
 - Each Cognito user is active in the month.
@@ -71,18 +71,18 @@ The estimates below therefore show **list price without any free tier** (worst c
 | API Gateway | $0.04 | $1.05 | $17.50 |
 | Lambda requests | $0.002 | $0.06 | $1.00 |
 | Lambda duration | $0.001 | $0.03 | $0.50 |
-| DynamoDB writes | $0.003 | $0.08 | $1.34 |
+| DynamoDB writes | $0.003 | $0.10 | $1.68 |
 | DynamoDB reads | $0.002 | $0.07 | $1.18 |
 | DynamoDB storage | < $0.01 (MBs) | $0.01 (≈ 20 MB) | $0.27 (≈ 1 GB incl. index) |
 | Cognito | $0 | $0 | $0 (under 10,000 MAU) |
 | CloudWatch Logs | $0.005 | $0.15 | $2.49 |
 | CloudWatch alarms | ≈ $0.90 | ≈ $0.90 | ≈ $0.90 |
 | Data transfer | $0 | $0 | $0 (≈ 10 GB < 100 GB) |
-| **Total (approx.)** | **≈ $1** | **≈ $2.35** | **≈ $25** |
+| **Total (approx.)** | **≈ $1** | **≈ $2.37** | **≈ $25.50** |
 
 Observations:
 - At thesis scale the bill is dominated by the **alarms**, not by traffic — and those fall inside the always-free CloudWatch allowance if your account has it, making the realistic figure a few cents. Delete the alarms from the template if you want literally minimal cost.
-- At scale the dominant line is **API Gateway REST requests** (~70 %). An HTTP API costs roughly a third as much per request (its Stockholm price was not queried) and would cut the moderate scenario by roughly $11; see ADR 0001 for why the REST API was kept.
+- At scale the dominant line is **API Gateway REST requests** (~70 %). An HTTP API costs roughly a third as much per request (its Stockholm price was not queried) and would cut the moderate scenario by roughly $12; see ADR 0001 for why the REST API was kept.
 - Cost grows linearly with requests and falls to (almost) zero with no traffic. A comparable always-on setup (one small EC2 instance or container + a managed relational database + load balancer) costs tens of dollars per month even when idle.
 - Cognito becomes the largest item only beyond 10,000 monthly active users.
 
@@ -105,8 +105,8 @@ Findings:
 | | Serverless (this project, list price) | Always-on small VM (measured, unrelated instance) |
 |---|---|---|
 | Idle month | ≈ USD 0.90 (alarms) + storage; ≈ 0 without alarms | ≈ USD 20.3 (t3.small + 20 GB gp2 + public IPv4), whether used or not |
-| 300,000 requests / month | ≈ USD 2.35 | ≈ USD 20.3 (+ database, TLS, patching effort not included) |
-| 5,000,000 requests / month | ≈ USD 25 | one t3.small would probably not suffice without a load balancer and a managed database (tens of USD more) — not measured |
+| 300,000 requests / month | ≈ USD 2.37 | ≈ USD 20.3 (+ database, TLS, patching effort not included) |
+| 5,000,000 requests / month | ≈ USD 25.50 | one t3.small would probably not suffice without a load balancer and a managed database (tens of USD more) — not measured |
 | Operations | none (managed) | OS patching, scaling, backups, TLS certificates |
 
 Figure: `docs/thesis/figures/fig-cost-scenarios.png` (data in `fig-cost-scenarios.csv`). The crossover where serverless becomes more expensive than a dedicated server lies above the moderate scenario and depends on the server set-up chosen; it was not measured.
@@ -125,7 +125,7 @@ Figure: `docs/thesis/figures/fig-cost-scenarios.png` (data in `fig-cost-scenario
 
 1. Use a dedicated AWS account for the project.
 2. Keep a budget with e-mail alerts: Billing → Budgets (this account has one of $10 per month — see the account table above; it is already exceeded). **A budget only notifies you — it does not stop resources or cap spending.**
-3. The throttle (10 req/s per method, i.e. ≈ 50 req/s for the five methods — measured 2026-11-17) bounds the worst case: 50 req/s × 30 days ≈ 130 million requests ≈ $600/month if someone hammered the API continuously with *valid* credentials; unauthenticated requests rejected by the authorizer are not billed by Lambda/DynamoDB (verify whether API Gateway bills rejected requests on the pricing page).
+3. The throttle (10 req/s per method, i.e. ≈ 50 req/s for the five methods — measured 2026-11-17) bounds the worst case: 50 req/s × 30 days ≈ 130 million requests ≈ $630/month if someone hammered the API continuously with *valid* credentials; unauthenticated requests rejected by the authorizer are not billed by Lambda/DynamoDB (verify whether API Gateway bills rejected requests on the pricing page).
 4. Log retention is 14 days, so log storage cannot grow without bound.
 5. When you are not working on the project for a while: `make destroy`. Redeploying takes minutes.
 6. Check actual usage: Billing → Bills (by service) and Free Tier; CloudWatch metric `AWS/ApiGateway Count` for request volume.

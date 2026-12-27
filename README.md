@@ -47,8 +47,6 @@ Follow the numbers in the diagram:
 5. **API Gateway checks the token** (signature, expiry, issuer, scope). If anything is wrong → `401`/`403` and **Lambda is never called**. If it is valid, Lambda receives the user's verified ID (`sub`).
 6. **Lambda reads or writes DynamoDB** using exactly one permitted action. Logs and metrics go to CloudWatch.
 
-> **How to say it:** "The gateway is the bouncer, Cognito issues the ID cards, Lambda does the work, and DynamoDB is the filing cabinet where every drawer has the owner's name on it."
-
 ---
 
 ## The API
@@ -95,8 +93,6 @@ Full contract: [`docs/api/API.md`](docs/api/API.md) and [`openapi.yaml`](docs/ap
 
 **4. Least privilege.** Each Lambda function has permission for exactly one DynamoDB action (e.g. the delete function can only `DeleteItem`). Tokens stay in browser memory, logs never contain note content or tokens, data is encrypted at rest, and everything runs over HTTPS.
 
-> **How to say it:** "Security is layered. Even if one layer had a bug, the next one still stops the attacker — the gateway checks the token, and the database refuses to change a note that isn't yours."
-
 <details>
 <summary><b>Sign-in flow in detail (OAuth 2.0 + PKCE)</b></summary>
 
@@ -122,8 +118,6 @@ DynamoDB tries the conditional update. If the condition fails it returns the old
 - **Table** — partition key `noteId`, so any note can be found directly by its ID (needed to tell **403** apart from **404**).
 - **Index `byUser`** — partition key `userId`, sort key `createdAt#noteId`, so "list my notes, newest first" is a fast **query**, never a full-table scan.
 
-> **How to say it:** "The table answers *'give me note X'*, the index answers *'give me all of Alice's notes'*. Both are direct lookups, so the speed doesn't depend on how many notes exist in total."
-
 ---
 
 ## Results (measured on the real AWS deployment)
@@ -138,8 +132,6 @@ DynamoDB tries the conditional update. If the condition fails it returns the old
 | Cost | Thesis-scale usage: **cents**; about **$0.90 / month** idle (alarm metrics) |
 
 ![Latency under concurrency](docs/thesis/figures/fig-latency-concurrency.png)
-
-> **How to say it:** "Most of the 120 ms is network and TLS — my code itself takes about 10 ms. Adding more users didn't slow it down because AWS simply started more Lambda instances."
 
 Details: [`PERFORMANCE.md`](docs/performance/PERFORMANCE.md) · [`SECURITY_EVALUATION.md`](docs/security/SECURITY_EVALUATION.md) · [`AWS_COST_ANALYSIS.md`](AWS_COST_ANALYSIS.md) · raw outputs in [`evidence/`](evidence)
 

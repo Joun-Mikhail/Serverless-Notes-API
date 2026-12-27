@@ -117,8 +117,8 @@ def costs() -> None:
     ec2_nov = sum(r["usd"] for r in ce["usageByService"] if r["month"] == "2026-11" and r["key"] in (
         "Amazon Elastic Compute Cloud - Compute", "EC2 - Other", "Amazon Virtual Private Cloud"))
     ec2_month = round(ec2_nov / 17 * 30, 2)
-    rows = [("Serverless: demo\n10k req, 5 users", 1.0), ("Serverless: small\n300k req, 200 users", 2.35),
-            ("Serverless: moderate\n5M req, 5k users", 25.0), ("Always-on EC2 t3.small\n(measured, unrelated)", ec2_month)]
+    rows = [("Serverless: demo\n10k req, 5 users", 1.0), ("Serverless: small\n300k req, 200 users", 2.37),
+            ("Serverless: moderate\n5M req, 5k users", 25.5), ("Always-on EC2 t3.small\n(measured, unrelated)", ec2_month)]
     table("fig-cost-scenarios", ["scenario", "usd_per_month", "source"],
           [[r[0].replace("\n", " "), r[1], "Cost Explorer gross usage Nov 1-17 x 30/17"
             if "EC2" in r[0] else "list-price estimate"] for r in rows])

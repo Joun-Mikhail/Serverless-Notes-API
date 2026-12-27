@@ -46,12 +46,12 @@ Parameters:
     Type: Number
     Default: 10
     MinValue: 1
-    Description: Steady-state requests per second allowed for the whole API stage (429 above).
+    Description: Steady-state requests per second allowed for each method (429 above).
   ThrottlingBurstLimit:
     Type: Number
     Default: 20
     MinValue: 1
-    Description: Burst capacity (token bucket size) for the whole API stage.
+    Description: Burst capacity (token bucket size) of each method.
   AlarmEmail:
     Type: String
     Default: ""
@@ -279,6 +279,7 @@ Resources:
         AllowMethods: "'GET,POST,PUT,DELETE,OPTIONS'"
         AllowHeaders: "'Authorization,Content-Type'"
         MaxAge: "'600'"
+      # "/*" and "*" apply these limits to every method separately, not to the stage as a whole.
       MethodSettings:
         - ResourcePath: /*
           HttpMethod: "*"
