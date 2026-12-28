@@ -1,6 +1,6 @@
 """Order of the runs and the stop rule of campaign D (no AWS)."""
 
-from campaign_d import closed_plan, rate_plan, too_slow_or_failing
+from campaign_d import closed_plan, name_of, rate_plan, selected, too_slow_or_failing
 
 
 def test_closed_loop_runs_alternate_between_the_targets() -> None:
@@ -25,3 +25,10 @@ def test_stop_rule() -> None:
     assert too_slow_or_failing({**ok, "statusCounts": {200: 980, 0: 20}})
     assert too_slow_or_failing({**ok, "latencyFromDueMs": {"p99": 1001}})
     assert too_slow_or_failing({**ok, "statusCounts": {429: 1000}, "latencyFromDueMs": {"p99": None}})
+
+
+def test_only_the_named_runs_can_be_repeated() -> None:
+    plan = closed_plan() + rate_plan()
+    chosen = selected(plan, "serverless-rate1500-r2,serverless-rate1500-r3")
+    assert [name_of(p) for p in chosen] == ["serverless-rate1500-r2", "serverless-rate1500-r3"]
+    assert selected(plan, "") == plan

@@ -15,6 +15,7 @@ import gzip
 import json
 import os
 import time
+from contextlib import nullcontext
 from datetime import UTC, datetime
 from typing import Any
 
@@ -45,6 +46,11 @@ def rate_plan() -> list[dict[str, Any]]:
         for target in ("serverless", "server")
         if rate in RATES[target]
     ]
+
+
+def selected(plan: list[dict[str, Any]], only: str) -> list[dict[str, Any]]:
+    """The runs named in `only` (comma separated), to add missing repetitions; else all."""
+    return [p for p in plan if name_of(p) in only.split(",")] if only else plan
 
 
 def too_slow_or_failing(summary: dict[str, Any]) -> bool:
@@ -103,25 +109,28 @@ def run(load: Any) -> None:
     notes: dict[str, Any] = {"startedAt": datetime.now(UTC).isoformat(timespec="seconds"),
                              "runs": [], "stopped": {}}
     total = 0
+    only = os.environ.get("ONLY", "")
+    if only:  # keep the runs that are already stored (serverless runs only, no server)
+        notes["runs"] = json.loads(load.get("done"))["runs"]
     try:
         if load.throttle_now() != load.ORIGINAL_THROTTLE:
             raise RuntimeError("unexpected throttle before the test")
         ready = None
-        for _ in range(90):
+        for _ in range(0 if only else 90):
             ready = load.get("server-ready")
             if ready:
                 break
             time.sleep(10)
-        if ready is None:
+        if ready is None and not only:
             raise RuntimeError("the server did not become ready")
-        server = json.loads(ready)
-        with load.User(os.environ["API_BASE_URL"], None) as serverless_user, load.User(
-                f"https://{server['address']}:8443", server["certificate"]) as server_user:
+        server = json.loads(ready) if ready else None
+        other = load.User(f"https://{server['address']}:8443", server["certificate"]) if server else nullcontext()
+        with load.User(os.environ["API_BASE_URL"], None) as serverless_user, other as server_user:
             users = {"serverless": serverless_user, "server": server_user}
             try:
                 load.set_throttle(*RAISED_THROTTLE)
                 time.sleep(90)  # let the new setting take effect
-                for step in closed_plan() + rate_plan():
+                for step in selected(closed_plan() + rate_plan(), only):
                     if step["rate"] and step["target"] in notes["stopped"]:
                         continue
                     if total > MAX_REQUESTS:

@@ -130,23 +130,33 @@ def up() -> None:
     subnet = ec2.describe_subnets(Filters=[{"Name": "vpc-id", "Values": [vpc]},
                                            {"Name": "default-for-az", "Values": ["true"]},
                                            {"Name": "availability-zone", "Values": [f"{REGION}b"]}])["Subnets"][0]
-    create_role(create_table(), api_id, outputs["UserPoolId"])
-    group = ec2.create_security_group(
-        GroupName=GROUP, Description="temporary: server variant, from the load generator only", VpcId=vpc,
-        TagSpecifications=[{"ResourceType": "security-group", "Tags": TAGS}])["GroupId"]
+    only = os.environ.get("ONLY")  # repeat single runs with the resources that still exist
+    if only:
+        found = ec2.describe_security_groups(Filters=[{"Name": "group-name", "Values": [GROUP]}])
+        group = found["SecurityGroups"][0]["GroupId"]
+    else:
+        create_role(create_table(), api_id, outputs["UserPoolId"])
+        group = ec2.create_security_group(
+            GroupName=GROUP, Description="temporary: server variant, from the load generator only", VpcId=vpc,
+            TagSpecifications=[{"ResourceType": "security-group", "Tags": TAGS}])["GroupId"]
     shared = {"AWS_DEFAULT_REGION": REGION, "NOTES_TABLE_NAME": TABLE, "NOTES_USER_INDEX_NAME": "byUser"}
     loadgen = launch("loadgen", commit, {
-        **shared, "CAMPAIGN": CAMPAIGN, "API_BASE_URL": outputs["ApiBaseUrl"], "REST_API_ID": api_id, "USER_POOL_ID": outputs["UserPoolId"],
+        **shared, "CAMPAIGN": CAMPAIGN, "ONLY": only or "", "API_BASE_URL": outputs["ApiBaseUrl"],
+        "REST_API_ID": api_id, "USER_POOL_ID": outputs["UserPoolId"],
         "COGNITO_DOMAIN": outputs["CognitoDomain"], "TOKEN_CLIENT_ID": outputs["UserPoolClientId"]},
         subnet["SubnetId"], group)
     ec2.get_waiter("instance_running").wait(InstanceIds=[loadgen])
+    if only:
+        print("launched for", only)
+        return
     address = ec2.describe_instances(InstanceIds=[loadgen])["Reservations"][0]["Instances"][0]["PublicIpAddress"]
     ec2.authorize_security_group_ingress(GroupId=group, IpPermissions=[
         {"IpProtocol": "tcp", "FromPort": 8443, "ToPort": 8443, "IpRanges": [{"CidrIp": f"{address}/32"}]}])
-    launch("server", commit, {
-        **shared, "CORS_ALLOW_ORIGIN": outputs["ApiBaseUrl"], "LOG_LEVEL": "INFO",
-        "TOKEN_ISSUER": outputs["TokenIssuer"], "TOKEN_CLIENT_ID": outputs["UserPoolClientId"]},
-        subnet["SubnetId"], group)
+    if not os.environ.get("ONLY"):
+        launch("server", commit, {
+            **shared, "CORS_ALLOW_ORIGIN": outputs["ApiBaseUrl"], "LOG_LEVEL": "INFO",
+            "TOKEN_ISSUER": outputs["TokenIssuer"], "TOKEN_CLIENT_ID": outputs["UserPoolClientId"]},
+            subnet["SubnetId"], group)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "setup.json").write_text(json.dumps({
         "launchedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "commit": commit, "region": REGION,
