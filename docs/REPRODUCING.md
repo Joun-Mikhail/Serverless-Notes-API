@@ -78,6 +78,23 @@ with token verification on a `t4g.small`. Results of the run: `load-comparison.j
 `load-comparison-requests.csv.gz` (every request), `lambda-metrics.json`, `ec2-metrics.json`.
 `incident-faulty-deployment.json` records a failed deployment of the same day.
 
+## Version 1.2 and campaign D
+
+```bash
+python scripts/deployment/deploy_checked.py plan                               # package check, change set
+python scripts/deployment/deploy_checked.py execute --change-set <name>        # deploy, then smoke test
+python scripts/testing/account_deletion_tests.py
+python scripts/testing/access_log_check.py
+CAMPAIGN=d python scripts/comparison/aws_setup.py up       # temporary table, role, group, two instances
+CAMPAIGN=d python scripts/comparison/aws_setup.py status
+CAMPAIGN=d python scripts/comparison/aws_setup.py fetch    # into evidence/campaign-d-2026-12-28/
+CAMPAIGN=d python scripts/comparison/aws_setup.py down     # delete everything tagged thesis-temp
+python scripts/comparison/summarize_d.py                   # recompute every run from the raw requests
+```
+
+`ONLY=<run names, comma separated>` before `up` repeats single serverless runs while the temporary
+resources still exist.
+
 ## Figures and removal of the stack
 
 ```bash
