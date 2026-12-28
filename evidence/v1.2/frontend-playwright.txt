@@ -1,0 +1,27 @@
+[WebServer] (node:51294) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 18 tests using 1 worker
+
+(node:51329) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › tests/e2e/accessibility.spec.ts:20:3 › no automated accessibility violations (light theme) (9.9s)
+  ✓   2 [chromium] › tests/e2e/accessibility.spec.ts:20:3 › no automated accessibility violations (dark theme) (8.8s)
+  ✓   3 [chromium] › tests/e2e/lab.spec.ts:8:1 › LabProof: create, reopen, edit, report and delete an experiment (2.1s)
+  ✓   4 [chromium] › tests/e2e/lab.spec.ts:78:1 › LabProof experiments stay private to their owner (1.5s)
+  ✓   5 [chromium] › tests/e2e/lab.spec.ts:96:1 › the LabProof editor and report fit a phone screen (1.0s)
+  ✓   6 [chromium] › tests/e2e/notes.spec.ts:8:1 › Local Demo is clearly labelled and protected routes require sign-in (502ms)
+  ✓   7 [chromium] › tests/e2e/notes.spec.ts:21:1 › create, open, edit and delete a note (1.3s)
+  ✓   8 [chromium] › tests/e2e/notes.spec.ts:51:1 › validation errors are shown and nothing is saved (760ms)
+  ✓   9 [chromium] › tests/e2e/notes.spec.ts:60:1 › users are isolated from each other (1.5s)
+  ✓  10 [chromium] › tests/e2e/notes.spec.ts:79:1 › pagination loads further pages on demand (1.2s)
+  ✓  11 [chromium] › tests/e2e/notes.spec.ts:95:1 › unsaved changes are guarded (990ms)
+  ✓  12 [chromium] › tests/e2e/notes.spec.ts:109:1 › API explorer shows real status codes and durations (884ms)
+  ✓  13 [chromium] › tests/e2e/notes.spec.ts:126:1 › architecture explorer works with the keyboard (882ms)
+  ✓  14 [chromium] › tests/e2e/notes.spec.ts:144:3 › no horizontal overflow at 375px (1.7s)
+  ✓  15 [chromium] › tests/e2e/notes.spec.ts:144:3 › no horizontal overflow at 768px (1.7s)
+  ✓  16 [chromium] › tests/e2e/notes.spec.ts:144:3 › no horizontal overflow at 1280px (1.6s)
+  ✓  17 [chromium] › tests/e2e/notes.spec.ts:144:3 › no horizontal overflow at 1920px (1.8s)
+  ✓  18 [chromium] › tests/e2e/notes.spec.ts:161:1 › a long account name stays inside the account menu button (640ms)
+
+  18 passed (40.8s)

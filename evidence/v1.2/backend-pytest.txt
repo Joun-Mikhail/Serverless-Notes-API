@@ -1,0 +1,60 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: ./backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0, platformdirs-4.16.0
+collected 222 items
+
+tests/integration/test_account.py ........                               [  3%]
+tests/integration/test_api_flow.py ...................................   [ 19%]
+tests/integration/test_local_demo_server.py ...........                  [ 24%]
+tests/integration/test_repository.py ............                        [ 29%]
+tests/security/test_hosting_template.py .....                            [ 31%]
+tests/security/test_isolation.py .....................                   [ 41%]
+tests/security/test_template.py ....................                     [ 50%]
+tests/unit/test_check_package.py .....                                   [ 52%]
+tests/unit/test_http.py ...................                              [ 61%]
+tests/unit/test_identity.py ...............                              [ 68%]
+tests/unit/test_pagination.py ..............                             [ 74%]
+tests/unit/test_runtime.py ...                                           [ 75%]
+tests/unit/test_service.py ..............                                [ 81%]
+tests/unit/test_validation.py ........................................   [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                                             Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------------
+src/notes_api/__init__.py                            0      0      0      0   100%
+src/notes_api/config.py                             18      0      0      0   100%
+src/notes_api/errors.py                             39      0      0      0   100%
+src/notes_api/handlers/__init__.py                   0      0      0      0   100%
+src/notes_api/handlers/create_note.py                4      0      0      0   100%
+src/notes_api/handlers/delete_account.py             4      4      0      0     0%   3-15
+src/notes_api/handlers/delete_note.py                4      0      0      0   100%
+src/notes_api/handlers/get_note.py                   4      0      0      0   100%
+src/notes_api/handlers/list_notes.py                 4      0      0      0   100%
+src/notes_api/handlers/update_note.py                4      0      0      0   100%
+src/notes_api/http.py                               94      2     24      2    97%   76, 145
+src/notes_api/logging_utils.py                      30      0      6      1    97%   27->29
+src/notes_api/models/__init__.py                     0      0      0      0   100%
+src/notes_api/models/note.py                        32      0      0      0   100%
+src/notes_api/operations.py                         36      0      2      0   100%
+src/notes_api/pagination.py                         31      0     10      0   100%
+src/notes_api/repositories/__init__.py               0      0      0      0   100%
+src/notes_api/repositories/errors.py                 9      0      0      0   100%
+src/notes_api/repositories/notes_repository.py      80      0     14      0   100%
+src/notes_api/repositories/user_directory.py        18      2      2      0    90%   30-31
+src/notes_api/runtime.py                            37      3      2      0    92%   35-37
+src/notes_api/security/__init__.py                   0      0      0      0   100%
+src/notes_api/security/identity.py                  23      0      8      0   100%
+src/notes_api/services/__init__.py                   0      0      0      0   100%
+src/notes_api/services/account_service.py           31      0      4      0   100%
+src/notes_api/services/notes_service.py             69      0      6      0   100%
+src/notes_api/validation/__init__.py                 0      0      0      0   100%
+src/notes_api/validation/notes.py                   89      0     38      0   100%
+--------------------------------------------------------------------------------------------
+TOTAL                                              660     11    116      3    98%
+Required test coverage of 85.0% reached. Total coverage: 98.20%
+============================= 222 passed in 11.70s =============================

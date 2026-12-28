@@ -1,0 +1,9 @@
+
+ RUN  v5.1.0 ./frontend
+
+
+ Test Files  7 passed (7)
+      Tests  121 passed (121)
+   Start at  01:28:44
+   Duration  3.62s (environment 44%, tests 31%, setup 11%, import 8%, transform 5%)
+

@@ -1,0 +1,37 @@
+Package of the faulty kind of 27 December (zip of infrastructure/), checked locally:
+FAIL  missing file: notes_api/__init__.py
+FAIL  missing file: notes_api/config.py
+FAIL  missing file: notes_api/errors.py
+FAIL  missing file: notes_api/handlers/__init__.py
+FAIL  missing file: notes_api/handlers/create_note.py
+FAIL  missing file: notes_api/handlers/delete_account.py
+FAIL  missing file: notes_api/handlers/delete_note.py
+FAIL  missing file: notes_api/handlers/get_note.py
+FAIL  missing file: notes_api/handlers/list_notes.py
+FAIL  missing file: notes_api/handlers/update_note.py
+FAIL  missing file: notes_api/http.py
+FAIL  missing file: notes_api/logging_utils.py
+FAIL  missing file: notes_api/models/__init__.py
+FAIL  missing file: notes_api/models/note.py
+FAIL  missing file: notes_api/operations.py
+FAIL  missing file: notes_api/pagination.py
+FAIL  missing file: notes_api/repositories/__init__.py
+FAIL  missing file: notes_api/repositories/errors.py
+FAIL  missing file: notes_api/repositories/notes_repository.py
+FAIL  missing file: notes_api/repositories/user_directory.py
+FAIL  missing file: notes_api/runtime.py
+FAIL  missing file: notes_api/security/__init__.py
+FAIL  missing file: notes_api/security/identity.py
+FAIL  missing file: notes_api/services/__init__.py
+FAIL  missing file: notes_api/services/account_service.py
+FAIL  missing file: notes_api/services/notes_service.py
+FAIL  missing file: notes_api/validation/__init__.py
+FAIL  missing file: notes_api/validation/notes.py
+FAIL  cannot import notes_api.handlers.create_note.handler: AssertionError: not from the package
+FAIL  cannot import notes_api.handlers.list_notes.handler: AssertionError: not from the package
+FAIL  cannot import notes_api.handlers.get_note.handler: AssertionError: not from the package
+FAIL  cannot import notes_api.handlers.update_note.handler: AssertionError: not from the package
+FAIL  cannot import notes_api.handlers.delete_note.handler: AssertionError: not from the package
+FAIL  cannot import notes_api.handlers.delete_account.handler: ModuleNotFoundError: No module named 'notes_api.handlers.delete_account'
+Package check FAILED (34 problems). Nothing may be deployed.
+exit code 1

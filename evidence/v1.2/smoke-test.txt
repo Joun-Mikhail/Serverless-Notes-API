@@ -1,0 +1,16 @@
+Run 2026-12-28 00:29 UTC against the deployed version 1.2
+[PASS] invoke create-note: 401
+[PASS] invoke list-notes: 401
+[PASS] invoke get-note: 401
+[PASS] invoke update-note: 401
+[PASS] invoke delete-note: 401
+[PASS] invoke delete-account: 401
+[PASS] GET /notes without token: 401
+[PASS] POST /notes: 201
+[PASS] GET /notes: 200
+[PASS] GET /notes/{id}: 200
+[PASS] PUT /notes/{id}: 200
+[PASS] DELETE /notes/{id}: 200
+[PASS] DELETE /account: 200
+Smoke test passed.
+exit code 0
