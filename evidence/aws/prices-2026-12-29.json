@@ -1,0 +1,121 @@
+{
+  "fetchedAt": "2026-12-29T17:48:49+00:00",
+  "region": "eu-north-1",
+  "source": "AWS Price List API (pricing:GetProducts), list prices",
+  "prices": {
+    "restRequest": {
+      "usd": 3.5e-06,
+      "unit": "Requests",
+      "usageType": "EUN1-ApiGatewayRequest",
+      "description": "$3.50/million requests - first 333 million requests/month"
+    },
+    "httpRequest": {
+      "usd": 1.06e-06,
+      "unit": "Requests",
+      "usageType": "EUN1-ApiGatewayHttpRequest",
+      "description": "$1.06/million requests - API Gateway HTTP API (first 300 million)"
+    },
+    "lambdaRequest": {
+      "usd": 2e-07,
+      "unit": "Requests",
+      "usageType": "EUN1-Request-ARM",
+      "description": "USD 2.0E-7 per Requests (ARM) for Request in EU (Stockholm)"
+    },
+    "lambdaGbSecond": {
+      "usd": 1.33334e-05,
+      "unit": "Lambda-GB-Second",
+      "usageType": "EUN1-Lambda-GB-Second-ARM",
+      "description": "USD 0.0000133334 per Second for Lambda-GB-Second-ARM in EU (Stockholm)-Tier-1"
+    },
+    "dynamoWrite": {
+      "usd": 6.7e-07,
+      "unit": "WriteRequestUnits",
+      "usageType": "EUN1-WriteRequestUnits",
+      "description": "$0.67 per million write request units (EU (Stockholm))"
+    },
+    "dynamoRead": {
+      "usd": 1.345e-07,
+      "unit": "ReadRequestUnits",
+      "usageType": "EUN1-ReadRequestUnits",
+      "description": "$0.1345 per million read request units (EU (Stockholm))"
+    },
+    "dynamoStorage": {
+      "usd": 0.269,
+      "unit": "GB-Mo",
+      "usageType": "EUN1-TimedStorage-ByteHrs",
+      "description": "USD 0.269 per GB-Mo for TimedStorage-ByteHrs in EU (Stockholm)"
+    },
+    "logIngestion": {
+      "usd": 0.54,
+      "unit": "GB",
+      "usageType": "EUN1-DataProcessing-Bytes",
+      "description": "$0.54 per GB custom log data ingested in Standard log class - EU (Stockholm)"
+    },
+    "logStorage": {
+      "usd": 0.028,
+      "unit": "GB-Mo",
+      "usageType": "EUN1-TimedStorage-ByteHrs",
+      "description": "$0.028 per GB-mo of log storage - EU (Stockholm)"
+    },
+    "alarmMetric": {
+      "usd": 0.1,
+      "unit": "Alarms",
+      "usageType": "EUN1-CW:AlarmMonitorUsage",
+      "description": "$0.10 per alarm metric month (standard resolution) - EU (Stockholm)"
+    },
+    "customMetric": {
+      "usd": 0.3,
+      "unit": "Metrics",
+      "usageType": "EUN1-CW:MetricMonitorUsage",
+      "description": "$0.30 per metric-month for the first 10,000 metrics - EU (Stockholm)"
+    },
+    "transferOut": {
+      "usd": 0.09,
+      "unit": "GB",
+      "usageType": "EUN1-DataTransfer-Out-Bytes",
+      "description": "USD 0.09 per GB for DataTransfer-Out-Bytes in EU (Stockholm)"
+    },
+    "gp3Storage": {
+      "usd": 0.0836,
+      "unit": "GB-Mo",
+      "usageType": "EUN1-EBS:VolumeUsage.gp3",
+      "description": "$0.0836 per GB-month of General Purpose (gp3) provisioned storage - EU (Stockholm)"
+    },
+    "publicIpv4": {
+      "usd": 0.005,
+      "unit": "Hrs",
+      "usageType": "EUN1-PublicIPv4:InUseAddress",
+      "description": "$0.005 per In-use public IPv4 address per hour"
+    },
+    "t4g.nano": {
+      "usd": 0.0043,
+      "unit": "Hrs",
+      "usageType": "EUN1-BoxUsage:t4g.nano",
+      "description": "$0.0043 per On Demand Linux t4g.nano Instance Hour"
+    },
+    "t4g.small": {
+      "usd": 0.0172,
+      "unit": "Hrs",
+      "usageType": "EUN1-BoxUsage:t4g.small",
+      "description": "$0.0172 per On Demand Linux t4g.small Instance Hour"
+    },
+    "t3.small": {
+      "usd": 0.0216,
+      "unit": "Hrs",
+      "usageType": "EUN1-BoxUsage:t3.small",
+      "description": "$0.0216 per On Demand Linux t3.small Instance Hour"
+    },
+    "t4g.medium": {
+      "usd": 0.0344,
+      "unit": "Hrs",
+      "usageType": "EUN1-BoxUsage:t4g.medium",
+      "description": "$0.0344 per On Demand Linux t4g.medium Instance Hour"
+    },
+    "m7g.large": {
+      "usd": 0.0867,
+      "unit": "Hrs",
+      "usageType": "EUN1-BoxUsage:m7g.large",
+      "description": "$0.0867 per On Demand Linux m7g.large Instance Hour"
+    }
+  }
+}

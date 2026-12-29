@@ -12,6 +12,7 @@
 | Real Cognito flows | **Verified on AWS**: sign-up, wrong-code rejection, hosted sign-in with PKCE + `state`, session restore, sign-out. Entering a real e-mailed code and password reset were checked manually by the project owner on 2026-11-17 (manual; no evidence file) |
 | Tokens in the browser | **Verified on AWS**: none in `localStorage`, `sessionStorage`, app cookies or the DOM |
 | Log hygiene in CloudWatch | **Verified on AWS**: no note text, tokens, passwords or e-mail addresses in the five log groups after the test runs (`evidence/aws/cloudwatch.txt`) |
+| Version 1.3: administrator role, recent sign-in for account deletion, `WWW-Authenticate` | **Verified on AWS** (2026-12-29): `evidence/v1.3/` |
 | Expired token, foreign issuer, forged/tampered tokens | **Verified on AWS** (2026-11-17): `alg none`, HS256, foreign key, foreign issuer, modified `exp`/`sub`, self-signed expired → all rejected; real token after expiry → 401 (PASS); `evidence/tests/token-security-tests.json`, [SECURITY_EVALUATION.md](SECURITY_EVALUATION.md) |
 
 ## Threat model
@@ -34,10 +35,12 @@ Assets: note contents; user accounts; the AWS account (cost).
 | T12 | Token theft from browser storage | Tokens kept in memory only; PKCE verifier/state in `sessionStorage` only during the redirect | `frontend/src/services/auth/cognitoAuth.ts` |
 | T13 | Authorization-code interception / login CSRF | PKCE (S256) + `state` verified on callback | same |
 | T14 | Cost exhaustion / abuse | Stage throttling 10 req/s (burst 20) → 429; 128 KiB body limit; on-demand billing with alarms. Measured: the throttle is approximate and is not applied to requests the authorizer rejects; after a burst it can keep throttling one method for minutes (`docs/performance/PERFORMANCE.md`) | `MethodSettings`, `config.py` |
-| T15 | Over-privileged functions | One IAM action per function, scoped to the table or index ARN; no wildcards | `template.yaml` `Policies` |
+| T15 | Over-privileged functions | Each function gets only the actions it needs, on one table, index or user pool; no wildcards | `template.yaml` `Policies` |
 | T16 | Cross-origin abuse | CORS allows one configured origin; no credentials/cookies are used at all | `Cors`, `CORS_ALLOW_ORIGIN` |
 | T17 | Account enumeration | `PreventUserExistenceErrors: ENABLED` on the app client (sign-in and password reset; the reset screen shows the same message whether or not the address is registered). Sign-**up** still reveals that an e-mail is registered — inherent to Cognito self-registration | `WebClient` |
-| T18 | Leaked long-lived cloud credentials | CI deploys with GitHub OIDC short-lived roles; no keys in the repo; `.env.aws` holds identifiers only | `deploy.yml` |
+| T18 | Leaked long-lived cloud credentials | CI holds no AWS credentials; deployments use short-lived sessions of the developer; no keys in the repo; `.env.aws` holds identifiers only | `ci.yml` |
+| T19 | Misuse of the administrator endpoint | Group `admin` is checked from the verified claim; own account cannot be disabled; no access to notes of others; own role with two Cognito actions | `operations.py`, `admin_service.py`, `template.yaml` |
+| T20 | Stolen token used to delete an account | The sign-in must be at most 10 minutes old (`auth_time`) | `operations.py` |
 
 ## Authentication: Cognito and JWT
 
@@ -80,7 +83,10 @@ Authentication answers "who are you"; authorization answers "may you do this to 
 | DeleteNote | `dynamodb:DeleteItem` | table |
 | ListNotes | `dynamodb:Query` | index `byUser` only |
 
-Plus log writing, limited by SAM to each function's own log group. No function can `Scan`, touch another table, or call Cognito.
+| DeleteAccount | `dynamodb:Query`, `dynamodb:DeleteItem`, `cognito-idp:AdminDeleteUser` | index, table, user pool |
+| SetUserStatus | `cognito-idp:AdminEnableUser`, `cognito-idp:AdminDisableUser` | user pool |
+
+Every role also has the AWS basic execution policy for writing logs. No function can `Scan` or touch another table.
 
 ## CORS, headers, secrets
 
@@ -92,7 +98,7 @@ Plus log writing, limited by SAM to each function's own log group. No function c
 
 ## Known limitations
 
-1. Development stage only. Expired-token and wrong-issuer cases, alarm notifications and a penetration test were not performed (see "Verification status").
+1. Development stage only. No penetration test was performed. An access token stays valid until it expires after sign-out, account deletion or disabling.
 2. MFA is off; no advanced threat protection (requires a paid Cognito tier); no WAF or CAPTCHA in front of sign-up. The hosted site uses the default `*.cloudfront.net` certificate, so its minimum TLS version follows CloudFront's default (a custom domain would allow TLS 1.2+ only).
 3. Throttling is per method (10 req/s, burst 20 each; measured 2026-11-17), not per user: one abusive user can consume the shared budget (usage plans/API keys or WAF rate rules would fix this).
 4. Sign-up reveals whether an e-mail is already registered.

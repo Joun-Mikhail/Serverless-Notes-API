@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-12-29T17:51:10+00:00",
+  "days": [
+    {
+      "days": [
+        "2026-12-26"
+      ],
+      "billedRequests": 139148,
+      "gatewayCount": 140916,
+      "gateway4xx": 1772,
+      "countedButNotBilled": 1768
+    },
+    {
+      "days": [
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "billedRequests": 1992097,
+      "gatewayCount": 1992829,
+      "gateway4xx": 784,
+      "countedButNotBilled": 732
+    }
+  ],
+  "responses429InTheTestsOf26December": 1764
+}

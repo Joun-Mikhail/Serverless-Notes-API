@@ -8,17 +8,19 @@ Base URL
 
 ## Authentication
 
-Every endpoint requires `Authorization: Bearer <access token>`.
+Every endpoint requires `Authorization: Bearer <access token>`. A 401 answer carries the header `WWW-Authenticate: Bearer` (RFC 9110).
 
 | | AWS mode | Local Demo |
 |---|---|---|
 | Credential | Cognito **access token** (JWT, RS256) obtained with Authorization Code + PKCE | `Authorization: Demo alice` (or `bob`, `carol`) — simulated, **not** a security control |
 | Verified by | API Gateway Cognito authorizer (signature, issuer, expiry, scope) | `backend/local_demo/server.py` |
-| Scopes | `notes/read` for GET, `notes/write` for POST/PUT/DELETE | both always granted |
+| Scopes | `notes/read` for GET, `notes/write` for POST, PUT and DELETE | both always granted |
 
 An ID token is not accepted. The caller's identity is the token's `sub` claim; it is never read from the body, query string or custom headers.
 
-## Endpoints (exactly the five required by the thesis)
+## Endpoints (version 1.3)
+
+The first five are the CRUD operations the thesis requires. The last two manage accounts.
 
 | Method | Path | Lambda | Scope | Success |
 |---|---|---|---|---|
@@ -27,6 +29,22 @@ An ID token is not accepted. The caller's identity is the token's `sub` claim; i
 | GET | `/notes/{id}` | GetNote | `notes/read` | 200 OK |
 | PUT | `/notes/{id}` | UpdateNote | `notes/write` | 200 OK |
 | DELETE | `/notes/{id}` | DeleteNote | `notes/write` | 200 OK |
+| DELETE | `/account` | DeleteAccount | `notes/write` | 200 OK |
+| PUT | `/admin/users/{id}` | SetUserStatus | `notes/write` and group `admin` | 200 OK |
+
+## Account deletion
+
+`DELETE /account` removes every note of the caller and then the Cognito user. It is safe to repeat. The sign-in must be at most **10 minutes** old (claim `auth_time`), otherwise the answer is `403 REAUTH_REQUIRED` and nothing is deleted. A refreshed access token keeps the old sign-in time, so the user has to sign in again. An access token that was issued before the deletion stays accepted by the gateway until it expires.
+
+## Administrator
+
+A user in the Cognito group `admin` can disable or enable another account:
+
+```
+PUT /admin/users/{id}      {"enabled": false}
+```
+
+`{id}` is the user's `sub`. Answers: 200 with `{"data": {"userId": "…", "enabled": false}}`; 403 `FORBIDDEN` for a caller who is not in the group, or an administrator who tries to disable the own account; 404 `NOT_FOUND` for an unknown user; 400 for any other body. Administrators have no access to notes of other users. A disabled user cannot sign in or refresh tokens, but **an access token that was already issued keeps working until it expires** (at most 60 minutes).
 
 ## Response convention
 
@@ -89,6 +107,7 @@ Send the `version` you last read with `PUT`. If the stored version differs, noth
 | 400 | `VALIDATION_ERROR`, `MALFORMED_JSON`, `INVALID_CURSOR` | bad input | Lambda |
 | 401 | `UNAUTHORIZED` | token missing or not parseable, expired, ID token instead of access token, token lacks the route's scope (measured: API Gateway answers 401, not 403, for a missing scope) | API Gateway (Lambda repeats the check as defence in depth) |
 | 403 | `FORBIDDEN` | note exists but belongs to another user (Lambda); a well-formed JWT whose signature does not verify (API Gateway, measured) | Lambda / API Gateway |
+| 403 | `REAUTH_REQUIRED` | `DELETE /account` with a sign-in older than 10 minutes | Lambda |
 | 403 | `BAD_REQUEST` | unknown route or method **sent with an `Authorization` header** (API Gateway `IncompleteSignatureException`; it has no gateway response type of its own, so the generic `DEFAULT_4XX` body is used — measured 2026-11-17). Without the header the same request gets 404 `NOT_FOUND`. The app never calls unknown routes. | API Gateway |
 | 404 | `NOT_FOUND` | no note with this id; unknown route without an `Authorization` header | Lambda / API Gateway |
 | 405 | `METHOD_NOT_ALLOWED` | Local Demo only. In AWS an unsupported method is an unknown route (404 without, 403 `BAD_REQUEST` with an `Authorization` header) | — |

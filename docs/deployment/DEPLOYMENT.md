@@ -61,7 +61,7 @@ sam deploy --no-execute-changeset   # optional: only create the change set and r
 sam deploy            # shows the change set and asks for confirmation
 # or, from the repository root: make deploy
 ```
-First deployment takes a few minutes. What gets created (33 resources with the example configuration): 1 REST API + deployment + stage, 5 Lambda functions with 5 IAM roles and 5 invoke permissions, 1 DynamoDB table with 1 index, 1 Cognito user pool + domain + resource server + 2 app clients, 5 log groups, 4 alarms. No VPC, no NAT gateway. The first `sam deploy --resolve-s3` in a region also creates the stack `aws-sam-cli-managed-default` with one S3 bucket for the deployment package (about 18 KB).
+First deployment takes a few minutes. What gets created (version 1.3 with access logs and an alarm e-mail: 48 resources): 1 REST API + deployment + stage, 7 Lambda functions with 7 IAM roles and 7 invoke permissions, 1 DynamoDB table with 1 index, 1 Cognito user pool + domain + resource server + group `admin` + 2 app clients, 7 function log groups and an access log group with a metric filter, 5 alarms, 1 SNS topic. No VPC, no NAT gateway. The first `sam deploy --resolve-s3` in a region also creates the stack `aws-sam-cli-managed-default` with one S3 bucket for the deployment package (about 18 KB).
 
 Parameters (see the top of `template.yaml`):
 
@@ -157,18 +157,6 @@ make destroy             # scripts/cleanup/destroy.sh: lists resources, asks you
 ```
 `dev`/`test`: everything, including all notes, users and logs, is deleted. Afterwards verify: `aws cloudformation describe-stacks --stack-name serverless-notes-dev` must fail with "does not exist". SAM's shared artifact bucket (stack `aws-sam-cli-managed-default`) remains; delete it separately if you no longer need it.
 
-## GitHub Actions deployment (optional)
-
-`.github/workflows/deploy.yml` is manual (`workflow_dispatch`), runs in a GitHub Environment, and assumes an AWS role through OIDC — no stored keys.
-
-1. AWS → IAM → Identity providers → add OpenID Connect provider `https://token.actions.githubusercontent.com`, audience `sts.amazonaws.com`.
-2. Create a role trusted by that provider with the condition
-   `token.actions.githubusercontent.com:sub = repo:<owner>/<repo>:environment:dev`, and attach the deployment permissions from step 2 above.
-3. GitHub → Settings → Environments → `dev`: add required reviewers; add the environment **variable** `AWS_DEPLOY_ROLE_ARN`.
-4. Actions → "Deploy (manual)" → Run workflow → approve.
-
-**Frontend publishing job** (`publish-frontend` in the same workflow, manual, input `target: frontend`): builds with `npm run build:hosted` and syncs to the bucket. It uses a *separate*, narrower role (`AWS_FRONTEND_ROLE_ARN`) allowed only `cloudformation:DescribeStacks` on the two stacks, `s3:ListBucket` on the site bucket, `s3:PutObject`/`s3:DeleteObject` on `<bucket>/*` and `cloudfront:CreateInvalidation` on the distribution. **Not created yet** (decision of 2026-11-17); until it exists, publish from the workstation with `make publish-frontend`.
-
 ## Version 1.2: checked deployment without the SAM CLI
 
 `scripts/deployment/deploy_checked.py plan` builds the package from `backend/src`, checks it
@@ -179,3 +167,16 @@ pool. `deploy_checked.py execute --change-set NAME` runs it and then `smoke_test
 Version 1.2 adds `DELETE /account`, API access logs (`EnableApiAccessLogs=true`, which sets the
 region-wide API Gateway CloudWatch role) and an alarm for requests rejected with 429. Results of
 the tests on AWS are in `evidence/v1.2/`.
+
+## Version 1.3
+
+Version 1.3 adds the Cognito group `admin` with `PUT /admin/users/{id}`, asks for a sign-in at
+most 10 minutes old before `DELETE /account`, sends `WWW-Authenticate: Bearer` with a 401 and
+removes the lab notebook from the web client. It was deployed on 29 December 2026 with the
+checked deployment above; the reviewed change set and the test results are in `evidence/v1.3/`.
+
+To make a user an administrator:
+
+```bash
+aws cognito-idp admin-add-user-to-group --user-pool-id <pool> --username <e-mail> --group-name admin
+```

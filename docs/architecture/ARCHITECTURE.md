@@ -10,11 +10,12 @@ flowchart LR
     C -- "2. access token (JWT)" --> U
     U -- "3. HTTPS + Authorization: Bearer" --> G[API Gateway<br/>REST API + Cognito authorizer]
     G -. "verifies signature with<br/>Cognito public keys (JWKS)" .-> C
-    G -- "4. invoke (proxy event)" --> L[AWS Lambda<br/>5 Python functions]
+    G -- "4. invoke (proxy event)" --> L[AWS Lambda<br/>7 Python functions]
     L -- "5. GetItem / PutItem / UpdateItem /<br/>DeleteItem / Query" --> D[(DynamoDB<br/>notes table + byUser index)]
     L -. "JSON logs, metrics" .-> W[CloudWatch<br/>logs, metrics, alarms]
     G -. "metrics" .-> W
     D -. "metrics" .-> W
+    L -. "delete, disable or enable a user" .-> C
 ```
 
 | Component | Responsibility | Defined in |
@@ -24,7 +25,7 @@ flowchart LR
 | API Gateway REST API | HTTPS endpoint, routing, **authentication** (JWT + scope), throttling, CORS preflight, uniform gateway error bodies | `NotesApi` |
 | Lambda functions | Validation, **authorization** (ownership), business rules, logging | `backend/src/notes_api`, `*Function` resources |
 | DynamoDB | Durable storage; atomic conditional writes | `NotesTable` |
-| CloudWatch | Log groups (14-day retention), 4 alarms, optional SNS e-mail | `*LogGroup`, `*Alarm` |
+| CloudWatch | Log groups (14-day retention), access logs, 5 alarms, optional SNS e-mail | `*LogGroup`, `*Alarm` |
 
 No VPC, NAT gateway, server or container is involved.
 
@@ -199,12 +200,8 @@ flowchart TD
         A --> E
         F --> E
     end
-    M[manual: Run workflow] --> D
-    subgraph D[".github/workflows/deploy.yml"]
-        G[environment approval] --> O[OIDC → short-lived AWS role] --> S[sam deploy] --> LT[live_api_tests.py]
-    end
 ```
-Nothing deploys automatically. The deploy workflow uses GitHub OIDC; no AWS keys are stored.
+Nothing deploys automatically and CI holds no AWS keys. Deployments are made from a workstation with `scripts/deployment/deploy_checked.py`, which shows the change set before anything changes.
 
 ## 11. Error handling and observability
 
@@ -226,4 +223,4 @@ How to investigate a failed request: [`../deployment/TROUBLESHOOTING.md`](../dep
 
 ## Differences from the semestral report
 
-See [`../REQUIREMENTS.md`](../REQUIREMENTS.md) for the full comparison. In short: five single-purpose functions instead of three; a `byUser` index instead of application-level filtering; infrastructure as code instead of console configuration; Python 3.13 instead of 3.11; S3 (shown in the report's Figure 1) is not used because nothing needs it.
+See [`../REQUIREMENTS.md`](../REQUIREMENTS.md) for the full comparison. In short: single-purpose functions (five for the notes, two for accounts) instead of three; a `byUser` index instead of application-level filtering; infrastructure as code instead of console configuration; Python 3.13 instead of 3.11; S3 (shown in the report's Figure 1) is not used because nothing needs it.

@@ -269,7 +269,9 @@ def run(load: Any) -> None:
         if load.throttle_now() != load.ORIGINAL_THROTTLE:
             raise RuntimeError("unexpected throttle before the test")
         ready = None
-        for _ in range(90):
+        # The server checks itself on its public address, which its security group blocks, so it
+        # reports ready only after about 14 minutes. Wait up to 30.
+        for _ in range(180):
             ready = load.get("server-ready")
             if ready:
                 break
