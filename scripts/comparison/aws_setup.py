@@ -35,7 +35,8 @@ ARCHITECTURE = {"loadgen": "x86_64", "server": "arm64"}
 TAGS = [{"Key": TAG, "Value": "true"}]
 ROOT = Path(__file__).resolve().parents[2]
 CAMPAIGN = os.environ.get("CAMPAIGN", "c")
-OUT = ROOT / "evidence" / ("campaign-d-2026-12-28" if CAMPAIGN == "d" else "campaign-c-2026-12-27")
+OUT = ROOT / "evidence" / {"c": "campaign-c-2026-12-27", "d": "campaign-d-2026-12-28",
+                           "e": "campaign-e-2026-12-29"}[CAMPAIGN]
 
 ec2 = boto3.client("ec2", region_name=REGION)
 iam = boto3.client("iam")
@@ -88,7 +89,7 @@ def create_role(table_arn: str, api_id: str, pool_id: str) -> None:
 def user_data(role: str, commit: str, environment: dict[str, str]) -> str:
     env = "\n".join(f"{k}={v}" for k, v in environment.items())
     script = (ROOT / "scripts" / "comparison" / "instance.sh").read_text()
-    if CAMPAIGN == "d":  # shutdown after 3 hours, throttle restore after 150 minutes
+    if CAMPAIGN in ("d", "e"):  # shutdown after 3 hours, throttle restore after 150 minutes
         script = script.replace("shutdown -h +170", "shutdown -h +180").replace(
             "--on-active=120min", "--on-active=150min")
     head, _, body = script.partition("\n")
@@ -191,10 +192,10 @@ def fetch_d() -> None:
     from common import get
 
     done = json.loads(get("done") or b"{}")
-    runs, rows = [], ["run,t,op,status,ms,msFromDue"]
+    runs, rows = [], ["run,t,op,status,ms,msFromDue" + (",bytes" if CAMPAIGN == "e" else "")]
     for name in done.get("runs", []):
-        runs.append(json.loads(get(f"d-{name}")))
-        text = gzip.decompress(get(f"d-{name}-rows")).decode()
+        runs.append(json.loads(get(f"{CAMPAIGN}-{name}")))
+        text = gzip.decompress(get(f"{CAMPAIGN}-{name}-rows")).decode()
         rows += [f"{name},{line}" for line in text.splitlines()]
     OUT.mkdir(parents=True, exist_ok=True)
     result = {"notes": done, "runs": runs,
@@ -212,7 +213,7 @@ def fetch_d() -> None:
 
 
 def fetch() -> None:
-    if CAMPAIGN == "d":
+    if CAMPAIGN in ("d", "e"):
         fetch_d()
         return
     os.environ["NOTES_TABLE_NAME"] = TABLE

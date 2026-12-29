@@ -267,6 +267,11 @@ def run() -> None:
 
         campaign_d.run(sys.modules[__name__])
         return
+    if os.environ.get("CAMPAIGN") == "e":
+        import campaign_e
+
+        campaign_e.run(sys.modules[__name__])
+        return
     sampler = CpuSampler()
     sampler.start()
     notes: dict[str, Any] = {"startedAt": datetime.now(UTC).isoformat(timespec="seconds")}
