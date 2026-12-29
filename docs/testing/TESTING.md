@@ -12,7 +12,7 @@ Local results were last produced on 2026-11-17 on Windows 11 (Python 3.13.17, No
 | Live API tests on AWS | 41 passed, 0 failed | `evidence/v1.3/live-api-tests.json` |
 | Administrator role, re-sign-in, token after sign-out | 21 passed, 0 failed | `evidence/v1.3/admin-reauth-signout.json` |
 | Account deletion (API and browser) | 14 passed; browser check passed | `evidence/v1.3/account-deletion*.json` |
-| Token tests on AWS | 9 of 9 immediate cases as expected; the expiry case is still pending | `evidence/v1.3/token-security-tests.json` |
+| Token tests on AWS | 10 of 10 as expected: eight invalid tokens rejected, one real token accepted (control), a deleted user's token accepted until expiry (observation) | `evidence/v1.3/token-security-tests.json` |
 | Access logs | no address, token or note text in the entries | `evidence/v1.3/access-logs.json` |
 | Change set and smoke test | reviewed, passed | `evidence/v1.3/change-set.txt`, `smoke-test.txt` |
 
