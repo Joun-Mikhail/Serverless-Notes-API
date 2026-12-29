@@ -1,0 +1,3968 @@
+{
+ "GroupDefinitions": [
+  {
+   "Type": "DIMENSION",
+   "Key": "SERVICE"
+  },
+  {
+   "Type": "DIMENSION",
+   "Key": "RECORD_TYPE"
+  }
+ ],
+ "ResultsByTime": [
+  {
+   "TimePeriod": {
+    "Start": "2026-12-01",
+    "End": "2026-12-02"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS CloudFormation",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "5",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Cost Explorer",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.02",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Cost Explorer",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.02",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "3",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Lambda",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "3.41075",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon API Gateway",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.000021",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon API Gateway",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.000021",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "6.00000226",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon CloudFront",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "31.00017743",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Cognito",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.000000269",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.000000269",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Notification Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "14.0000079554",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000138779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000138779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "21.002730786",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.4227123255",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Tax",
+      "Tax"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-02",
+    "End": "2026-12-03"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000008779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000008779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.002726336",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.419360735",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-03",
+    "End": "2026-12-04"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000008779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000008779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.002726336",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.4193606938",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-04",
+    "End": "2026-12-05"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000008779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000008779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.002726336",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.4193606938",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-05",
+    "End": "2026-12-06"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000008779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000008779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.002726336",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.4193606938",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-06",
+    "End": "2026-12-07"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000074779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000074779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "5.002726336",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.4193606938",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-07",
+    "End": "2026-12-08"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon CloudFront",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "6.0001381356",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Notification Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "7",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000024779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000024779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "4.0031949151",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.419354845",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-08",
+    "End": "2026-12-09"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Lambda",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1.131",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon API Gateway",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.000007",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon API Gateway",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.000007",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2.00000077",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon CloudFront",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "9.00014275",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000000673",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000000672",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.5000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000136779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000136779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "9.002729356",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.4193557037",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-09",
+    "End": "2026-12-10"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon CloudFront",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "12.00027604",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000040779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000040779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "8.003195206",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.419354865",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-10",
+    "End": "2026-12-11"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000008779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000008779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.002726336",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.419354865",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-11",
+    "End": "2026-12-12"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000008779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000008779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.002726336",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.419354865",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-12",
+    "End": "2026-12-13"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000082779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000082779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "7.002726336",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.419354865",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-13",
+    "End": "2026-12-14"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000008779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000008779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.002726336",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.419354865",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-14",
+    "End": "2026-12-15"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Notification Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "7",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000058779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000058779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1.002726336",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.419354865",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-15",
+    "End": "2026-12-16"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon CloudFront",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "9.0001515681",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000040779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000040779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "8.003196346",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.419354865",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-16",
+    "End": "2026-12-17"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000310779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000310779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "41.002726336",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.419354805",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-17",
+    "End": "2026-12-18"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000008779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000008779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.002726336",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.419354805",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-18",
+    "End": "2026-12-19"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000008779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000008779",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.002726336",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.419354805",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-19",
+    "End": "2026-12-20"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.000005877",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.000005877",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1.0027262975",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.419354805",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-20",
+    "End": "2026-12-21"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.000000877",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.000000877",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0027262975",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.419354805",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-21",
+    "End": "2026-12-22"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "3",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Notification Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "7",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.000000877",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.000000877",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0027262975",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.419354805",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-22",
+    "End": "2026-12-23"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon CloudFront",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "8.0001503285",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.000010277",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.000010277",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "12.0031963075",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.419354805",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-23",
+    "End": "2026-12-24"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon CloudFront",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "4.0000112989",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.000002477",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.000002477",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "4.0027623475",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.419354785",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-24",
+    "End": "2026-12-25"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "3",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon CloudFront",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1.0000012498",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.000001277",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.000001277",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1.0027274375",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.419354785",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-25",
+    "End": "2026-12-26"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon CloudFront",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1.0000012498",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.000001277",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.000001277",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1.0027262975",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.419354785",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-26",
+    "End": "2026-12-27"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Cost Explorer",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.01",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Cost Explorer",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.01",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "307",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Lambda",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "140781.9755",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon API Gateway",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.487018",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon API Gateway",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.487018",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "139148.1084998781",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon CloudFront",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "7.0000112678",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Cognito",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "10",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0498190588",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0498190588",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "147510.5000001308",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.000008277",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.000008277",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "7.0027308575",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.006451472",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.006451472",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "28.7281678649",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-27",
+    "End": "2026-12-28"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS CloudFormation",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "75",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Cost Explorer",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.01",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Cost Explorer",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.01",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Data Transfer",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0856422152",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "836",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Lambda",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.09709",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Lambda",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.09709",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1350533.07525",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon API Gateway",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-4.7083435",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon API Gateway",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "4.7083435",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1345242.04753851",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon CloudFront",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "112.0020349368",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Cognito",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "35",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.962440847",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.962440847",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2872343.000000127",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0230462943",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1086885092",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "10.0778601035",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.2327242953",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.2327242953",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "5.4155166696",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Notification Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "16.00002547",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0002126473",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0002126473",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "172.0056332659",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Virtual Private Cloud",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.025474995",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Virtual Private Cloud",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.025474995",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "5.094999",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.046264078",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.046264078",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "100.9206379799",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-28",
+    "End": "2026-12-29"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Certificate Manager",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Data Transfer",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0156143511",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "500",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Lambda",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.1293788",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Lambda",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1293788",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "649729.0545",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon API Gateway",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-2.263989",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon API Gateway",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.263989",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "646854.5061599864",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Cognito",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "3",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.2343308785",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.2343308785",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "692446.0000001272",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.000097134",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0157114849",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1.5625969965",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0197928524",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0197928524",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.4393760593",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Location Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000095",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Location Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000095",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Notification Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "7",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000016342",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000016341",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.0027592192",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Virtual Private Cloud",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0017",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Virtual Private Cloud",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0017",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.34",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.051612912",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0516129024",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1.1104925052",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-12-29",
+    "End": "2026-12-30"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "AWS Glue",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon CloudFront",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1.0000018077",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.000000269",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon DynamoDB",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.000000269",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "2.0000000561",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.0000004",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0000004",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "1",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Credit"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "-0.025806456",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0",
+       "Unit": "N/A"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch",
+      "Usage"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0258064512",
+       "Unit": "USD"
+      },
+      "UsageQuantity": {
+       "Amount": "0.2905684176",
+       "Unit": "N/A"
+      }
+     }
+    }
+   ],
+   "Estimated": true
+  }
+ ]
+}

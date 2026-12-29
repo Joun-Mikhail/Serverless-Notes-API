@@ -1,0 +1,840 @@
+{
+ "runAt": "2026-12-29T17:28:48+00:00",
+ "note": "Lambda values come from the REPORT lines inside each run window. Concurrency and throttle metrics are per minute, so a neighboring run can fall into the same minute.",
+ "load": [
+  {
+   "run": "serverless-c01-r1",
+   "windowStart": "2026-12-27T22:49:47+00:00",
+   "windowEnd": "2026-12-27T22:52:19+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "2859",
+     "coldStarts": "1",
+     "initMs": "390.25",
+     "medianMs": "9.7659",
+     "p95Ms": "20.6539",
+     "maxMs": "185.36"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "1715",
+     "coldStarts": "1",
+     "initMs": "383.97",
+     "medianMs": "13.2859",
+     "p95Ms": "21.9213",
+     "maxMs": "196.79"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "1143",
+     "coldStarts": "1",
+     "initMs": "388.58",
+     "medianMs": "13.9947",
+     "p95Ms": "21.1676",
+     "maxMs": "209.91"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 2.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-c08-r1",
+   "windowStart": "2026-12-27T22:55:14+00:00",
+   "windowEnd": "2026-12-27T22:57:46+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "8564",
+     "coldStarts": "3",
+     "initMs": "403.7",
+     "medianMs": "14.1661",
+     "p95Ms": "22.4474",
+     "maxMs": "223.01"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "12845",
+     "coldStarts": "4",
+     "initMs": "380.385",
+     "medianMs": "14.857",
+     "p95Ms": "29.8713",
+     "maxMs": "222.87"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "20944",
+     "coldStarts": "6",
+     "initMs": "393.205",
+     "medianMs": "13.2946",
+     "p95Ms": "22.4474",
+     "maxMs": "216.19"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 12.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-c32-r1",
+   "windowStart": "2026-12-27T23:00:41+00:00",
+   "windowEnd": "2026-12-27T23:03:13+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "80791",
+     "coldStarts": "12",
+     "initMs": "346.8967",
+     "medianMs": "14.623",
+     "p95Ms": "30.8348",
+     "maxMs": "248.89"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "30954",
+     "coldStarts": "5",
+     "initMs": "387.788",
+     "medianMs": "15.3362",
+     "p95Ms": "31.3281",
+     "maxMs": "218.21"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "46432",
+     "coldStarts": "8",
+     "initMs": "370.7975",
+     "medianMs": "15.3362",
+     "p95Ms": "32.3387",
+     "maxMs": "247.6"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 41.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-c01-r2",
+   "windowStart": "2026-12-27T23:08:52+00:00",
+   "windowEnd": "2026-12-27T23:11:24+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "3123",
+     "medianMs": "11.0058",
+     "p95Ms": "20.9857",
+     "maxMs": "115.31"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "1249",
+     "medianMs": "9.2432",
+     "p95Ms": "21.0621",
+     "maxMs": "116.57"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "1873",
+     "medianMs": "6.1741",
+     "p95Ms": "19.9657",
+     "maxMs": "111.11"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 2.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-c08-r2",
+   "windowStart": "2026-12-27T23:14:19+00:00",
+   "windowEnd": "2026-12-27T23:16:51+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "12733",
+     "coldStarts": "4",
+     "initMs": "397.38",
+     "medianMs": "12.8791",
+     "p95Ms": "28.4821",
+     "maxMs": "236.38"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "8488",
+     "coldStarts": "2",
+     "initMs": "443.705",
+     "medianMs": "12.403",
+     "p95Ms": "23.8392",
+     "maxMs": "243.61"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "21816",
+     "coldStarts": "6",
+     "initMs": "371.4817",
+     "medianMs": "13.5073",
+     "p95Ms": "21.746",
+     "maxMs": "226.21"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 13.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-c32-r2",
+   "windowStart": "2026-12-27T23:19:46+00:00",
+   "windowEnd": "2026-12-27T23:22:18+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "47230",
+     "coldStarts": "9",
+     "initMs": "397.2022",
+     "medianMs": "15.3362",
+     "p95Ms": "32.3387",
+     "maxMs": "252.32"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "80913",
+     "coldStarts": "13",
+     "initMs": "365.0815",
+     "medianMs": "14.3927",
+     "p95Ms": "25.0855",
+     "maxMs": "224.96"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "31486",
+     "coldStarts": "6",
+     "initMs": "384.1067",
+     "medianMs": "14.1661",
+     "p95Ms": "28.9378",
+     "maxMs": "242.3"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 38.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-c01-r3",
+   "windowStart": "2026-12-27T23:22:30+00:00",
+   "windowEnd": "2026-12-27T23:25:03+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "2816",
+     "medianMs": "12.3663",
+     "p95Ms": "20.2871",
+     "maxMs": "23.34"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "1689",
+     "medianMs": "10.3742",
+     "p95Ms": "21.1978",
+     "maxMs": "33.47"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "1126",
+     "medianMs": "8.9971",
+     "p95Ms": "19.3466",
+     "maxMs": "22.64"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 36.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-c08-r3",
+   "windowStart": "2026-12-27T23:27:57+00:00",
+   "windowEnd": "2026-12-27T23:30:29+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "8570",
+     "medianMs": "14.623",
+     "p95Ms": "22.8066",
+     "maxMs": "127.24"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "12854",
+     "medianMs": "12.4767",
+     "p95Ms": "27.5921",
+     "maxMs": "129.55"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "22489",
+     "medianMs": "11.8965",
+     "p95Ms": "20.7347",
+     "maxMs": "100.6"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 12.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-c32-r3",
+   "windowStart": "2026-12-27T23:33:24+00:00",
+   "windowEnd": "2026-12-27T23:35:56+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "47545",
+     "coldStarts": "8",
+     "initMs": "392.4525",
+     "medianMs": "15.3362",
+     "p95Ms": "32.3387",
+     "maxMs": "246.73"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "80350",
+     "coldStarts": "12",
+     "initMs": "392.8875",
+     "medianMs": "14.623",
+     "p95Ms": "28.0336",
+     "maxMs": "227.6"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "31697",
+     "coldStarts": "8",
+     "initMs": "385.3263",
+     "medianMs": "14.623",
+     "p95Ms": "28.4821",
+     "maxMs": "216.44"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 38.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-rate250-r1",
+   "windowStart": "2026-12-27T23:38:52+00:00",
+   "windowEnd": "2026-12-27T23:40:24+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "4500",
+     "medianMs": "8.8754",
+     "p95Ms": "23.2761",
+     "maxMs": "136.21"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "6750",
+     "medianMs": "13.2946",
+     "p95Ms": "28.9378",
+     "maxMs": "134.84"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "11250",
+     "medianMs": "13.7234",
+     "p95Ms": "23.1715",
+     "maxMs": "118.32"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 26.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-rate250-r2",
+   "windowStart": "2026-12-27T23:42:18+00:00",
+   "windowEnd": "2026-12-27T23:43:50+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "6750",
+     "coldStarts": "4",
+     "initMs": "389.7825",
+     "medianMs": "12.4767",
+     "p95Ms": "30.8348",
+     "maxMs": "226.33"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "11250",
+     "coldStarts": "4",
+     "initMs": "384.68",
+     "medianMs": "11.7091",
+     "p95Ms": "25.8947",
+     "maxMs": "213.21"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "4500",
+     "coldStarts": "1",
+     "initMs": "389.65",
+     "medianMs": "10.8318",
+     "p95Ms": "26.023",
+     "maxMs": "225.74"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 33.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-rate250-r3",
+   "windowStart": "2026-12-27T23:45:44+00:00",
+   "windowEnd": "2026-12-27T23:47:16+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "11250",
+     "coldStarts": "1",
+     "initMs": "403.93",
+     "medianMs": "13.943",
+     "p95Ms": "25.4869",
+     "maxMs": "222.24"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "6750",
+     "coldStarts": "2",
+     "initMs": "331.59",
+     "medianMs": "16.0842",
+     "p95Ms": "31.3281",
+     "maxMs": "207.58"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "4500",
+     "medianMs": "17.4715",
+     "p95Ms": "21.3228",
+     "maxMs": "125.09"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 24.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-rate500-r1",
+   "windowStart": "2026-12-27T23:49:10+00:00",
+   "windowEnd": "2026-12-27T23:50:42+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "13500",
+     "coldStarts": "8",
+     "initMs": "387.2987",
+     "medianMs": "14.1661",
+     "p95Ms": "31.8294",
+     "maxMs": "257.59"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "9000",
+     "coldStarts": "4",
+     "initMs": "415.8075",
+     "medianMs": "15.0169",
+     "p95Ms": "30.0364",
+     "maxMs": "253.07"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "22500",
+     "coldStarts": "10",
+     "initMs": "379.5",
+     "medianMs": "15.0947",
+     "p95Ms": "31.3281",
+     "maxMs": "225.93"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 53.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-rate500-r2",
+   "windowStart": "2026-12-27T23:52:37+00:00",
+   "windowEnd": "2026-12-27T23:54:09+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "13500",
+     "medianMs": "14.623",
+     "p95Ms": "29.8713",
+     "maxMs": "128.15"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "22500",
+     "medianMs": "14.3927",
+     "p95Ms": "29.8713",
+     "maxMs": "120.58"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "9000",
+     "medianMs": "14.6622",
+     "p95Ms": "29.3269",
+     "maxMs": "124.65"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 39.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-rate500-r3",
+   "windowStart": "2026-12-27T23:56:03+00:00",
+   "windowEnd": "2026-12-27T23:57:35+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "13500",
+     "coldStarts": "1",
+     "initMs": "395.37",
+     "medianMs": "15.0947",
+     "p95Ms": "32.3387",
+     "maxMs": "240.46"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "9000",
+     "coldStarts": "1",
+     "initMs": "511.11",
+     "medianMs": "15.2582",
+     "p95Ms": "32.2695",
+     "maxMs": "291.57"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "22500",
+     "coldStarts": "18",
+     "initMs": "387.895",
+     "medianMs": "13.943",
+     "p95Ms": "24.3016",
+     "maxMs": "246.08"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 48.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-rate1000-r1",
+   "windowStart": "2026-12-27T23:59:29+00:00",
+   "windowEnd": "2026-12-28T00:01:01+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "27000",
+     "coldStarts": "17",
+     "initMs": "374.5159",
+     "medianMs": "15.5816",
+     "p95Ms": "32.3387",
+     "maxMs": "307.64"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "45000",
+     "coldStarts": "25",
+     "initMs": "386.4096",
+     "medianMs": "15.0947",
+     "p95Ms": "30.8348",
+     "maxMs": "244.7"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "18000",
+     "coldStarts": "22",
+     "initMs": "377.7941",
+     "medianMs": "15.3362",
+     "p95Ms": "31.8294",
+     "maxMs": "246.11"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 110.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-rate1000-r2",
+   "windowStart": "2026-12-28T00:01:13+00:00",
+   "windowEnd": "2026-12-28T00:02:45+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "27000",
+     "medianMs": "15.5816",
+     "p95Ms": "32.3387",
+     "maxMs": "114.7"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "18000",
+     "medianMs": "15.3362",
+     "p95Ms": "31.3281",
+     "maxMs": "132.63"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "45000",
+     "coldStarts": "7",
+     "initMs": "384",
+     "medianMs": "14.857",
+     "p95Ms": "30.8348",
+     "maxMs": "237.25"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 74.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-rate1000-r3",
+   "windowStart": "2026-12-28T00:02:56+00:00",
+   "windowEnd": "2026-12-28T00:04:29+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "45000",
+     "medianMs": "15.5816",
+     "p95Ms": "31.8294",
+     "maxMs": "131.67"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "18000",
+     "medianMs": "15.0947",
+     "p95Ms": "31.8294",
+     "maxMs": "119.56"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "27000",
+     "coldStarts": "3",
+     "initMs": "313.3433",
+     "medianMs": "16.0842",
+     "p95Ms": "32.3387",
+     "maxMs": "245.67"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 119.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-rate1500-r1",
+   "windowStart": "2026-12-28T00:04:40+00:00",
+   "windowEnd": "2026-12-28T00:06:12+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "67500",
+     "coldStarts": "4",
+     "initMs": "364.505",
+     "medianMs": "15.5816",
+     "p95Ms": "31.8294",
+     "maxMs": "227.21"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "27000",
+     "medianMs": "15.5816",
+     "p95Ms": "32.3387",
+     "maxMs": "135.02"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "40500",
+     "coldStarts": "1",
+     "initMs": "394.62",
+     "medianMs": "15.3362",
+     "p95Ms": "32.3387",
+     "maxMs": "236.91"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 119.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-rate1500-r2",
+   "windowStart": "2026-12-28T00:19:06+00:00",
+   "windowEnd": "2026-12-28T00:20:38+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "67500",
+     "coldStarts": "114",
+     "initMs": "391.9352",
+     "medianMs": "15.0947",
+     "p95Ms": "30.8348",
+     "maxMs": "266.94"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "40500",
+     "coldStarts": "91",
+     "initMs": "382.8018",
+     "medianMs": "16.0842",
+     "p95Ms": "32.8561",
+     "maxMs": "268.78"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "27000",
+     "coldStarts": "35",
+     "initMs": "376.0843",
+     "medianMs": "14.857",
+     "p95Ms": "31.3281",
+     "maxMs": "240.63"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 203.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-rate1500-r3",
+   "windowStart": "2026-12-28T00:20:50+00:00",
+   "windowEnd": "2026-12-28T00:22:22+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "67500",
+     "medianMs": "15.3362",
+     "p95Ms": "31.8294",
+     "maxMs": "139.99"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "40500",
+     "medianMs": "15.5816",
+     "p95Ms": "32.3387",
+     "maxMs": "146.07"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "27000",
+     "medianMs": "14.623",
+     "p95Ms": "30.8348",
+     "maxMs": "132.34"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 107.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  }
+ ]
+}
