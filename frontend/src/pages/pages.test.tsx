@@ -397,7 +397,7 @@ describe('other pages', () => {
     const lambda = await screen.findByRole('button', { name: /AWS Lambda/ })
     await userEvent.click(lambda)
     expect(lambda).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByTestId('component-detail')).toHaveTextContent('CreateNote, ListNotes, GetNote, UpdateNote and DeleteNote')
+    expect(screen.getByTestId('component-detail')).toHaveTextContent('CreateNote, ListNotes, GetNote, UpdateNote, DeleteNote, DeleteAccount and SetUserStatus')
     await userEvent.click(screen.getByRole('button', { name: 'Start' }))
     expect(screen.getByTestId('walkthrough-step')).toHaveTextContent('Step 1 of 9')
     expect(screen.getByRole('button', { name: /Amazon Cognito/ })).toHaveAttribute('aria-pressed', 'true')
@@ -450,5 +450,27 @@ describe('account deletion', () => {
     await userEvent.click(within(dialog).getByRole('button', { name: 'Delete account and notes' }))
     expect(await screen.findByText(/please repeat the request/)).toBeInTheDocument()
     expect(auth.getSnapshot().user).not.toBeNull()
+  })
+
+  it('asks for a new sign-in when the last one is too old', async () => {
+    const api = fakeNotesApi([makeNote()])
+    api.deleteAccount.mockRejectedValue(httpError(403, 'REAUTH_REQUIRED', 'Sign in again to delete the account'))
+    const auth = signedIn()
+    const dialog = await openDialog(api, auth)
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Delete account and notes' }))
+    const again = await screen.findByRole('alertdialog', { name: 'Please sign in again' })
+    expect(auth.getSnapshot().user).not.toBeNull()
+    await userEvent.click(within(again).getByRole('button', { name: 'Sign out and sign in again' }))
+    await waitFor(() => expect(auth.getSnapshot().user).toBeNull())
+    expect(api.deleteAccount).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('privacy page', () => {
+  it('is public and says what is stored, for how long, and how to delete it', async () => {
+    renderApp({ path: '/privacy', auth: new DemoAuthService(window.sessionStorage) })
+    expect(await screen.findByRole('heading', { name: 'Privacy' })).toBeInTheDocument()
+    const text = document.body.textContent ?? ''
+    for (const word of ['e-mail address', 'Stockholm', '14 days', 'Delete account']) expect(text).toContain(word)
   })
 })

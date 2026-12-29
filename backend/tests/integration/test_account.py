@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from typing import Any
 
 import boto3
@@ -160,3 +161,38 @@ def test_handler_needs_the_write_scope(repository: DynamoNotesRepository) -> Non
     )
     assert status == 403
     assert directory.deleted == []
+
+
+def _claims(auth_time: object) -> dict[str, Any]:
+    claims: dict[str, Any] = {"sub": ALICE, "token_use": "access", "scope": "notes/write"}
+    if auth_time is not None:
+        claims["auth_time"] = auth_time
+    return claims
+
+
+@pytest.mark.parametrize(
+    "auth_time",
+    [None, "", "yesterday", -601, -3600],
+)
+def test_an_old_or_unknown_sign_in_cannot_delete_the_account(
+    repository: DynamoNotesRepository, auth_time: object
+) -> None:
+    if isinstance(auth_time, int):  # seconds relative to now
+        auth_time = str(int(time.time()) + auth_time)
+    directory = FakeDirectory()
+    status, body = call(
+        account_handler(AccountService(repository, directory)),
+        make_event("DELETE", claims=_claims(auth_time)),
+    )
+    assert (status, body["error"]["code"]) == (403, "REAUTH_REQUIRED")
+    assert directory.deleted == []
+
+
+def test_a_sign_in_nine_minutes_ago_is_recent_enough(repository: DynamoNotesRepository) -> None:
+    directory = FakeDirectory()
+    status, _ = call(
+        account_handler(AccountService(repository, directory)),
+        make_event("DELETE", claims=_claims(str(int(time.time()) - 540))),
+    )
+    assert status == 200
+    assert directory.deleted == [ALICE]

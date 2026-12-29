@@ -161,3 +161,44 @@ def test_rejected_requests_are_counted_and_alarmed(resources: dict[str, Any]) ->
     assert alarm["MetricName"] == name
     assert alarm["Namespace"] == metric["MetricTransformations"][0]["MetricNamespace"]
     assert alarm["TreatMissingData"] == "notBreaching"
+
+
+def test_401_from_the_gateway_names_the_bearer_scheme(resources: dict[str, Any]) -> None:
+    """RFC 9110, 15.5.2: a 401 response must carry WWW-Authenticate."""
+    responses = resources["NotesApi"]["Properties"]["GatewayResponses"]
+    headers = responses["UNAUTHORIZED"]["ResponseParameters"]["Headers"]
+    assert headers["WWW-Authenticate"] == "'Bearer'"
+
+
+def test_admin_function_may_only_enable_and_disable_users(resources: dict[str, Any]) -> None:
+    properties = resources["SetUserStatusFunction"]["Properties"]
+    statements = [s for p in properties["Policies"] for s in p["Statement"]]
+    assert [s["Action"] for s in statements] == [
+        ["cognito-idp:AdminEnableUser", "cognito-idp:AdminDisableUser"]
+    ]
+    assert [s["Resource"] for s in statements] == [{"!GetAtt": "UserPool.Arn"}]
+    event = properties["Events"]["Api"]["Properties"]
+    assert (event["Method"], event["Path"]) == ("PUT", "/admin/users/{id}")
+    assert event["Auth"] == {
+        "Authorizer": "CognitoAuthorizer",
+        "AuthorizationScopes": ["notes/write"],
+    }
+
+
+def test_admin_group_and_log_group_exist_and_errors_are_alarmed(
+    resources: dict[str, Any],
+) -> None:
+    assert resources["AdminGroup"]["Properties"]["GroupName"] == "admin"
+    assert resources["SetUserStatusLogGroup"]["Properties"]["RetentionInDays"] == {
+        "!Ref": "LogRetentionDays"
+    }
+    watched = [
+        m["MetricStat"]["Metric"]["Dimensions"][0]["Value"]
+        for m in resources["LambdaErrorsAlarm"]["Properties"]["Metrics"]
+        if "MetricStat" in m
+    ]
+    functions = [k for k, v in resources.items() if v["Type"] == "AWS::Serverless::Function"]
+    assert watched == [{"!Ref": name} for name in functions]
+    alarm = resources["LambdaErrorsAlarm"]["Properties"]
+    assert "was throttled" not in alarm["AlarmDescription"]
+    assert "five" not in str(alarm["Metrics"][0]["Label"])

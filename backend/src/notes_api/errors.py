@@ -42,6 +42,13 @@ class ForbiddenError(AppError):
     code = "FORBIDDEN"
 
 
+class ReauthRequiredError(AppError):
+    """The action needs a recent sign-in; signing in again solves it."""
+
+    status = 403
+    code = "REAUTH_REQUIRED"
+
+
 class NotFoundError(AppError):
     status = 404
     code = "NOT_FOUND"

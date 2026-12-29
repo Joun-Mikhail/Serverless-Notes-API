@@ -9,7 +9,7 @@
    --------------------------------------------------------------------------- */
 :root {
   color-scheme: light;
-  /* LabProof palette: navy ink, electric-blue accent, restrained violet highlight. */
+  /* Navy ink, electric-blue accent. */
   --canvas: #f4f6fb;
   --surface: #ffffff;
   --subtle: #edf1f8;
@@ -23,9 +23,6 @@
   --accent-fg: #ffffff;
   --accent-soft: #e6edff;
   --accent-ink: #1e3a9e;
-  --violet: #6d28d9;
-  --violet-soft: #f0eaff;
-  --violet-ink: #5b21b6;
   --danger: #b42318;
   --danger-hover: #912018;
   --danger-fg: #ffffff;
@@ -39,7 +36,7 @@
   --shadow-color: 225 40% 15%;
 }
 
-/* Screen only: a report printed from the dark theme still comes out dark-on-white. */
+/* Screen only: a page printed from the dark theme still comes out dark-on-white. */
 @media screen {
   .dark {
     color-scheme: dark;
@@ -56,9 +53,6 @@
     --accent-fg: #04102b;
     --accent-soft: #14214a;
     --accent-ink: #9db8ff;
-    --violet: #a78bfa;
-    --violet-soft: #241a47;
-    --violet-ink: #c4b0ff;
     --danger: #f97066;
     --danger-hover: #fda29b;
     --danger-fg: #2b0906;
@@ -87,9 +81,6 @@
   --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
   --color-accent-ink: var(--accent-ink);
-  --color-violet: var(--violet);
-  --color-violet-soft: var(--violet-soft);
-  --color-violet-ink: var(--violet-ink);
   /* Fixed brand colours for the LabProof banner (same in both themes). */
   --color-navy: #0b1638;
   --color-navy-2: #142a6b;

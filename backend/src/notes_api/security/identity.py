@@ -8,6 +8,7 @@ read from - never from the request body, query string or custom headers.
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from notes_api.errors import ForbiddenError, UnauthenticatedError
@@ -33,6 +34,24 @@ def require_scope(event: dict[str, Any], scope: str) -> None:
     granted = str(_claims(event).get("scope", "")).split()
     if scope not in granted:
         raise ForbiddenError("The access token does not grant the required scope")
+
+
+def get_auth_time(event: dict[str, Any]) -> int | None:
+    """When the caller last typed the password (epoch seconds). Refreshing keeps this value."""
+    value = str(_claims(event).get("auth_time", ""))
+    return int(value) if value.isascii() and value.isdigit() else None
+
+
+def get_groups(event: dict[str, Any]) -> frozenset[str]:
+    """The Cognito groups of the caller.
+
+    API Gateway passes `cognito:groups` as one string. Group names cannot contain commas,
+    spaces or brackets in this application, so all of them are treated as separators.
+    """
+    value = _claims(event).get("cognito:groups", "")
+    if isinstance(value, list):
+        value = ",".join(str(item) for item in value)
+    return frozenset(part for part in re.split(r"[\s,\[\]]+", str(value)) if part)
 
 
 def _claims(event: dict[str, Any]) -> dict[str, Any]:

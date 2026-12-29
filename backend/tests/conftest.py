@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import time
 from collections.abc import Callable, Iterator
 from typing import Any
 
@@ -65,7 +66,12 @@ def make_event(
 ) -> dict[str, Any]:
     """Build an API Gateway REST proxy event (payload format 1.0)."""
     if claims is None and user is not None:
-        claims = {"sub": user, "token_use": "access", "scope": ALL_SCOPES}
+        claims = {
+            "sub": user,
+            "token_use": "access",
+            "scope": ALL_SCOPES,
+            "auth_time": str(int(time.time())),
+        }
     raw_body = body if isinstance(body, str) or body is None else json.dumps(body)
     event: dict[str, Any] = {
         "httpMethod": method,

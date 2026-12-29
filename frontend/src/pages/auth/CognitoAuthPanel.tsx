@@ -1,5 +1,6 @@
 import { Check, Circle, Eye, EyeOff, ShieldCheck } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router'
 import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { Input } from '../../components/ui/Field'
@@ -252,6 +253,11 @@ export function CognitoAuthPanel({ service, returnTo }: { service: CognitoAuthSe
           <Button type="submit" variant="primary" loading={busy}>
             Create account
           </Button>
+          <p className="text-xs text-muted">
+            <Link to="/privacy" className="underline underline-offset-2">
+              What is stored about you, and how to delete it
+            </Link>
+          </p>
         </form>
       ) : null}
 

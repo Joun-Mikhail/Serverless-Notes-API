@@ -1,14 +1,17 @@
-"""The six operations of the API as pure functions: (Request, NotesService) -> Result.
+"""The seven operations of the API as pure functions: (Request, NotesService) -> Result.
 
 They contain no AWS or HTTP-envelope code, which keeps them trivial to unit test.
 """
 
 from __future__ import annotations
 
-from notes_api.errors import ValidationError
+import time
+
+from notes_api.errors import ForbiddenError, ReauthRequiredError, ValidationError
 from notes_api.http import Request, Result
 from notes_api.pagination import decode_cursor, encode_cursor
 from notes_api.services.account_service import AccountService
+from notes_api.services.admin_service import AdminService
 from notes_api.services.notes_service import NotesService
 from notes_api.validation.notes import (
     parse_json_object,
@@ -19,6 +22,8 @@ from notes_api.validation.notes import (
 
 SCOPE_READ = "notes/read"
 SCOPE_WRITE = "notes/write"
+ADMIN_GROUP = "admin"
+MAX_SIGN_IN_AGE_SECONDS = 600
 
 
 def create_note(request: Request, service: NotesService) -> Result:
@@ -71,4 +76,19 @@ def delete_note(request: Request, service: NotesService) -> Result:
 
 def delete_account(request: Request, service: AccountService) -> Result:
     # Path, query and body are ignored: only the account of the token can be deleted.
+    # A stolen or forgotten session must not be enough for this.
+    if request.auth_time is None or time.time() - request.auth_time > MAX_SIGN_IN_AGE_SECONDS:
+        raise ReauthRequiredError("Sign in again to delete the account")
     return Result(200, {"deleted": True, "notesDeleted": service.delete_account(request.user_id)})
+
+
+def set_user_status(request: Request, service: AdminService) -> Result:
+    if ADMIN_GROUP not in request.groups:
+        raise ForbiddenError("Only an administrator may do this")
+    body = parse_json_object(request.body)
+    enabled = body.get("enabled")
+    if set(body) != {"enabled"} or not isinstance(enabled, bool):
+        raise ValidationError('The body must be {"enabled": true} or {"enabled": false}')
+    user_id = str(request.path_parameters.get("id", ""))
+    service.set_user_enabled(request.user_id, user_id, enabled)
+    return Result(200, {"userId": user_id, "enabled": enabled})

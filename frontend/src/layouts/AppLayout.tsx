@@ -1,4 +1,4 @@
-import { FlaskConical, LayoutDashboard, LogOut, Menu, Network, Settings, StickyNote, Terminal, X } from 'lucide-react'
+import { LayoutDashboard, LogOut, Menu, Network, Settings, StickyNote, Terminal, X } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
 import { Logo } from '../components/Logo'
@@ -10,7 +10,6 @@ import { cx } from '../utils/cx'
 const NAV = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/notes', label: 'Notes', icon: StickyNote, end: false },
-  { to: '/lab', label: 'LabProof', icon: FlaskConical, end: false },
   { to: '/architecture', label: 'Architecture', icon: Network, end: false },
   { to: '/api-explorer', label: 'API explorer', icon: Terminal, end: false },
   { to: '/settings', label: 'Settings', icon: Settings, end: false },
@@ -186,7 +185,7 @@ export function AppLayout() {
       >
         Skip to content
       </a>
-      {/* print:hidden — printing a lab report prints only the report, not the app chrome. */}
+      {/* print:hidden — printing a page leaves out the app chrome. */}
       <div className="print:hidden">
         <DemoBanner />
       </div>

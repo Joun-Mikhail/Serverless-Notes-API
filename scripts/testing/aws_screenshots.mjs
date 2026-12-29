@@ -25,7 +25,7 @@ await page.waitForURL((url) => url.origin === SITE && !url.pathname.startsWith('
 await page.getByRole('heading', { name: /welcome/i }).waitFor()
 await settle()
 
-// In-app navigation keeps the tokens, which live in memory and session storage.
+// In-app navigation keeps the tokens, which live only in memory.
 await page.goto(`${SITE}/notes`)
 await page.getByRole('heading', { name: 'Notes', exact: true }).waitFor()
 await page.getByRole('link', { name: 'Reading list' }).waitFor()

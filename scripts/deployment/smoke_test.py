@@ -22,7 +22,10 @@ import boto3
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "testing"))
 from live_api_tests import api, hosted_ui_login, random_password
 
-FUNCTIONS = ("create-note", "list-notes", "get-note", "update-note", "delete-note", "delete-account")
+FUNCTIONS = (
+    "create-note", "list-notes", "get-note", "update-note", "delete-note", "delete-account",
+    "set-user-status",
+)
 
 
 def main() -> int:
@@ -74,6 +77,9 @@ def main() -> int:
             update = {"title": "smoke 2", "content": "test"}
             check("PUT /notes/{id}", api(base, "PUT", f"/notes/{note}", token, update)[0], 200)
             check("DELETE /notes/{id}", api(base, "DELETE", f"/notes/{note}", token)[0], 200)
+            own = "00000000-0000-4000-8000-000000000000"
+            check("PUT /admin/users/{id} as ordinary user",
+                  api(base, "PUT", f"/admin/users/{own}", token, {"enabled": False})[0], 403)
             check("DELETE /account", api(base, "DELETE", "/account", token)[0], 200)
         finally:
             try:

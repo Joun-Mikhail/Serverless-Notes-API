@@ -1,5 +1,6 @@
 import { LogOut, Trash2 } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
+import { Link } from 'react-router'
 import { ModeBadge } from '../components/ModeBadge'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
@@ -11,6 +12,7 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useTheme, type ThemePreference } from '../hooks/useTheme'
 import { useToast } from '../hooks/useToast'
 import { PageHeader } from '../layouts/AppLayout'
+import { isApiError } from '../services/apiClient'
 import { DEMO_IDENTITIES, DemoAuthService } from '../services/auth/demoAuth'
 import { cx } from '../utils/cx'
 import { summarizeError } from '../utils/errors'
@@ -49,6 +51,7 @@ export function SettingsPage() {
   const toast = useToast()
   const [confirming, setConfirming] = useState(false)
   const [deleting, setDeleting] = useState(false)
+  const [signInAgain, setSignInAgain] = useState(false)
 
   async function deleteAccount() {
     setDeleting(true)
@@ -56,7 +59,10 @@ export function SettingsPage() {
       await notes.deleteAccount()
       await service.signOut()
     } catch (error) {
-      toast.error(`Could not delete the account: ${summarizeError(error).message}`)
+      // The API asks for a sign-in of the last 10 minutes. Signing out also ends the Cognito
+      // session, so the next sign-in really asks for the password.
+      if (isApiError(error) && error.code === 'REAUTH_REQUIRED') setSignInAgain(true)
+      else toast.error(`Could not delete the account: ${summarizeError(error).message}`)
       setDeleting(false)
       setConfirming(false)
     }
@@ -110,6 +116,19 @@ export function SettingsPage() {
             onConfirm={() => void deleteAccount()}
             onCancel={() => setConfirming(false)}
           />
+          <ConfirmDialog
+            open={signInAgain}
+            title="Please sign in again"
+            description="To delete the account you must have signed in during the last 10 minutes. Sign out, sign in again and repeat the deletion. Nothing was deleted."
+            confirmLabel="Sign out and sign in again"
+            onConfirm={() => void service.signOut()}
+            onCancel={() => setSignInAgain(false)}
+          />
+          <p className="mt-4 text-sm text-muted">
+            <Link to="/privacy" className="underline underline-offset-2">
+              What is stored about you
+            </Link>
+          </p>
         </Section>
 
         {service instanceof DemoAuthService ? (

@@ -1,4 +1,3 @@
-import { formatLabDate, fromNote } from '../../lab/experimentFormat'
 import type { Note } from '../../types/api'
 import { excerpt } from '../../utils/format'
 
@@ -38,16 +37,11 @@ export function loadedCountLabel(count: number, hasMore: boolean): string {
   return hasMore ? `${count}+` : String(count)
 }
 
-/** LabProof experiments open in the lab; every other note opens in the note editor. */
 export function noteLink(note: Note): string {
-  return fromNote(note) ? `/lab/${note.noteId}` : `/notes/${note.noteId}`
+  return `/notes/${note.noteId}`
 }
 
-/** One-line preview: a readable summary for experiments instead of their stored JSON. */
+/** One-line preview of a note. */
 export function noteExcerpt(note: Note, max: number): string {
-  const experiment = fromNote(note)
-  if (experiment) {
-    return `LabProof experiment · ${experiment.course} · ${formatLabDate(experiment.date)} · ${experiment.readings.length} readings`
-  }
   return excerpt(note.content, max)
 }

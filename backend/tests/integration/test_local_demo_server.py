@@ -134,3 +134,9 @@ def test_cancelled_request_is_ignored(error: type[ConnectionError]) -> None:
     DemoRequestHandler._send(handler, 200, {"data": []})
 
     handler.wfile.write.assert_called_once()
+
+
+def test_account_deletion_works_in_the_demo(base_url: str) -> None:
+    """A demo identity counts as freshly signed in."""
+    status = request(base_url, "DELETE", "/account", user="alice")[0]
+    assert status == 200

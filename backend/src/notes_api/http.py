@@ -20,7 +20,7 @@ from typing import Any
 
 from notes_api.errors import AppError, MalformedJsonError, UnsupportedMediaTypeError
 from notes_api.logging_utils import get_logger, log_event
-from notes_api.security.identity import get_user_id, require_scope
+from notes_api.security.identity import get_auth_time, get_groups, get_user_id, require_scope
 
 LambdaResponse = dict[str, Any]
 
@@ -33,6 +33,8 @@ class Request:
     path_parameters: dict[str, str]
     query_parameters: dict[str, str]
     body: str | None
+    auth_time: int | None = None
+    groups: frozenset[str] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -125,7 +127,7 @@ def error_body(
 
 
 def json_response(status: int, body: dict[str, Any], cors_allow_origin: str) -> LambdaResponse:
-    return {
+    response: LambdaResponse = {
         "statusCode": status,
         "headers": {
             "Content-Type": "application/json",
@@ -136,6 +138,9 @@ def json_response(status: int, body: dict[str, Any], cors_allow_origin: str) -> 
         },
         "body": json.dumps(body, ensure_ascii=False),
     }
+    if status == 401:  # RFC 9110, 15.5.2
+        response["headers"]["WWW-Authenticate"] = "Bearer"
+    return response
 
 
 def _category(status: int) -> str | None:
@@ -159,6 +164,8 @@ def _build_request(event: dict[str, Any], user_id: str) -> Request:
         path_parameters=dict(event.get("pathParameters") or {}),
         query_parameters=dict(event.get("queryStringParameters") or {}),
         body=_decode_body(event),
+        auth_time=get_auth_time(event),
+        groups=get_groups(event),
     )
 
 

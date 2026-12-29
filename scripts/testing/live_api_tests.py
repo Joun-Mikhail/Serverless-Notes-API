@@ -264,6 +264,9 @@ def main() -> None:
         check("C04", "CORS header on a gateway 401",
               api_full(base, "GET", "/notes", extra_headers=origin)[2].get("access-control-allow-origin"), args.origin)
 
+        challenge = api_full(base, "GET", "/notes")[2].get("www-authenticate")
+        check("C05", "gateway 401 names the Bearer scheme (RFC 9110)", challenge, "Bearer")
+
         check("T12", "DELETE own note", api(base, "DELETE", f"/notes/{note_id}", a)[0], 200)
         check("T14", "GET after delete", api(base, "GET", f"/notes/{note_id}", a)[0], 404)
         check("T15", "DELETE missing note", api(base, "DELETE", f"/notes/{note_id}", a)[0], 404)

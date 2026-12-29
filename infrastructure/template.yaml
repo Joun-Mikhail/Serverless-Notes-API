@@ -2,7 +2,7 @@ AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
 Description: >
   Serverless Notes - secure serverless CRUD API with authentication.
-  API Gateway (REST) + Cognito authorizer + 6 Lambda functions (Python) + DynamoDB + CloudWatch.
+  API Gateway (REST) + Cognito authorizer + 7 Lambda functions (Python) + DynamoDB + CloudWatch.
 
 # ---------------------------------------------------------------------------------------
 # Parameters
@@ -181,6 +181,15 @@ Resources:
         - !Ref CognitoDomainPrefix
         - !Sub ${AWS::StackName}-${AWS::AccountId}
 
+  # Members may enable and disable users (PUT /admin/users/{id}). Membership is given by an
+  # operator with the AWS CLI; the application cannot grant it.
+  AdminGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      UserPoolId: !Ref UserPool
+      GroupName: admin
+      Description: Administrators of the application
+
   # Defines the OAuth scopes that appear in access tokens as "notes/read" and "notes/write".
   NotesResourceServer:
     Type: AWS::Cognito::UserPoolResourceServer
@@ -303,6 +312,7 @@ Resources:
           ResponseParameters:
             Headers:
               Access-Control-Allow-Origin: !Sub "'${AllowedOrigin}'"
+              WWW-Authenticate: "'Bearer'" # required in a 401 (RFC 9110, 15.5.2)
           ResponseTemplates:
             application/json: '{"error":{"code":"UNAUTHORIZED","message":"Authentication is required","requestId":"$context.requestId"}}'
         ACCESS_DENIED:
@@ -549,6 +559,34 @@ Resources:
               Authorizer: CognitoAuthorizer
               AuthorizationScopes: [notes/write]
 
+  SetUserStatusFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub ${AWS::StackName}-set-user-status
+      Description: PUT /admin/users/{id} - an administrator enables or disables a user
+      Handler: notes_api.handlers.set_user_status.handler
+      Environment:
+        Variables:
+          COGNITO_USER_POOL_ID: !Ref UserPool
+      LoggingConfig:
+        LogGroup: !Ref SetUserStatusLogGroup
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action: [cognito-idp:AdminEnableUser, cognito-idp:AdminDisableUser]
+              Resource: !GetAtt UserPool.Arn
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            RestApiId: !Ref NotesApi
+            Path: /admin/users/{id}
+            Method: PUT
+            Auth:
+              Authorizer: CognitoAuthorizer
+              AuthorizationScopes: [notes/write]
+
   # Explicit log groups so retention is controlled and the logs are deleted with the stack.
   CreateNoteLogGroup:
     Type: AWS::Logs::LogGroup
@@ -592,6 +630,14 @@ Resources:
     UpdateReplacePolicy: Delete
     Properties:
       LogGroupName: !Sub /aws/lambda/${AWS::StackName}-delete-account
+      RetentionInDays: !Ref LogRetentionDays
+
+  SetUserStatusLogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${AWS::StackName}-set-user-status
       RetentionInDays: !Ref LogRetentionDays
 
   # -------------------------------------------------------------------------------------
@@ -650,10 +696,10 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmName: !Sub ${AWS::StackName}-lambda-errors
-      AlarmDescription: A notes Lambda function crashed, timed out or was throttled.
+      AlarmDescription: A Lambda function of the API failed (crash or timeout). Throttles are not counted.
       Metrics:
         - Id: total
-          Label: Lambda errors and throttles (all five functions)
+          Label: Errors of all Lambda functions
           Expression: SUM(METRICS())
           ReturnData: true
         - Id: createErrors
@@ -710,6 +756,15 @@ Resources:
               Namespace: AWS/Lambda
               MetricName: Errors
               Dimensions: [{Name: FunctionName, Value: !Ref DeleteAccountFunction}]
+        - Id: adminErrors
+          ReturnData: false
+          MetricStat:
+            Stat: Sum
+            Period: 300
+            Metric:
+              Namespace: AWS/Lambda
+              MetricName: Errors
+              Dimensions: [{Name: FunctionName, Value: !Ref SetUserStatusFunction}]
       EvaluationPeriods: 1
       Threshold: 1
       ComparisonOperator: GreaterThanOrEqualToThreshold

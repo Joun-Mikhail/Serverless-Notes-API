@@ -25,3 +25,7 @@ class NoteVersionMismatch(Exception):
 
 class DuplicateNoteId(Exception):
     """A note with the generated id already exists (astronomically unlikely with UUIDv4)."""
+
+
+class UserNotFound(Exception):
+    """No user with the requested name exists in the user pool."""

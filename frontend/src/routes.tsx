@@ -8,14 +8,13 @@ import { DashboardPage } from './pages/DashboardPage'
 import { NoteEditorPage } from './pages/NoteEditorPage'
 import { NotesPage } from './pages/NotesPage'
 import { NotFoundPage } from './pages/NotFoundPage'
-import { ExperimentEditorPage } from './pages/lab/ExperimentEditorPage'
-import { LabHomePage } from './pages/lab/LabHomePage'
-import { LabReportPage } from './pages/lab/LabReportPage'
+import { PrivacyPage } from './pages/PrivacyPage'
 import { SettingsPage } from './pages/SettingsPage'
 
 export const routes: RouteObject[] = [
   { path: '/auth', element: <AuthPage /> },
   { path: '/auth/callback', element: <AuthCallbackPage /> },
+  { path: '/privacy', element: <PrivacyPage /> },
   {
     element: <RequireAuth />,
     children: [
@@ -23,10 +22,6 @@ export const routes: RouteObject[] = [
       { path: '/notes', element: <NotesPage /> },
       { path: '/notes/new', element: <NoteEditorPage key="new" /> },
       { path: '/notes/:noteId', element: <NoteEditorPage /> },
-      { path: '/lab', element: <LabHomePage /> },
-      { path: '/lab/new', element: <ExperimentEditorPage key="new" /> },
-      { path: '/lab/:noteId', element: <ExperimentEditorPage /> },
-      { path: '/lab/:noteId/report', element: <LabReportPage /> },
       { path: '/architecture', element: <ArchitecturePage /> },
       { path: '/api-explorer', element: <ApiExplorerPage /> },
       { path: '/settings', element: <SettingsPage /> },

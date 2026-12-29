@@ -18,6 +18,7 @@ import argparse
 import json
 import os
 import re
+import time
 import uuid
 from collections.abc import Callable
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -88,6 +89,9 @@ def account_route() -> LambdaHandler:
 
     class NoDirectory:
         def delete_user(self, username: str) -> None:
+            return
+
+        def set_enabled(self, username: str, enabled: bool) -> None:
             return
 
     def service() -> AccountService:
@@ -196,7 +200,13 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
         user = DEMO_USERS.get(name.strip().lower()) if scheme == "Demo" else None
         if user is None:
             return None
-        return {**user, "token_use": "access", "scope": "notes/read notes/write"}
+        # A demo identity has no sign-in time; it counts as signed in just now.
+        return {
+            **user,
+            "token_use": "access",
+            "scope": "notes/read notes/write",
+            "auth_time": str(int(time.time())),
+        }
 
     def _send_error(self, status: int, code: str, message: str, request_id: str) -> None:
         self._send(status, {"error": {"code": code, "message": message, "requestId": request_id}})

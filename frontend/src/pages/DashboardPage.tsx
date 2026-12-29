@@ -1,4 +1,4 @@
-import { FlaskConical, Plus, StickyNote } from 'lucide-react'
+import { Plus, StickyNote } from 'lucide-react'
 import { Link } from 'react-router'
 import { loadedCountLabel, noteExcerpt, noteLink, recentlyUpdated } from '../components/notes/noteHelpers'
 import { buttonClasses } from '../components/ui/buttonStyles'
@@ -9,7 +9,6 @@ import { Skeleton } from '../components/ui/Skeleton'
 import { useAuth } from '../hooks/useAuth'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useNotes } from '../hooks/useNotes'
-import { LabHero } from '../lab/LabHero'
 import { PageHeader } from '../layouts/AppLayout'
 import { formatDateTime, formatRelative } from '../utils/format'
 
@@ -42,25 +41,6 @@ export function DashboardPage() {
           </Link>
         }
       />
-
-      <div className="mb-8">
-        <LabHero
-          level={2}
-          title="Ohm’s law verification"
-          text="Enter your voltage and current readings, get the resistance and the V–I graph instantly, and print a professional lab report."
-          action={
-            <>
-              <Link to="/lab/new" className={buttonClasses('inverse')}>
-                <FlaskConical aria-hidden="true" className="size-4" />
-                New experiment
-              </Link>
-              <Link to="/lab" className={buttonClasses('ghost', 'md', 'text-white hover:bg-white/15 hover:text-white')}>
-                Your experiments
-              </Link>
-            </>
-          }
-        />
-      </div>
 
       {notes.status === 'loading' ? (
         <div role="status" aria-label="Loading your notes" className="grid gap-4 sm:grid-cols-2">

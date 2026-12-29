@@ -43,7 +43,7 @@ export const COMPONENTS: Record<ComponentId, ArchComponent> = {
     kind: 'REST API + Cognito authorizer',
     summary: 'The public HTTPS front door. It rejects unauthenticated requests before any of our code runs.',
     does: [
-      'Routes POST/GET /notes, GET/PUT/DELETE /notes/{id} and DELETE /account to the matching Lambda function.',
+      'Routes POST/GET /notes, GET/PUT/DELETE /notes/{id}, DELETE /account and PUT /admin/users/{id} to the matching Lambda function.',
       'Throttles each method separately (10 requests/s, burst 20) and answers 429 above that.',
       'Answers CORS preflight requests for the configured origin only.',
     ],
@@ -56,8 +56,8 @@ export const COMPONENTS: Record<ComponentId, ArchComponent> = {
   lambda: {
     id: 'lambda',
     name: 'AWS Lambda',
-    kind: '5 Python functions',
-    summary: 'The business logic: CreateNote, ListNotes, GetNote, UpdateNote and DeleteNote. Each runs only when called and may use only the one DynamoDB action it needs.',
+    kind: '7 Python functions',
+    summary: 'The business logic: CreateNote, ListNotes, GetNote, UpdateNote, DeleteNote, DeleteAccount and SetUserStatus. Each runs only when called and may use only the actions it needs.',
     does: [
       'Reads the verified user id (sub claim) from the event that API Gateway passes in.',
       'Validates input, generates noteId and timestamps, applies ownership rules.',

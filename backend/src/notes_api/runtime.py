@@ -15,6 +15,7 @@ from notes_api.config import Settings, load_settings
 from notes_api.repositories.notes_repository import DynamoNotesRepository
 from notes_api.repositories.user_directory import CognitoUserDirectory
 from notes_api.services.account_service import AccountService
+from notes_api.services.admin_service import AdminService
 from notes_api.services.notes_service import NotesService
 
 
@@ -37,6 +38,14 @@ def get_account_service() -> AccountService:
     return AccountService(
         DynamoNotesRepository(table, settings.user_index_name),
         CognitoUserDirectory(boto3.client("cognito-idp"), os.environ["COGNITO_USER_POOL_ID"]),
+    )
+
+
+@lru_cache(maxsize=1)
+def get_admin_service() -> AdminService:
+    # No table: this function has no access to notes.
+    return AdminService(
+        CognitoUserDirectory(boto3.client("cognito-idp"), os.environ["COGNITO_USER_POOL_ID"])
     )
 
 
@@ -68,3 +77,4 @@ def reset() -> None:
     get_settings.cache_clear()
     get_service.cache_clear()
     get_account_service.cache_clear()
+    get_admin_service.cache_clear()
