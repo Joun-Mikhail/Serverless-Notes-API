@@ -2,7 +2,23 @@
 
 Local results were last produced on 2026-11-17 on Windows 11 (Python 3.13.17, Node 26); CI runs the same suites on Linux. **AWS results** come from the development stack `serverless-notes-dev` deployed to eu-north-1 on 2026-11-17 (section "Live AWS tests"). Raw outputs are stored in [`evidence/`](../../evidence).
 
-## Summary of executed checks
+## Version 1.3 (29 December 2026)
+
+| Check | Result | Evidence |
+|---|---|---|
+| Backend tests (`pytest --cov`) | 258 passed, coverage 98 % | `evidence/v1.3/backend-pytest.txt` |
+| Frontend unit and component tests | 71 passed | `evidence/v1.3/frontend-vitest.txt` |
+| Browser end-to-end (Local Demo) | 15 passed | `evidence/v1.3/frontend-playwright.txt` |
+| Live API tests on AWS | 41 passed, 0 failed | `evidence/v1.3/live-api-tests.json` |
+| Administrator role, re-sign-in, token after sign-out | 21 passed, 0 failed | `evidence/v1.3/admin-reauth-signout.json` |
+| Account deletion (API and browser) | 14 passed; browser check passed | `evidence/v1.3/account-deletion*.json` |
+| Token tests on AWS | @@TOKENS@@ | `evidence/v1.3/token-security-tests.json` |
+| Access logs | no address, token or note text in the entries | `evidence/v1.3/access-logs.json` |
+| Change set and smoke test | reviewed, passed | `evidence/v1.3/change-set.txt`, `smoke-test.txt` |
+
+The counts below describe the first release of November 2026 and are kept as a record.
+
+## Summary of executed checks (version 1.0)
 
 | Check | Command | Result | Evidence |
 |---|---|---|---|
@@ -14,9 +30,6 @@ Local results were last produced on 2026-11-17 on Windows 11 (Python 3.13.17, No
 | Frontend lint/types | `npm run lint`, `npm run typecheck` | no findings | `evidence/tests/frontend-static-analysis.txt` |
 | Frontend dependency audit | `npm audit --omit=dev` | 0 vulnerabilities | same |
 | Browser end-to-end | `npm run test:e2e -- --trace off` | **14 passed** (Chromium, Local Demo), including the axe accessibility audit | `evidence/tests/frontend-e2e-playwright.txt` |
-| LabProof Lite — frontend unit/component tests (branch `feature/labproof-lite-ohms-law`) | `cd frontend && npx vitest run` | **106 passed** (7 files; 40 new for LabProof) — local only | `evidence/tests/labproof-frontend-vitest.txt` |
-| Final release (branch `fix/labproof-final-release`, 2026-11-18) | typecheck, lint, `vitest run`, build, `playwright --project=chromium`, backend `pytest` | **118 + 17 + 193 passed** (local / Local Demo); AWS: read-only checks only (stacks, alarms, Cognito callbacks, 401 without token, CloudFront deep links) | `evidence/tests/final-release-checks.txt` |
-| LabProof Lite — browser end-to-end | `npx playwright test --project=chromium --trace off` | **17 passed** (Chromium, **Local Demo**, not AWS): full experiment journey, isolation, phone width, axe audit of the lab pages in both themes | `evidence/tests/labproof-frontend-e2e.txt` |
 | Production build | `npm run build` | passes; JS 131.9 kB gzip | `evidence/builds/frontend-build.txt` |
 | Production build smoke | built app served by `vite preview`, driven by Playwright through 6 pages | no console/CSP errors | (manual run, not stored) |
 | Infrastructure | `cfn-lint`, `sam validate` (SAM transform), `sam validate --lint`, `sam build` | no findings; valid; build succeeded | `evidence/builds/infrastructure-validation.txt` |
@@ -95,8 +108,6 @@ User B cannot GET/PUT/DELETE user A's note (403, no content or owner in the body
 Unit/component (66): API client (auth header, envelope parsing, network failure, 401 refresh-and-retry, session expiry, explorer mode never exposing credentials), PKCE RFC 7636 test vector, config validation, Cognito sign-up error mapping, token exchange, state mismatch, tokens never in storage, refresh, demo identities, sign-in routing, registration form (policy, mismatch, verification, resend path), password reset (request, policy check, expired code, completion), dashboard (loading/empty/data/error+retry/partial data), notes list (delete dialog focus and confirmation, failed delete, load more, search scope), editor (validation, create, version on save, Ctrl+S, 409, server field errors, 403/404, 500 with request id), settings, architecture explorer, 404.
 
 End-to-end (14, real browser → Vite → Local Demo backend): demo labelling and protected-route redirect with return-to; create → open → edit → reload (persistence) → delete; validation; user isolation including identity switch; pagination with 23 notes; unsaved-changes guard; API explorer 200 and 401; architecture explorer by keyboard; no horizontal overflow at 375/768/1280/1920 px on six pages plus mobile navigation; **automated accessibility audit** (`tests/e2e/accessibility.spec.ts`, axe-core, WCAG 2.0/2.1/2.2 A and AA rule sets) in light and dark theme on sign-in, dashboard, notes list and cards, delete dialog, editor (also with a validation error), architecture explorer, API explorer, settings and the mobile navigation drawer — zero violations. The audit found and led to one fix: the account button's accessible name did not contain its visible text.
-
-**LabProof Lite** (frontend extension). Unit: the Ohm's law calculations (R = V / (I_mA/1000), mean, least-squares slope through the origin with its sums, deviation, verdict), decimal-comma parsing, rejection of empty/malformed/zero-current readings, the 3–10 reading limits, axis scaling; the storage format (save → reopen round trip of every field, calculated values not stored, worst-case size within the 20 000-character limit, plain/other/broken/newer-version JSON treated as ordinary notes). Component: navigation and dashboard entry points, list with verdicts and empty state, validation before any API call, create with only `title` + `content` sent, reopen restores all fields, edit sends the `version`, 409 conflict handling, delete, ordinary notes redirected to the note editor, 403 message, report content and `window.print()`. End-to-end (Local Demo): create → reload → edit → reload → report (also checked under print media: navigation and toolbar hidden) → delete; another user sees none of the experiments and gets the 403 page; no horizontal overflow at 375 px; axe audit of `/lab`, the editor (with errors and with results) and the report. **Not verified on AWS**: the lab screens have not been run against the deployed stack (they only use API calls verified there on 2026-11-17).
 
 Screenshots (`npm run screenshots`) are in `evidence/screenshots/` and were reviewed by eye once.
 
@@ -245,6 +256,6 @@ action (the template sets `AlarmActions`, no `OKActions`). Evidence:
 
 - Automated: receiving and entering the e-mailed verification code (the run used the SES mailbox simulator; the account was confirmed by the operator), password reset and the "send a new code" path. These were checked manually by the project owner on 2026-11-17 with a real mailbox (registration, e-mailed code, sign-in, password reset, CRUD, public site); no automated evidence file.
 - A token from a second *real* Cognito user pool (a self-signed token with a foreign issuer was rejected instead, N04). Expired tokens: verified on AWS (E01).
-- `scripts/cleanup/destroy.sh`, `scripts/cleanup/destroy_hosting.sh` and `.github/workflows/deploy.yml` (both jobs) have not been executed (the GitHub OIDC roles are not set up).
+- `scripts/cleanup/destroy.sh`, `scripts/cleanup/destroy_hosting.sh` have not been executed.
 - Concurrent load beyond the throttle bursts; long-running stability; the real monthly bill.
 - Browsers other than Chromium; manual screen-reader testing. The axe audit covers the Local Demo screens only.

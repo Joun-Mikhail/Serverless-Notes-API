@@ -23,14 +23,14 @@ Author: **Joun Mikhail** · Supervisor: doc. Ing. Lukáš Malina, Ph.D.
 |---|---|---|
 | Who are you? | **Amazon Cognito** | Stores users and passwords, issues signed login tokens (JWT) |
 | Front door | **Amazon API Gateway** | Receives HTTPS requests and **rejects anyone without a valid token** before my code runs |
-| Business logic | **AWS Lambda** (5 Python functions) | One small function per operation: create, list, get, update, delete |
+| Business logic | **AWS Lambda** (7 Python functions) | One small function per operation: five for notes, two for accounts |
 | Storage | **Amazon DynamoDB** | A managed NoSQL database; each note is stored with its owner's ID |
 | Watching it | **Amazon CloudWatch** | Logs every request, collects metrics, raises alarms |
 | Website | **S3 + CloudFront** | Hosts the React web app over HTTPS |
 
-**The key promise:** *a user can only ever see and change their own notes* — enforced by the token at the gateway and again inside the database write itself.
+**The key promise:** *a user can only ever see and change their own notes.* The gateway checks the token, and the function code checks the owner.
 
-![Dashboard of the web app](docs/images/app-dashboard.png)
+![Notes list of the web app](docs/images/app-notes.png)
 
 ---
 
@@ -45,13 +45,13 @@ Follow the numbers in the diagram:
 3. **Cognito returns an access token** — a JWT signed with Cognito's private key (RS256). It says *who the user is* and *what they may do* (`notes/read`, `notes/write`).
 4. **The app calls the API** over HTTPS with `Authorization: Bearer <token>`.
 5. **API Gateway checks the token** (signature, expiry, issuer, scope). If anything is wrong → `401`/`403` and **Lambda is never called**. If it is valid, Lambda receives the user's verified ID (`sub`).
-6. **Lambda reads or writes DynamoDB** using exactly one permitted action. Logs and metrics go to CloudWatch.
+6. **Lambda reads or writes DynamoDB** with only the permissions of that function. Logs and metrics go to CloudWatch.
 
 ---
 
 ## The API
 
-Five endpoints, all requiring a valid token:
+Seven endpoints, all requiring a valid token:
 
 | Method | Path | What it does | Success |
 |---|---|---|---|
@@ -60,6 +60,8 @@ Five endpoints, all requiring a valid token:
 | `GET` | `/notes/{id}` | Read one note | `200 OK` |
 | `PUT` | `/notes/{id}` | Update a note | `200 OK` |
 | `DELETE` | `/notes/{id}` | Delete a note | `200 OK` |
+| `DELETE` | `/account` | Delete all my notes and my account. Needs a sign-in at most 10 minutes old | `200 OK` |
+| `PUT` | `/admin/users/{id}` | Disable or enable another account. Group `admin` only | `200 OK` |
 
 Errors always have the same shape, with a request ID that can be found in the logs:
 
@@ -71,7 +73,7 @@ Errors always have the same shape, with a request ID that can be found in the lo
 |---|---|
 | `400` | Invalid input (e.g. empty title, unknown field) |
 | `401` | No token, or token invalid/expired |
-| `403` | The note exists but **belongs to someone else** |
+| `403` | The note **belongs to someone else**, the caller is not an administrator, or the sign-in is too old |
 | `404` | The note does not exist |
 | `409` | Someone changed the note in the meantime (optimistic locking) |
 | `429` | Too many requests (throttling) |
@@ -82,16 +84,16 @@ Full contract: [`docs/api/API.md`](docs/api/API.md) and [`openapi.yaml`](docs/ap
 
 ## Security in four ideas
 
-**1. No token, no entry.** API Gateway verifies every token against Cognito's public keys. Invalid, expired or forged tokens are rejected before any of my code runs. *(Tested on AWS: 10/10 negative token tests, including an expired token.)*
+**1. No token, no entry.** API Gateway verifies every token against Cognito's public keys. Invalid, expired or forged tokens are rejected before any of my code runs. *(Tested on AWS with forged, altered, foreign-issuer and expired tokens.)*
 
 **2. Identity comes only from the token.** The user ID is taken from the verified `sub` claim. The client can never send a `userId` — unknown fields are rejected.
 
-**3. Ownership is checked inside the database write.** Updates and deletes use a DynamoDB *condition*: "change this item **only if** `userId` = the caller". The check and the write happen in one atomic step, so there is no gap to exploit.
+**3. Ownership is checked for every kind of access.** For one note, the service loads it and compares the owner. A list only queries the caller's part of the index. For update and delete, "`userId` = the caller" is a *condition of the DynamoDB write*, so the check and the write happen in one atomic step.
 
 ![Bob trying to open Alice's note on the deployed system](docs/images/aws-isolation-forbidden.png)
 *On the real AWS deployment: a second user opens another user's note and gets `403 FORBIDDEN`.*
 
-**4. Least privilege.** Each Lambda function has permission for exactly one DynamoDB action (e.g. the delete function can only `DeleteItem`). Tokens stay in browser memory, logs never contain note content or tokens, data is encrypted at rest, and everything runs over HTTPS.
+**4. Least privilege.** Each Lambda function has only the permissions it needs (e.g. the delete function can only `DeleteItem`). Tokens stay in browser memory, logs never contain note content or tokens, data is encrypted at rest, and everything runs over HTTPS.
 
 <details>
 <summary><b>Sign-in flow in detail (OAuth 2.0 + PKCE)</b></summary>
@@ -124,14 +126,15 @@ DynamoDB tries the conditional update. If the condition fails it returns the old
 
 | What | Result |
 |---|---|
-| Live API acceptance tests | **40 / 40 passed** (auth, scopes, isolation, validation, errors, CORS, throttling) |
-| Token security tests | **10 / 10 passed** (expired, forged and foreign-issuer tokens) |
-| Automated tests | **206** backend (99 % coverage) · **118** frontend · **18** browser end-to-end incl. accessibility audit |
-| Response time | Median **≈ 120 ms** end to end; inside Lambda only **≈ 10 ms** |
-| Scaling | 1 → 8 parallel clients: median stayed 120–126 ms, throughput grew linearly, Lambda scaled to 8 instances, **0 errors** |
-| Cost | Thesis-scale usage: **cents**; about **$1.10 / month** idle (alarm metrics) |
+| Live API acceptance tests (version 1.3) | **41 / 41 passed** (auth, scopes, isolation, validation, errors, CORS, throttling) |
+| Administrator role, re-sign-in, sign-out (version 1.3) | **21 / 21 passed** |
+| Account deletion (version 1.3) | **14 / 14 passed** |
+| Automated tests | **258** backend (98 % coverage) · **71** frontend · **15** browser end-to-end incl. accessibility audit |
+| 32 clients inside the region (29 December 2026, campaign D) | median about 29 ms, about 1,060 requests per second, no failed request |
+| Fixed rate inside the region | up to 1,500 requests per second (runs of 60 s after warm-up), no failed request |
+| Cost at list price, estimate | @@COST@@ |
 
-![Latency under concurrency](docs/thesis/figures/fig-latency-concurrency.png)
+Numbers of campaign D are in `evidence/campaign-d-2026-12-28/`; campaign E repeats a smaller test with 50 users and notes of about 1 KB (`evidence/campaign-e-2026-12-29/`).
 
 Details: [`PERFORMANCE.md`](docs/performance/PERFORMANCE.md) · [`SECURITY_EVALUATION.md`](docs/security/SECURITY_EVALUATION.md) · [`AWS_COST_ANALYSIS.md`](AWS_COST_ANALYSIS.md) · raw outputs in [`evidence/`](evidence)
 
@@ -157,16 +160,7 @@ Details: [`PERFORMANCE.md`](docs/performance/PERFORMANCE.md) · [`SECURITY_EVALU
 **Editor** — validation limits shown live (title ≤ 200, content ≤ 20 000 characters); the version number stops an older copy from overwriting a newer change.
 ![Note editor](docs/images/app-editor.png)
 
-**Architecture explorer** — an interactive page inside the app that explains each component. Useful for presenting the system.
-![Architecture explorer](docs/images/app-architecture-explorer.png)
-
-**Step-by-step walkthrough** of one `POST /notes` request, nine steps from browser to database.
-![Request walkthrough](docs/images/app-architecture-walkthrough.png)
-
-**Throttling handled gracefully** — on AWS, when the request limit is exceeded the API answers `429` and the app offers a retry.
-![Throttled request on AWS](docs/images/aws-throttled-429.png)
-
-The app also has an **API explorer**, a settings page, dark mode, a mobile layout, and a **Local Demo mode** that runs the real backend code without an AWS account.
+The app also has a privacy page, an architecture page, an **API explorer**, a settings page, dark mode, a mobile layout, and a **Local Demo mode** that runs the real backend code without an AWS account.
 
 ---
 
@@ -196,7 +190,7 @@ make frontend-env     # point the web app at the deployed API
 make live-test        # acceptance + security tests against the real stack
 make destroy          # remove everything
 ```
-Step-by-step guide: [`docs/deployment/DEPLOYMENT.md`](docs/deployment/DEPLOYMENT.md). The whole stack (33 resources) is defined in one file: [`infrastructure/template.yaml`](infrastructure/template.yaml).
+Step-by-step guide: [`docs/deployment/DEPLOYMENT.md`](docs/deployment/DEPLOYMENT.md). The whole stack is defined in one file: [`infrastructure/template.yaml`](infrastructure/template.yaml).
 
 ---
 
@@ -230,23 +224,23 @@ evidence/         raw test outputs, benchmarks, AWS evidence, screenshots
 ## Questions a reviewer might ask
 
 <details><summary><b>Why does another user's note give 403 and not 404?</b></summary>
-The assignment asks to distinguish "not yours" from "doesn't exist". Because the table key is <code>noteId</code>, the system can find the note and see that it has a different owner.
+The design from the semestral project asks to distinguish "not yours" from "doesn't exist". Because the table key is <code>noteId</code>, the system can find the note and see that it has a different owner.
 </details>
 
 <details><summary><b>Why a separate index (GSI) instead of a composite key?</b></summary>
 With <code>userId + noteId</code> as the key, another user's note could not be found by ID, so the API could only ever answer 404. The <code>byUser</code> index keeps both: direct lookup by ID and a fast per-user list.
 </details>
 
-<details><summary><b>Why is the ownership check inside the DynamoDB condition?</b></summary>
+<details><summary><b>Why is the ownership check of update and delete inside the DynamoDB condition?</b></summary>
 If the code first read the note, checked the owner and then wrote, something could change between the two steps. A conditional write does the check and the change in one atomic operation.
 </details>
 
-<details><summary><b>Why five Lambda functions instead of one?</b></summary>
-Each function gets only the one database permission it needs (least privilege) and can be monitored separately. The cost is a few more cold starts.
+<details><summary><b>Why separate Lambda functions instead of one?</b></summary>
+Each function gets only the permissions it needs (least privilege) and can be monitored separately. The cost is a few more cold starts.
 </details>
 
 <details><summary><b>Why REST API and not the cheaper HTTP API?</b></summary>
-The REST API supports the Cognito authorizer with per-route OAuth scopes and custom error responses, so gateway errors have the same JSON format as my own. At thesis scale the price difference is negligible.
+The REST API supports the Cognito authorizer with per-route OAuth scopes and custom error responses, so gateway errors have the same JSON format as my own. An HTTP API would be cheaper: in Stockholm USD 1.06 instead of 3.50 per million requests.
 </details>
 
 <details><summary><b>Why eu-north-1 (Stockholm)?</b></summary>
@@ -258,7 +252,7 @@ When Lambda needs a new instance it first loads the runtime and my code (~0.3–
 </details>
 
 <details><summary><b>What would you add next?</b></summary>
-A mobile client, MFA, per-user rate limiting, a WAF, a custom domain, backups (point-in-time recovery), and a staging environment.
+A mobile client, integrations through DynamoDB Streams and EventBridge, MFA, per-user rate limiting, a WAF, a custom domain, backups (point-in-time recovery), and a staging environment.
 </details>
 
 ---
@@ -267,7 +261,8 @@ A mobile client, MFA, per-user rate limiting, a WAF, a custom domain, backups (p
 
 - Development stage only (`Stage=dev`): no backups, no custom domain, no MFA, no WAF.
 - Throttling is 10 requests/s (burst 20) per API method, not per user.
-- Load tested up to 8 parallel clients (~60 requests/s) from one machine; higher scale is argued from AWS quotas, not measured.
+- Load tests were short (runs of one to three minutes) and ran on a few nights; long-term behaviour was not measured.
+- An access token stays valid until it expires after sign-out, account deletion or disabling.
 - Cold starts add ~0.4 s to the first request of a new Lambda instance.
 - Search and sorting in the UI apply to loaded notes only.
 

@@ -95,7 +95,7 @@ def architecture() -> str:
 \icon{s3}{(5.15,2.3)}{<s3>}{S3 bucket}
 \icon{cog}{(2.95,-2.6)}{<cognito>}{Cognito\\user pool}
 \icon{api}{(4.7,0)}{<apigw>}{API Gateway\\REST API,\\authorizer}
-\icon{fn}{(8.45,0)}{<lambda>}{Lambda\\six functions}
+\icon{fn}{(8.45,0)}{<lambda>}{Lambda\\seven functions}
 \icon{db}{(12.15,0)}{<dynamodb>}{DynamoDB table\\and index}
 \icon{cw}{(8.45,-3.05)}{<cloudwatch>}{CloudWatch\\logs, alarms}
 \begin{scope}[on background layer]
@@ -324,7 +324,32 @@ def timeline() -> str:
     return "\n".join(out) + "\n"
 
 
+def lifecycle() -> str:
+    # Phases of one Lambda execution environment, left to right; widths are not to scale.
+    out = []
+    phases = [
+        (0.0, 3.0, "ebox", r"\textbf{Init}\\start the runtime,\\load the code"),
+        (3.0, 5.0, "sbox", r"\textbf{Invoke}\\request 1"),
+        (5.0, 7.7, "box, dashed, fill=rule!15", r"idle\\(frozen)"),
+        (7.7, 9.7, "sbox", r"\textbf{Invoke}\\request 2"),
+        (9.7, 12.4, "box, dashed, fill=rule!15", r"idle\\(frozen)"),
+        (12.4, 14.6, "box", r"\textbf{Shutdown}\\by AWS"),
+    ]
+    for x0, x1, style, text in phases:
+        width = (x1 - x0) * 10 - 2.6
+        out.append(rf"\node[{style}, font=\fsm, minimum width={width:.1f}mm, minimum height=15mm, "
+                   rf"inner sep=2pt, anchor=west] at ({x0},0) {{{text}}};")
+    brace = r"\draw[line width=0.7pt, draw=%s] (%s,%s) -- (%s,%s) -- (%s,%s) -- (%s,%s);"
+    out.append(brace % ("err", 0.05, 0.9, 0.05, 1.05, 4.95, 1.05, 4.95, 0.9))
+    out.append(r"\node[font=\fsm, text=err, anchor=south] at (2.5,1.08) {cold start: request 1 waits for Init};")
+    out.append(brace % ("sless", 7.75, 0.9, 7.75, 1.05, 9.65, 1.05, 9.65, 0.9))
+    out.append(r"\node[font=\fsm, text=sless, anchor=south] at (8.7,1.08) {warm start: no Init};")
+    out.append(r"\draw[flow] (0,-1.15) -- (14.6,-1.15) node[midway, lab] {time, one execution environment};")
+    return "\n".join(out) + "\n"
+
+
 DIAGRAMS = {
+    "fig-lifecycle": lifecycle,
     "fig-architecture": architecture,
     "fig-delivery": delivery,
     "fig-auth-flow": auth_flow,

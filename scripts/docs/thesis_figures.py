@@ -17,6 +17,7 @@ from __future__ import annotations
 import csv
 import gzip
 import json
+import statistics
 from datetime import datetime
 from pathlib import Path
 
@@ -469,7 +470,30 @@ def cost() -> None:
     save(fig, "fig-cost")
 
 
+def startup() -> None:
+    """Median latency per second at 1500 requests per second, from the planned sending time."""
+    per_run: dict[str, dict[int, list[float]]] = {}
+    with gzip.open(CAMPAIGN_D / "load-requests.csv.gz", "rt") as handle:
+        for row in csv.DictReader(handle):
+            if row["run"].startswith("serverless-rate1500") and row["status"] == "200":
+                second = int(float(row["t"]))
+                if second < 10:
+                    per_run.setdefault(row["run"], {}).setdefault(second, []).append(float(row["msFromDue"]))
+    fig, ax = plt.subplots(figsize=(WIDTH, 2.2), layout="constrained")
+    for (name, seconds), style, marker in zip(sorted(per_run.items()), ("-", "--", ":"), "os^", strict=True):
+        ax.plot([s + 1 for s in sorted(seconds)], [statistics.median(seconds[s]) for s in sorted(seconds)],
+                style, color=SLESS, marker=marker, label=f"run {name[-1]}")
+    ax.set_xlim(0.5, 10.5)
+    ax.set_xticks(range(1, 11))
+    ax.set_ylim(0, 850)
+    ax.set_xlabel("Second of the run")
+    ax.set_ylabel("Median latency (ms)")
+    ax.grid(True)
+    ax.legend(loc="upper right")
+    save(fig, "fig-startup")
+
+
 if __name__ == "__main__":
     for draw in (latency_split, memory, load, compare, cdf, throttling, cost_components, cost,
-                 cloudwatch_errors, cloudwatch_concurrency, spread, rates):
+                 cloudwatch_errors, cloudwatch_concurrency, spread, rates, startup):
         draw()
