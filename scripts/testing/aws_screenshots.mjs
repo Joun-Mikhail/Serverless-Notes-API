@@ -61,6 +61,18 @@ async function goTo(page, path) {
   }, path)
 }
 
+/** Make the text field small by dragging its resize handle, as a user would. */
+async function shrink(page, height = 96) {
+  const field = page.getByLabel('Content')
+  await field.scrollIntoViewIfNeeded()
+  const box = await field.boundingBox()
+  await page.mouse.move(box.x + box.width - 4, box.y + box.height - 4)
+  await page.mouse.down()
+  await page.mouse.move(box.x + box.width - 4, box.y + height - 4, { steps: 8 })
+  await page.mouse.up()
+  await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0, 0) })
+}
+
 /** Create a note with the editor of the web client and return its id. */
 async function createNote(page, title, content) {
   await goTo(page, '/notes/new')
@@ -129,6 +141,7 @@ for (const page of [first, second]) {
   await page.getByLabel('Content').waitFor()
   await settle(page)
 }
+await shrink(first)
 await cut(first, 'ui-editor', first.getByRole('main'))
 await second.getByLabel('Content').fill('Passport, charger, rain jacket, two notebooks.')
 await second.getByRole('button', { name: /save changes/i }).click()
@@ -136,7 +149,8 @@ await second.waitForTimeout(2000)
 await first.getByLabel('Content').fill('Passport, charger, rain jacket, one notebook, two pens and sunglasses.')
 await first.getByRole('button', { name: /save changes/i }).click()
 await first.getByText('This note was changed somewhere else').waitFor()
-await first.waitForTimeout(800)
+await first.waitForTimeout(8000)
+await shrink(first)
 await cut(first, 'ui-conflict', first.getByRole('main'))
 
 // --- empty title ------------------------------------------------------------------------------

@@ -1,8 +1,8 @@
 {
-  "takenAt": "2026-12-29T18:09:22.375Z",
+  "takenAt": "2026-12-29T18:11:02.063Z",
   "version": "1.3",
   "commit": "b3b4deca846480616c0dedac72e3528b5833c41b",
-  "url": "https://d11c0a7q5fx9qi.cloudfront.net/notes/e9276d7b-7ab2-41d0-9e79-bd9e78c9e73d",
+  "url": "https://d11c0a7q5fx9qi.cloudfront.net/notes/2f5aabb1-67ea-4543-b504-e4916005f07b",
   "viewport": {
     "width": 824,
     "height": 800
@@ -15,7 +15,7 @@
       "error": {
         "code": "FORBIDDEN",
         "message": "You do not have access to this note",
-        "requestId": "86f076de-9f6b-4d89-adcb-628b97246de6"
+        "requestId": "25f6b0a2-2ee9-4170-927f-177b2a7fb23c"
       }
     }
   }
