@@ -407,62 +407,52 @@ def cloudwatch_concurrency() -> None:
 
 SCENARIOS = ("Demonstration", "Small", "Moderate")
 # The estimate of the cost chapter (list prices, USD per month), one value per scenario.
-COMPONENTS = (
-    ("API Gateway", (0.035, 1.05, 17.50), SLESS),
-    ("Lambda requests", (0.002, 0.06, 1.00), SLESS),
-    ("Lambda duration", (0.001, 0.03, 0.50), SLESS),
-    ("DynamoDB writes", (0.0034, 0.10, 1.68), DATA),
-    ("DynamoDB reads", (0.0024, 0.07, 1.18), DATA),
-    ("DynamoDB storage", (0.0005, 0.01, 0.27), DATA),
-    ("CloudWatch logs", (0.005, 0.15, 2.49), OTHER),
-    ("CloudWatch access logs", (0.001, 0.029, 0.476), OTHER),
-    ("Alarms, custom metric", (1.60, 1.60, 1.60), OTHER),
-)
-
 
 def cost_components() -> None:
-    fig, axes = plt.subplots(1, 3, figsize=(WIDTH, 2.6), layout="constrained", sharey=True)
-    for i, (ax, name, total) in enumerate(zip(axes, SCENARIOS, (1.65, 3.10, 26.70))):
-        values = [v[i] for _, v, _ in COMPONENTS]
-        assert abs(sum(values) - total) < 0.02, (name, sum(values))
-        ax.barh(range(len(values)), values, color=[c for _, _, c in COMPONENTS], height=0.65)
+    """Parts of the monthly cost of each scenario, from the cost model."""
+    model = read(ROOT / "evidence/aws/cost-model.json")
+    scenarios = model["scenarios"]
+    names = list(next(iter(scenarios.values()))["parts"])
+    colours = [DATA if n.startswith("DynamoDB") else SLESS if n.startswith(("API", "Lambda")) else OTHER
+               for n in names]
+    fig, axes = plt.subplots(1, 3, figsize=(WIDTH, 2.9), layout="constrained", sharey=True)
+    for ax, (name, scenario) in zip(axes, scenarios.items(), strict=True):
+        values = [scenario["parts"][n] for n in names]
+        ax.barh(range(len(values)), values, color=colours, height=0.65)
         top = max(values)
         for y, v in enumerate(values):
-            text = r"$<$0.01" if v < 0.01 else f"{v:.2f}"
+            text = "0" if v == 0 else r"$<$0.01" if v < 0.01 else f"{v:.2f}"
             ax.text(v + top * 0.03, y, text, va="center", fontsize=8.5, bbox=BOX)
-        ax.set_xlim(0, top * 1.45)
-        ax.set_title(f"{name}: USD {total:.2f}")
+        ax.set_xlim(0, top * 1.5)
+        ax.set_title(f"{name}: USD {scenario['total']:.2f}")
         ax.set_xlabel("USD per month")
         ax.grid(True, axis="x")
-    axes[0].set_yticks(range(len(COMPONENTS)), [n for n, _, _ in COMPONENTS])
+    axes[0].set_yticks(range(len(names)), names)
     axes[0].invert_yaxis()
     save(fig, "fig-cost-components")
 
 
 def cost() -> None:
-    fixed, per_million = 1.60, 4.97
-    database = 0.57  # DynamoDB per million requests, paid by the server variant too
-    servers = (
-        ("t3.small", 0.0216 * 730 + 5.45, "-."),
-        ("t4g.small", 0.0172 * 730 + 5.45, "--"),
-    )
-    fig, ax = plt.subplots(figsize=(WIDTH, 2.7), layout="constrained")
+    model = read(ROOT / "evidence/aws/cost-model.json")
+    fixed, per_million = model["fixedPerMonth"], model["perMillionRequests"]
+    shared = model["serverDatabasePerMillion"] + model["transferPerMillion"]
+    fig, ax = plt.subplots(figsize=(WIDTH, 2.8), layout="constrained")
     xs = [0, 6]
-    ax.plot(xs, [fixed + per_million * v for v in xs], "-", color=SLESS, linewidth=1.6, label="serverless estimate")
-    for name, price, style in servers:
-        ax.plot(xs, [price + database * v for v in xs], style, color=SERVER, label=f"server {name} with database")
-        even = (price - fixed) / (per_million - database)
-        total = price + database * even
+    ax.plot(xs, [fixed + per_million * v for v in xs], "-", color=SLESS, linewidth=1.6, label="serverless")
+    for name, style, side, shift, height in (("t4g.small", "--", "left", 0.08, 1.2),
+                                             ("t4g.nano", "-.", "right", -0.08, 1.2)):
+        server = model["servers"][name]
+        price, even = server["perMonth"], server["breakEvenMillions"]
+        ax.plot(xs, [price + shared * v for v in xs], style, color=SERVER, label=f"server {name}")
+        total = price + shared * even
         ax.plot([even], [total], "o", color=INK, markersize=4)
         ax.plot([even, even], [0, total], ":", color=MUTED, linewidth=0.8)
-        side, shift = ("right", -0.08) if name == "t4g.small" else ("left", 0.08)
-        ax.text(even + shift, 1.2, f"{even:.1f} million", ha=side, fontsize=8.5)
-    for requests, total in ((0.01, 1.65), (0.3, 3.10), (5.0, 26.70)):
-        ax.plot([requests], [total], "s", color="white", markeredgecolor=SLESS, markersize=5, zorder=5, clip_on=False)
-    ax.annotate("demonstration and small", (0.3, 3.10), textcoords="offset points", xytext=(9, -5), fontsize=8.5, bbox=BOX)
-    ax.annotate("moderate", (5.0, 26.70), textcoords="offset points", xytext=(-6, 6), ha="right", fontsize=8.5)
+        ax.text(even + shift, height, f"{even:.1f} million", ha=side, fontsize=8.5)
+    for scenario in model["scenarios"].values():
+        ax.plot([scenario["requests"] / 1e6], [scenario["total"]], "s", color="white",
+                markeredgecolor=SLESS, markersize=5, zorder=5, clip_on=False)
     ax.set_xlim(0, 6)
-    ax.set_ylim(0, 32)
+    ax.set_ylim(0, max(fixed + per_million * 6, model["servers"]["t4g.small"]["perMonth"] + shared * 6) * 1.05)
     ax.set_xlabel("Requests per month (millions)")
     ax.set_ylabel("Cost per month (USD)")
     ax.grid(True)

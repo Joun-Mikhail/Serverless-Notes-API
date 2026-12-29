@@ -1,0 +1,45 @@
+{
+ "checkedAt": "2026-12-29T18:19:37+00:00",
+ "clients": {
+  "serverless-notes-dev-web": {
+   "AccessTokenValidity": 60,
+   "IdTokenValidity": 60,
+   "RefreshTokenValidity": 1,
+   "TokenValidityUnits": {
+    "AccessToken": "minutes",
+    "IdToken": "minutes",
+    "RefreshToken": "days"
+   },
+   "EnableTokenRevocation": true,
+   "PreventUserExistenceErrors": "ENABLED",
+   "AllowedOAuthFlows": [
+    "code"
+   ],
+   "AllowedOAuthScopes": [
+    "email",
+    "notes/read",
+    "notes/write",
+    "openid"
+   ]
+  },
+  "serverless-notes-dev-readonly-test": {
+   "AccessTokenValidity": 60,
+   "IdTokenValidity": 60,
+   "RefreshTokenValidity": 1,
+   "TokenValidityUnits": {
+    "AccessToken": "minutes",
+    "IdToken": "minutes",
+    "RefreshToken": "days"
+   },
+   "EnableTokenRevocation": true,
+   "PreventUserExistenceErrors": "ENABLED",
+   "AllowedOAuthFlows": [
+    "code"
+   ],
+   "AllowedOAuthScopes": [
+    "notes/read",
+    "openid"
+   ]
+  }
+ }
+}

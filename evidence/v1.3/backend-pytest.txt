@@ -1,6 +1,5 @@
 ============================= test session starts ==============================
 platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- <venv>/bin/python
-cachedir: .pytest_cache
 rootdir: ./backend
 configfile: pyproject.toml
 plugins: cov-7.1.0, platformdirs-4.16.0
@@ -268,38 +267,38 @@ backend/tests/unit/test_validation.py::test_page_size PASSED             [100%]
 ================================ tests coverage ================================
 _______________ coverage: platform linux, python 3.14.4-final-0 ________________
 
-Name                                                     Stmts   Miss  Cover
-----------------------------------------------------------------------------
-backend/src/notes_api/__init__.py                            0      0   100%
-backend/src/notes_api/config.py                             18      0   100%
-backend/src/notes_api/errors.py                             42      0   100%
-backend/src/notes_api/handlers/__init__.py                   0      0   100%
-backend/src/notes_api/handlers/create_note.py                4      0   100%
-backend/src/notes_api/handlers/delete_account.py             4      4     0%
-backend/src/notes_api/handlers/delete_note.py                4      0   100%
-backend/src/notes_api/handlers/get_note.py                   4      0   100%
-backend/src/notes_api/handlers/list_notes.py                 4      0   100%
-backend/src/notes_api/handlers/set_user_status.py            4      4     0%
-backend/src/notes_api/handlers/update_note.py                4      0   100%
-backend/src/notes_api/http.py                               99      0   100%
-backend/src/notes_api/logging_utils.py                      30      0   100%
-backend/src/notes_api/models/__init__.py                     0      0   100%
-backend/src/notes_api/models/note.py                        32      0   100%
-backend/src/notes_api/operations.py                         52      0   100%
-backend/src/notes_api/pagination.py                         31      0   100%
-backend/src/notes_api/repositories/__init__.py               0      0   100%
-backend/src/notes_api/repositories/errors.py                10      0   100%
-backend/src/notes_api/repositories/notes_repository.py      80      0   100%
-backend/src/notes_api/repositories/user_directory.py        29      4    86%
-backend/src/notes_api/runtime.py                            42      4    90%
-backend/src/notes_api/security/__init__.py                   0      0   100%
-backend/src/notes_api/security/identity.py                  32      0   100%
-backend/src/notes_api/services/__init__.py                   0      0   100%
-backend/src/notes_api/services/account_service.py           31      0   100%
-backend/src/notes_api/services/admin_service.py             20      0   100%
-backend/src/notes_api/services/notes_service.py             69      0   100%
-backend/src/notes_api/validation/__init__.py                 0      0   100%
-backend/src/notes_api/validation/notes.py                   89      0   100%
-----------------------------------------------------------------------------
-TOTAL                                                      734     16    98%
-============================= 258 passed in 31.68s =============================
+Name                                                     Stmts   Miss Branch BrPart  Cover
+------------------------------------------------------------------------------------------
+backend/src/notes_api/__init__.py                            0      0      0      0   100%
+backend/src/notes_api/config.py                             18      0      0      0   100%
+backend/src/notes_api/errors.py                             42      0      0      0   100%
+backend/src/notes_api/handlers/__init__.py                   0      0      0      0   100%
+backend/src/notes_api/handlers/create_note.py                4      0      0      0   100%
+backend/src/notes_api/handlers/delete_account.py             4      4      0      0     0%
+backend/src/notes_api/handlers/delete_note.py                4      0      0      0   100%
+backend/src/notes_api/handlers/get_note.py                   4      0      0      0   100%
+backend/src/notes_api/handlers/list_notes.py                 4      0      0      0   100%
+backend/src/notes_api/handlers/set_user_status.py            4      4      0      0     0%
+backend/src/notes_api/handlers/update_note.py                4      0      0      0   100%
+backend/src/notes_api/http.py                               99      0     26      0   100%
+backend/src/notes_api/logging_utils.py                      30      0      6      1    97%
+backend/src/notes_api/models/__init__.py                     0      0      0      0   100%
+backend/src/notes_api/models/note.py                        32      0      0      0   100%
+backend/src/notes_api/operations.py                         52      0      8      0   100%
+backend/src/notes_api/pagination.py                         31      0     10      0   100%
+backend/src/notes_api/repositories/__init__.py               0      0      0      0   100%
+backend/src/notes_api/repositories/errors.py                10      0      0      0   100%
+backend/src/notes_api/repositories/notes_repository.py      80      0     14      0   100%
+backend/src/notes_api/repositories/user_directory.py        29      4      4      0    88%
+backend/src/notes_api/runtime.py                            42      4      2      0    91%
+backend/src/notes_api/security/__init__.py                   0      0      0      0   100%
+backend/src/notes_api/security/identity.py                  32      0     10      0   100%
+backend/src/notes_api/services/__init__.py                   0      0      0      0   100%
+backend/src/notes_api/services/account_service.py           31      0      4      0   100%
+backend/src/notes_api/services/admin_service.py             20      0      4      0   100%
+backend/src/notes_api/services/notes_service.py             69      0      6      0   100%
+backend/src/notes_api/validation/__init__.py                 0      0      0      0   100%
+backend/src/notes_api/validation/notes.py                   89      0     38      0   100%
+------------------------------------------------------------------------------------------
+TOTAL                                                      734     16    132      1    98%
+======================== 258 passed in 69.48s (0:01:09) ========================

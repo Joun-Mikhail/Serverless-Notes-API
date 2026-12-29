@@ -1,7 +1,7 @@
 # Deployment guide
 
 > **Status (2026-11-17): DEPLOYED AND TESTED in eu-north-1** — stack `serverless-notes-dev` (development stage).
-> The reviewed change set (33 resources) reached `CREATE_COMPLETE` in about 90 s on 2026-11-17; three follow-up updates changed only the API definition (one of them a temporary diagnostic, reverted) and the function code. Live suite: 38/38 checks passed; browser test of the AWS mode, CloudWatch checks and a bounded benchmark are in `docs/testing/TESTING.md`. Evidence: `evidence/aws/`, `evidence/tests/live-api-tests.json`, `evidence/benchmarks/aws-dev-eu-north-1.json`. Problems met on the way and their fixes: `TROUBLESHOOTING.md`, "First deployment".
+> The reviewed change set of the first deployment (33 resources; version 1.3 has 48) reached `CREATE_COMPLETE` in about 90 s on 2026-11-17; three follow-up updates changed only the API definition (one of them a temporary diagnostic, reverted) and the function code. Live suite: 38/38 checks passed; browser test of the AWS mode, CloudWatch checks and a bounded benchmark are in `docs/testing/TESTING.md`. Evidence: `evidence/aws/`, `evidence/tests/live-api-tests.json`, `evidence/benchmarks/aws-dev-eu-north-1.json`. Problems met on the way and their fixes: `TROUBLESHOOTING.md`, "First deployment".
 
 Region: `eu-north-1` (Stockholm; ADR 0008 explains why not the thesis text's eu-central-1). Stack name used below: `serverless-notes-dev`.
 

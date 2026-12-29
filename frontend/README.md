@@ -34,16 +34,13 @@ src/
   config.ts                 validates VITE_* variables
   services/
     apiClient.ts            one request function: auth header, JSON, typed ApiError, 401 recovery, timing
-    notesApi.ts             the five endpoints
+    notesApi.ts             the note and account endpoints
     auth/                   AuthService interface; demoAuth.ts; cognitoAuth.ts (PKCE, in-memory tokens, refresh)
     cognito/                idp.ts (SignUp, ConfirmSignUp, ForgotPassword, ConfirmForgotPassword), oauth.ts (authorize/token/revoke/logout)
   components/ui/            Button, Field, Dialog (focus trap), Card, Badge, Skeleton, Empty/Error states, toasts
   components/providers/     configuration, theme, toasts, auth, notes state
   layouts/                  AppLayout (sidebar / mobile drawer / top bar), RequireAuth
-  pages/                    Auth, Dashboard, Notes, NoteEditor, Architecture, ApiExplorer, Settings
-  pages/lab/                LabProof Lite: LabHomePage (/lab), ExperimentEditorPage (/lab/new, /lab/:id), LabReportPage (/lab/:id/report)
-  lab/                      LabProof logic and parts: ohmsLaw.ts (calculations), experimentFormat.ts (JSON in note.content),
-                            ReadingsTable, ResultSummary, VIChart (SVG graph), LabHero, useExperimentNote
+  pages/                    Auth, Dashboard, Notes, NoteEditor, Architecture, ApiExplorer, Settings, Privacy
   utils/                    pkce, jwt (display only), validation mirror, formatting
 tests/e2e/                  Playwright journeys, axe accessibility audit, screenshot capture
 csp.ts                      builds the Content-Security-Policy injected into index.html
@@ -59,6 +56,4 @@ csp.ts                      builds the Content-Security-Policy injected into ind
 
 ## Verification
 
-LabProof Lite (Ohm's law experiments stored as versioned JSON notes, printable report): the original LabProof run recorded 106 unit/component tests and 17 browser tests against the Local Demo (`evidence/tests/labproof-frontend-*.txt`). The LabProof screens have not been exercised against AWS by an automated test. Run browser tests with `npx playwright test --project=chromium`: the `screenshots` project rewrites the tracked images in `evidence/screenshots/`.
-
-Before LabProof: 66 unit/component tests and 14 browser tests (including an axe accessibility audit in both themes) pass against the Local Demo; the production build was smoke-tested under its CSP. AWS mode was tested in a real browser against the deployed stack and the public CloudFront site on 2026-11-17 (`docs/testing/TESTING.md`).
+Version 1.3: 71 unit and component tests (Vitest) and 15 browser tests (Playwright, with an axe accessibility audit) pass against the Local Demo; the output is in `evidence/v1.3/`. Run browser tests with `npx playwright test --project=chromium`: the `screenshots` project rewrites the tracked images in `evidence/screenshots/`. Pictures of the deployed client are taken with `scripts/testing/aws_screenshots.py`. The web client has no page for the administrator role.

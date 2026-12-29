@@ -20,7 +20,7 @@ Short records of the decisions that shape the system: context, the options consi
 
 - **Context.** The report planned three handlers (CreateNote, ListNotes, NoteById).
 - **Decision.** Five functions (Create/List/Get/Update/Delete) deployed from the same `backend/src` package. Each gets an IAM role with exactly one DynamoDB action, its own log group, metrics and alarm dimension. The shared `api_handler` wrapper keeps each entry point to ~10 lines.
-- **Consequences.** More resources in the template and five separate cold starts instead of three. A single "router" function would have fewer cold starts but one broad role; least privilege and per-operation observability were preferred.
+- **Consequences.** More resources in the template and five separate cold starts instead of three. Version 1.2 added DeleteAccount and version 1.3 SetUserStatus, each with its own role; these two need more than one action or a Cognito action. A single "router" function would have fewer cold starts but one broad role; least privilege and per-operation observability were preferred.
 
 ## 0004 — Response envelope and status codes
 

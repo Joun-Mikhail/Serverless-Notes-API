@@ -40,7 +40,7 @@ Single backend test: `cd backend && .venv/bin/pytest tests/security -k isolation
 4. Never log titles, content, headers or tokens. Never return stack traces.
 5. IAM: one action per function, scoped to the table or index ARN; no wildcards.
 6. Frontend tokens stay in memory; never render or log them.
-7. The thesis-mandated behaviours stay: 403 for another user's existing note, 404 for missing, 200 for DELETE, the five endpoints exactly.
+7. The thesis-mandated behaviours stay: 403 for another user's existing note, 404 for missing, 200 for DELETE, the five note endpoints exactly (account deletion and the administrator endpoint were added in versions 1.2 and 1.3).
 8. No secrets or AWS credentials in the repository. `frontend/.env.aws` and `infrastructure/samconfig.toml` are git-ignored.
 
 ## Evidence

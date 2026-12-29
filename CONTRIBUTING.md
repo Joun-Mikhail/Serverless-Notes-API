@@ -25,8 +25,8 @@ CI runs the same checks on every pull request.
 
 ## Ground rules
 
-- Keep the API contract stable: the five endpoints, the response envelope and the status codes are fixed by the thesis (see [`docs/api/API.md`](docs/api/API.md)).
-- Do not weaken the security rules listed in [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md): identity only from verified token claims, ownership checks inside the DynamoDB condition, no content or tokens in logs, one IAM action per function.
+- Keep the API contract stable: the five note endpoints, the response envelope and the status codes are fixed by the thesis (see [`docs/api/API.md`](docs/api/API.md)).
+- Do not weaken the security rules listed in [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md): identity only from verified token claims, ownership checks inside the DynamoDB condition, no content or tokens in logs, only the IAM actions a function needs.
 - Every behaviour change comes with a test, and with a documentation update where behaviour is described.
 - Never commit secrets, AWS account ids, `frontend/.env.aws` or `infrastructure/samconfig.toml`.
 - Only claim results you actually ran; store real command output under `evidence/`.

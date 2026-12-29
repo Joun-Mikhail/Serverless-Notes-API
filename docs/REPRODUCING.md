@@ -95,6 +95,18 @@ python scripts/comparison/summarize_d.py                   # recompute every run
 `ONLY=<run names, comma separated>` before `up` repeats single serverless runs while the temporary
 resources still exist.
 
+## Version 1.3, campaign E and the cost model
+
+```bash
+python scripts/testing/v13_live_tests.py          # roles, recent sign-in, sign-out (about 15 min)
+python scripts/testing/aws_screenshots.py --frontend frontend --version 1.3 --commit <commit>
+CAMPAIGN=e python scripts/comparison/aws_setup.py up     # then status, fetch, down
+python scripts/comparison/export_lambda_metrics.py evidence/campaign-e-2026-12-29
+python scripts/costs/fetch_prices.py
+python scripts/costs/billed_requests.py
+python scripts/costs/cost_model.py evidence/aws/prices-2026-12-29.json evidence/campaign-e-2026-12-29/load.json evidence/aws/cost-model.json
+```
+
 ## Figures and removal of the stack
 
 ```bash
