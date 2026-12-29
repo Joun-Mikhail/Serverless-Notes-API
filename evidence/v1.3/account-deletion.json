@@ -1,0 +1,109 @@
+{
+  "stack": "serverless-notes-dev",
+  "region": "eu-north-1",
+  "executedAt": "2026-12-29T17:39:33+00:00",
+  "notesOfA": 105,
+  "secondsForDeletion": 2.29,
+  "passed": 14,
+  "failed": 0,
+  "results": [
+    {
+      "id": "K01",
+      "description": "DELETE /account without a token",
+      "expected": 401,
+      "actual": 401,
+      "status": "PASS"
+    },
+    {
+      "id": "K02",
+      "description": "DELETE /account with a read-only token",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "K03",
+      "description": "notes of A before",
+      "expected": 105,
+      "actual": 105,
+      "status": "PASS"
+    },
+    {
+      "id": "K04",
+      "description": "DELETE /account of A",
+      "expected": 200,
+      "actual": 200,
+      "status": "PASS"
+    },
+    {
+      "id": "K05",
+      "description": "notes reported as deleted",
+      "expected": 105,
+      "actual": 105,
+      "status": "PASS"
+    },
+    {
+      "id": "K06",
+      "description": "notes of A in the table afterwards",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "K07",
+      "description": "notes of B unchanged",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "id": "K08",
+      "description": "user A removed from the pool",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "K09",
+      "description": "A can sign in again",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "id": "K10",
+      "description": "refresh token of A",
+      "expected": 400,
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "id": "K11",
+      "description": "old access token: GET /notes",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "K12",
+      "description": "old access token: repeated DELETE /account is safe",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "K13",
+      "description": "old access token: POST /notes is still accepted (limitation)",
+      "expected": 201,
+      "actual": 201,
+      "status": "PASS"
+    },
+    {
+      "id": "K14",
+      "description": "nothing of A left after the clean-up",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    }
+  ]
+}

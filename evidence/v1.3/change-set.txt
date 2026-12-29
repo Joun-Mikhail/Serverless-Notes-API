@@ -1,0 +1,17 @@
+Reviewed before execution. Change set of version 1.3.
+Add     -           AWS::Cognito::UserPoolGroup              AdminGroup
+Modify  False       AWS::Lambda::Function                    CreateNoteFunction
+Modify  False       AWS::Lambda::Function                    DeleteAccountFunction
+Modify  False       AWS::Lambda::Function                    DeleteNoteFunction
+Modify  False       AWS::Lambda::Function                    GetNoteFunction
+Modify  False       AWS::CloudWatch::Alarm                   LambdaErrorsAlarm
+Modify  False       AWS::Lambda::Function                    ListNotesFunction
+Add     -           AWS::ApiGateway::Deployment              NotesApiDeployment9bfe6c034c
+Remove  -           AWS::ApiGateway::Deployment              NotesApiDeploymentca5eb76dd8
+Modify  False       AWS::ApiGateway::Stage                   NotesApiStage
+Modify  False       AWS::ApiGateway::RestApi                 NotesApi
+Add     -           AWS::Lambda::Permission                  SetUserStatusFunctionApiPermissionStage
+Add     -           AWS::IAM::Role                           SetUserStatusFunctionRole
+Add     -           AWS::Lambda::Function                    SetUserStatusFunction
+Add     -           AWS::Logs::LogGroup                      SetUserStatusLogGroup
+Modify  False       AWS::Lambda::Function                    UpdateNoteFunction

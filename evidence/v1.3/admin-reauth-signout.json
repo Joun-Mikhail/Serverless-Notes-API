@@ -1,0 +1,221 @@
+{
+  "executedAt": "2026-12-29T17:47:45+00:00",
+  "passed": 21,
+  "failed": 0,
+  "observed": {
+    "authorizerResultTtlInSeconds": "not set (API Gateway default: 300 s)",
+    "accessTokenAfterSignOut": {
+      "0s": 200,
+      "30s": 200,
+      "60s": 200,
+      "300s": 200,
+      "330s": 200,
+      "600s": 200
+    },
+    "ageOfOldSignInSeconds": 630,
+    "note": "The form of the cognito:groups claim is in authorizer-claims.json (the test call of this run used access tokens and returned no claims)."
+  },
+  "results": [
+    {
+      "id": "R00",
+      "description": "note of the user with the old sign-in",
+      "expected": 201,
+      "actual": 201,
+      "status": "PASS"
+    },
+    {
+      "id": "M01",
+      "description": "ordinary user cannot disable another",
+      "expected": [
+        403,
+        "FORBIDDEN"
+      ],
+      "actual": [
+        403,
+        "FORBIDDEN"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "M02",
+      "description": "administrator cannot read a note of another user",
+      "expected": [
+        403,
+        "FORBIDDEN"
+      ],
+      "actual": [
+        403,
+        "FORBIDDEN"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "M03",
+      "description": "unknown user",
+      "expected": [
+        404,
+        "NOT_FOUND"
+      ],
+      "actual": [
+        404,
+        "NOT_FOUND"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "M04",
+      "description": "administrator cannot disable the own account",
+      "expected": [
+        403,
+        "FORBIDDEN"
+      ],
+      "actual": [
+        403,
+        "FORBIDDEN"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "M05",
+      "description": "wrong body",
+      "expected": [
+        400,
+        "VALIDATION_ERROR"
+      ],
+      "actual": [
+        400,
+        "VALIDATION_ERROR"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "M06",
+      "description": "administrator disables a user",
+      "expected": 200,
+      "actual": 200,
+      "status": "PASS"
+    },
+    {
+      "id": "M07",
+      "description": "user is disabled in the pool",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "id": "M08",
+      "description": "disabled user keeps access with the issued token (limitation)",
+      "expected": 200,
+      "actual": 200,
+      "status": "PASS"
+    },
+    {
+      "id": "M09",
+      "description": "disabled user gets no new token with the refresh token",
+      "expected": 400,
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "id": "M10",
+      "description": "disabled user cannot sign in",
+      "expected": false,
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "id": "M11",
+      "description": "administrator enables the user again",
+      "expected": 200,
+      "actual": 200,
+      "status": "PASS"
+    },
+    {
+      "id": "M12",
+      "description": "enabled user can sign in again",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "S00",
+      "description": "before the sign-out",
+      "expected": 200,
+      "actual": 200,
+      "status": "PASS"
+    },
+    {
+      "id": "S01",
+      "description": "access token still accepted 600 s after the sign-out (limitation)",
+      "expected": 200,
+      "actual": 200,
+      "status": "PASS"
+    },
+    {
+      "id": "S02",
+      "description": "refresh token refused after the sign-out",
+      "expected": 400,
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "id": "R01",
+      "description": "DELETE /account with a sign-in older than 10 minutes",
+      "expected": [
+        403,
+        "REAUTH_REQUIRED"
+      ],
+      "actual": [
+        403,
+        "REAUTH_REQUIRED"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "R02",
+      "description": "a refreshed token keeps the old sign-in time",
+      "expected": [
+        200,
+        1798565830
+      ],
+      "actual": [
+        200,
+        1798565830
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "R03",
+      "description": "DELETE /account with the refreshed token",
+      "expected": [
+        403,
+        "REAUTH_REQUIRED"
+      ],
+      "actual": [
+        403,
+        "REAUTH_REQUIRED"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "R04",
+      "description": "nothing was deleted",
+      "expected": 1,
+      "actual": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "R05",
+      "description": "DELETE /account after a new sign-in",
+      "expected": [
+        200,
+        1
+      ],
+      "actual": [
+        200,
+        1
+      ],
+      "status": "PASS"
+    }
+  ]
+}

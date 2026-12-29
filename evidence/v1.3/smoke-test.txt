@@ -1,0 +1,17 @@
+[PASS] invoke create-note: 401
+[PASS] invoke list-notes: 401
+[PASS] invoke get-note: 401
+[PASS] invoke update-note: 401
+[PASS] invoke delete-note: 401
+[PASS] invoke delete-account: 401
+[PASS] invoke set-user-status: 401
+[PASS] GET /notes without token: 401
+[PASS] POST /notes: 201
+[PASS] GET /notes: 200
+[PASS] GET /notes/{id}: 200
+[PASS] PUT /notes/{id}: 200
+[PASS] DELETE /notes/{id}: 200
+[PASS] PUT /admin/users/{id} as ordinary user: 403
+[PASS] DELETE /account: 200
+Smoke test passed.
+Stack update complete. Sending test requests.

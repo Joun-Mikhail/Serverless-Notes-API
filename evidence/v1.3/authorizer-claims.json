@@ -1,0 +1,8 @@
+{
+ "method": "apigateway test-invoke-authorizer with ID tokens (the test call cannot check the scopes of an access token); temporary user and group, deleted afterwards",
+ "cognito:groups with one group": "admin",
+ "cognito:groups with two groups": "thesis-temp-group2,admin",
+ "auth_time": "string of digits (epoch seconds)",
+ "exp": "formatted date text, for example 'Tue Dec 29 18:38:28 UTC 2026'",
+ "authorizerResultTtlInSeconds": "not set on the deployed authorizer, so the API Gateway default of 300 s applies"
+}

@@ -125,14 +125,14 @@ def main() -> int:
             answer = gateway.test_invoke_authorizer(
                 restApiId=api_id, authorizerId=authorizer["id"],
                 headers={"Authorization": token})
-            return (answer.get("claims") or {}).get("cognito:groups")
+            return (answer.get("claims") or {}).get("cognito:groups")  # needs an ID token
 
-        observed["cognitoGroupsOneGroup"] = authorizer_claim(admin)
+        observed["cognitoGroupsOneGroup"] = authorizer_claim(login("admin")["id_token"])
         cognito.create_group(UserPoolId=pool, GroupName=TEMP_GROUP)
         temp_group = True
         cognito.admin_add_user_to_group(UserPoolId=pool, Username=users["admin"]["email"],
                                         GroupName=TEMP_GROUP)
-        observed["cognitoGroupsTwoGroups"] = authorizer_claim(login("admin")["access_token"])
+        observed["cognitoGroupsTwoGroups"] = authorizer_claim(login("admin")["id_token"])
         print("observed", observed, flush=True)
 
         # --- Administrator role ----------------------------------------------------------

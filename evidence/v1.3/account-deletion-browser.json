@@ -1,0 +1,13 @@
+{
+  "executedAt": "2026-12-29T17:40:23+00:00",
+  "site": "https://d11c0a7q5fx9qi.cloudfront.net",
+  "steps": [
+    "signed in",
+    "cancel closes the dialog",
+    "DELETE /account answered 200",
+    "signed out afterwards"
+  ],
+  "userRemoved": true,
+  "notesLeft": 0,
+  "passed": true
+}

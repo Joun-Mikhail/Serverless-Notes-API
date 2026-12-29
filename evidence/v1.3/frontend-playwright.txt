@@ -1,0 +1,24 @@
+[WebServer] (node:63314) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 15 tests using 1 worker
+
+(node:63349) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › tests/e2e/accessibility.spec.ts:20:3 › no automated accessibility violations (light theme) (10.9s)
+  ✓   2 [chromium] › tests/e2e/accessibility.spec.ts:20:3 › no automated accessibility violations (dark theme) (7.6s)
+  ✓   3 [chromium] › tests/e2e/notes.spec.ts:8:1 › Local Demo is clearly labelled and protected routes require sign-in (543ms)
+  ✓   4 [chromium] › tests/e2e/notes.spec.ts:21:1 › create, open, edit and delete a note (1.3s)
+  ✓   5 [chromium] › tests/e2e/notes.spec.ts:51:1 › validation errors are shown and nothing is saved (773ms)
+  ✓   6 [chromium] › tests/e2e/notes.spec.ts:60:1 › users are isolated from each other (1.5s)
+  ✓   7 [chromium] › tests/e2e/notes.spec.ts:79:1 › pagination loads further pages on demand (963ms)
+  ✓   8 [chromium] › tests/e2e/notes.spec.ts:95:1 › unsaved changes are guarded (995ms)
+  ✓   9 [chromium] › tests/e2e/notes.spec.ts:109:1 › API explorer shows real status codes and durations (914ms)
+  ✓  10 [chromium] › tests/e2e/notes.spec.ts:126:1 › architecture explorer works with the keyboard (910ms)
+  ✓  11 [chromium] › tests/e2e/notes.spec.ts:144:3 › no horizontal overflow at 375px (1.8s)
+  ✓  12 [chromium] › tests/e2e/notes.spec.ts:144:3 › no horizontal overflow at 768px (1.8s)
+  ✓  13 [chromium] › tests/e2e/notes.spec.ts:144:3 › no horizontal overflow at 1280px (1.7s)
+  ✓  14 [chromium] › tests/e2e/notes.spec.ts:144:3 › no horizontal overflow at 1920px (1.8s)
+  ✓  15 [chromium] › tests/e2e/notes.spec.ts:161:1 › a long account name stays inside the account menu button (729ms)
+
+  15 passed (36.6s)
