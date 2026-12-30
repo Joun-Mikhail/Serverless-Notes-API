@@ -421,7 +421,7 @@ def cost_components() -> None:
         ax.barh(range(len(values)), values, color=colours, height=0.65)
         top = max(values)
         for y, v in enumerate(values):
-            text = "0" if v == 0 else r"$<$0.01" if v < 0.01 else f"{v:.2f}"
+            text = "0.00" if v == 0 else r"$<$0.01" if v < 0.005 else f"{v:.2f}"  # as in the cost table
             ax.text(v + top * 0.03, y, text, va="center", fontsize=8.5, bbox=BOX)
         ax.set_xlim(0, top * 1.5)
         ax.set_title(f"{name}: USD {scenario['total']:.2f}")
