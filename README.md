@@ -132,7 +132,7 @@ DynamoDB tries the conditional update. If the condition fails it returns the old
 | Automated tests | **258** backend (98 % coverage) · **71** frontend · **15** browser end-to-end incl. accessibility audit |
 | 32 clients inside the region (29 December 2026, campaign D) | median about 29 ms, about 1,060 requests per second, no failed request |
 | Fixed rate inside the region | up to 1,500 requests per second (runs of 60 s after warm-up), no failed request |
-| Cost at list price, estimate | not yet recalculated for version 1.3 |
+| Cost at list price, estimate | USD 1.70 per month idle, USD 34 for 5 million requests |
 
 Numbers of campaign D are in `evidence/campaign-d-2026-12-28/`; campaign E repeats a smaller test with 50 users and notes of about 1 KB (`evidence/campaign-e-2026-12-29/`).
 

@@ -93,6 +93,22 @@ What this does **not** show: behaviour at hundreds of concurrent users, DynamoDB
 
 Conclusion: in the measured range the system scaled linearly with no latency penalty except cold starts; beyond it, the configured throttle — a deliberate cost guard — is the first limit, and the remaining limits are account quotas that can be raised. Large-scale scalability is argued from the managed services' documented behaviour, not demonstrated.
 
+## Campaign E: realistic data (29 December 2026, version 1.3)
+
+50 users with 20 notes of about 1 KB each. Every request used the token of the note's owner. Three
+runs per load and target, in random order, after 30 s of warm-up. All 928,767 requests returned 200.
+Median of three runs, latency in ms:
+
+| Load | Target | Requests per second | Median | p99 |
+|---|---|---:|---:|---:|
+| 32 clients, 120 s | serverless | 1013 | 30 | 56 |
+| 32 clients, 120 s | t4g.small server | 451 | 47 | 193 |
+| 500 req/s, 60 s | serverless | 500 | 30 | 54 |
+| 500 req/s, 60 s | t4g.small server | 431 | 531 | 1170 |
+
+The server could not keep 500 requests per second: its processors were fully busy. The test was short,
+ran on one evening and used one server instance. Data: `evidence/campaign-e-2026-12-29/`.
+
 ## Cold starts
 
 A cold start happens when Lambda must create a new execution environment: after a deployment, after several minutes without traffic, or when concurrency rises. Each of the five functions has its own environments, so each can cold-start separately (cost of ADR 0003).
