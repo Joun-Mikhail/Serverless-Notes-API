@@ -1,0 +1,139 @@
+{
+ "calculatedAt": "2026-12-30T15:40:21+00:00",
+ "prices": "evidence/aws/prices-2026-12-29.json",
+ "responseSizes": "evidence/campaign-e-2026-12-29/load.json",
+ "responseBytes": {
+  "get": 1235.0,
+  "list": 24606.5,
+  "create": 1235.0,
+  "update": 1235.0,
+  "delete": 60
+ },
+ "dynamoUnitsPerRequest": {
+  "write": 1.0,
+  "read": 2.0
+ },
+ "scenarios": {
+  "Demonstration": {
+   "requests": 10000,
+   "users": 5,
+   "storedGb": 0.001,
+   "parts": {
+    "API Gateway": 0.034999999999999996,
+    "Lambda requests": 0.002,
+    "Lambda duration": 0.001000005,
+    "DynamoDB writes": 0.0067,
+    "DynamoDB reads": 0.0026899999999999997,
+    "DynamoDB storage": 0.00026900000000000003,
+    "CloudWatch logs": 0.006022896000000001,
+    "Data transfer": 0.0115758,
+    "Alarms and custom metric": 1.7000000000000002,
+    "Cognito": 0.0
+   },
+   "total": 1.7652577010000001,
+   "cognitoWithoutFreeAllowance": 0.027499999999999997
+  },
+  "Small": {
+   "requests": 300000,
+   "users": 200,
+   "storedGb": 0.02,
+   "parts": {
+    "API Gateway": 1.05,
+    "Lambda requests": 0.06,
+    "Lambda duration": 0.03000015,
+    "DynamoDB writes": 0.201,
+    "DynamoDB reads": 0.0807,
+    "DynamoDB storage": 0.00538,
+    "CloudWatch logs": 0.18068688,
+    "Data transfer": 0.34727399999999997,
+    "Alarms and custom metric": 1.7000000000000002,
+    "Cognito": 0.0
+   },
+   "total": 3.65504103,
+   "cognitoWithoutFreeAllowance": 1.0999999999999999
+  },
+  "Moderate": {
+   "requests": 5000000,
+   "users": 5000,
+   "storedGb": 1.0,
+   "parts": {
+    "API Gateway": 17.5,
+    "Lambda requests": 1.0,
+    "Lambda duration": 0.5000025,
+    "DynamoDB writes": 3.35,
+    "DynamoDB reads": 1.345,
+    "DynamoDB storage": 0.269,
+    "CloudWatch logs": 3.0114480000000006,
+    "Data transfer": 5.7879,
+    "Alarms and custom metric": 1.7000000000000002,
+    "Cognito": 0.0
+   },
+   "total": 34.4633505,
+   "cognitoWithoutFreeAllowance": 27.5
+  }
+ },
+ "fixedPerMonth": 1.7000000000000002,
+ "perMillionRequests": 6.4988701,
+ "serverDatabasePerMillion": 0.9390000000000001,
+ "transferPerMillion": 1.15758,
+ "servers": {
+  "t4g.nano": {
+   "hourly": 0.0043,
+   "perMonth": 8.461,
+   "breakEvenMillions": 1.535791564485948
+  },
+  "t4g.small": {
+   "hourly": 0.0172,
+   "perMonth": 17.878,
+   "breakEvenMillions": 3.6749054770379628
+  },
+  "t3.small": {
+   "hourly": 0.0216,
+   "perMonth": 21.09,
+   "breakEvenMillions": 4.40452572628051
+  },
+  "t4g.medium": {
+   "hourly": 0.0344,
+   "perMonth": 30.433999999999997,
+   "breakEvenMillions": 6.527057360440648
+  },
+  "m7g.large": {
+   "hourly": 0.0867,
+   "perMonth": 68.613,
+   "breakEvenMillions": 15.19958895939184
+  }
+ },
+ "steady100PerSecond": {
+  "requests": 262800000,
+  "serverless": 1709.60306228,
+  "serverlessLogs": 158.28170688000003,
+  "transfer": 304.212024,
+  "t4gSmallServer": 579.9552240000002
+ },
+ "serverCpuCredits": {
+  "at100PerSecond": 11.096,
+  "atFullLoad": 46.72
+ },
+ "floodWithValidToken": {
+  "requests": 131400000,
+  "usd": 855.65153114
+ },
+ "floodOfRejected": {
+  "requestsPerSecond": 10000,
+  "logGb": 4966.92,
+  "usd": 2682.1368
+ },
+ "longListsPerMillion": {
+  "parts": {
+   "API Gateway": 3.5,
+   "Lambda requests": 0.19999999999999998,
+   "Lambda duration": 0.333335,
+   "DynamoDB reads": 16.47625,
+   "CloudWatch logs": 0.58806,
+   "Data transfer": 90.0
+  },
+  "total": 111.097645
+ },
+ "httpApiSavingPerMonthModerate": 12.2,
+ "restShareModerate": 0.5077857998745653
+}
