@@ -1,0 +1,238 @@
+{
+ "runAt": "2026-12-30T15:39:31+00:00",
+ "note": "Lambda values come from the REPORT lines inside each run window. Concurrency and throttle metrics are per minute, so a neighboring run can fall into the same minute.",
+ "load": [
+  {
+   "run": "serverless-rate500-r2",
+   "windowStart": "2026-12-29T18:25:48+00:00",
+   "windowEnd": "2026-12-29T18:27:23+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "22500",
+     "coldStarts": "71",
+     "initMs": "380.7621",
+     "medianMs": "14.623",
+     "p95Ms": "30.8348",
+     "maxMs": "251.91"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "13500",
+     "coldStarts": "44",
+     "initMs": "389.0066",
+     "medianMs": "27.1576",
+     "p95Ms": "35.0099",
+     "maxMs": "285.33"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "9000",
+     "coldStarts": "33",
+     "initMs": "390.9164",
+     "medianMs": "13.0852",
+     "p95Ms": "28.0336",
+     "maxMs": "266.09"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 141.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-c32-r1",
+   "windowStart": "2026-12-29T18:33:35+00:00",
+   "windowEnd": "2026-12-29T18:36:10+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "43818",
+     "medianMs": "27.1576",
+     "p95Ms": "34.4585",
+     "maxMs": "136.1"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "78919",
+     "medianMs": "15.0947",
+     "p95Ms": "31.8294",
+     "maxMs": "352.98"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "29212",
+     "medianMs": "15.5816",
+     "p95Ms": "31.8294",
+     "maxMs": "136.44"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 38.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-c32-r2",
+   "windowStart": "2026-12-29T18:36:32+00:00",
+   "windowEnd": "2026-12-29T18:39:07+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "78565",
+     "medianMs": "15.0947",
+     "p95Ms": "31.8294",
+     "maxMs": "114.86"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "29216",
+     "medianMs": "15.5816",
+     "p95Ms": "31.8294",
+     "maxMs": "62.38"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "43825",
+     "medianMs": "26.7299",
+     "p95Ms": "34.4585",
+     "maxMs": "105.25"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 38.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-c32-r3",
+   "windowStart": "2026-12-29T18:44:31+00:00",
+   "windowEnd": "2026-12-29T18:47:06+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "44501",
+     "coldStarts": "9",
+     "initMs": "389.1389",
+     "medianMs": "25.4869",
+     "p95Ms": "34.4585",
+     "maxMs": "217.56"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "29668",
+     "coldStarts": "2",
+     "initMs": "401.305",
+     "medianMs": "15.5816",
+     "p95Ms": "31.3281",
+     "maxMs": "271.45"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "78063",
+     "coldStarts": "11",
+     "initMs": "379.4891",
+     "medianMs": "15.3362",
+     "p95Ms": "32.3387",
+     "maxMs": "211.51"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 40.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-rate500-r3",
+   "windowStart": "2026-12-29T18:47:28+00:00",
+   "windowEnd": "2026-12-29T18:49:03+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "13500",
+     "medianMs": "25.4869",
+     "p95Ms": "33.3818",
+     "maxMs": "114.63"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "9000",
+     "medianMs": "15.3362",
+     "p95Ms": "31.3281",
+     "maxMs": "54.63"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "22500",
+     "coldStarts": "3",
+     "initMs": "435.5333",
+     "medianMs": "15.0947",
+     "p95Ms": "31.3281",
+     "maxMs": "277.11"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 40.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  },
+  {
+   "run": "serverless-rate500-r1",
+   "windowStart": "2026-12-29T18:49:23+00:00",
+   "windowEnd": "2026-12-29T18:50:58+00:00",
+   "lambda": [
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-update-note",
+     "invocations": "9000",
+     "medianMs": "14.857",
+     "p95Ms": "31.3281",
+     "maxMs": "119.27"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-get-note",
+     "invocations": "22500",
+     "coldStarts": "9",
+     "initMs": "389.9144",
+     "medianMs": "14.857",
+     "p95Ms": "31.3281",
+     "maxMs": "252.51"
+    },
+    {
+     "@log": "/aws/lambda/serverless-notes-dev-list-notes",
+     "invocations": "13500",
+     "medianMs": "23.5422",
+     "p95Ms": "33.9159",
+     "maxMs": "131.7"
+    }
+   ],
+   "accountMaxConcurrentExecutions": 40.0,
+   "accountLambdaThrottles": 0.0,
+   "dynamoDbThrottleEvents": {
+    "tableReadThrottleEvents": 0,
+    "indexReadThrottleEvents": 0,
+    "tableWriteThrottleEvents": 0,
+    "indexWriteThrottleEvents": 0
+   }
+  }
+ ]
+}
